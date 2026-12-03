@@ -14,10 +14,10 @@ design notes and the working log: [`NOTES.md`](NOTES.md); benchmarks: [`runs/ben
 
 | | |
 |---|---|
-| **Upper bound** | **43.** Explicit 43-element sets are in [`solutions_min.txt`](solutions_min.txt) (@@NKNOWN@@ sets; the first twelve also in `solutions43.txt`); each is verified exactly by two independent programs. |
+| **Upper bound** | **43.** Explicit 43-element sets are in [`solutions_min.txt`](solutions_min.txt) (17 sets; twelve of them also in `solutions43.txt`); each is verified exactly by two independent programs. |
 | **Lower bound** | **43.** No set with at most 42 elements exists: `K ≤ 37` by a value bound, `K = 38..42` by exhaustive searches over all shapes (table in `RESULT.md`). The lower bound 42 of the problem statement is re-proved, not assumed. |
 | **Hence** | **the minimum is 43.** |
-| All 43-element solutions | Proved: a 43-element solution has 2, 3, 4 or 5 elements `> 1140` (none with `≤ 1`, none with `≥ 6`). The complete list for these four shapes is **open** (`RESULT.md` §5); `solutions_min.txt` lists all solutions known. |
+| All 43-element solutions | Proved: a 43-element solution has 2, 3, 4 or 5 elements `> 1140` (none with `≤ 1`, none with `≥ 6`). The complete list for these four shapes is **open** (`RESULT.md` §5); `solutions_min.txt` lists the 17 solutions known; the true number is at least 17 and unknown, and the list should not be expected to be complete. |
 
 One of the sets:
 
@@ -51,6 +51,15 @@ fixer) and not nested. It uses 128-bit integers only.
     g++ -O2 -pthread -o plain_search plain_search.cpp
     ./plain_search 61 43 4 600 4      # 498,825 cores, about 11 minutes on 4 threads: the twelve sets of solutions43.txt
     ./plain_search 47 44 5 400 4      # sanity run: 60 different 44-element sets in 4 seconds
+
+Wider runs (`NOTES.md` §9; `run_plain.sh` runs one checkpointed slice per call): with primes up to 101 and residue
+`r ≤ 1/3000` there are exactly 17 such sets (the twelve and five new ones, largest prime 67, 71, 79, 83, 97); with five
+fixers (38 + 5) there is none. Cores whose denominator `D` has about 20 primes have 10^5 admissible fixers and are too
+heavy for the simple solver; they are solved by an exact meet-in-the-middle solver (`MITM=k` / `HYBRID=w`: top terms in
+a hash table, bottom pairs joined on the residue of their sum modulo 1009; gate `tests/mitm_gate.sh`).
+
+    HYBRID=20000000 ./run_plain.sh ps83_J4_w3000 48 83 43 4 3000        # repeat until "all slices done"
+    NEWP=83 HYBRID=20000000 ./run_plain.sh ps97_J4_w3000_new 12 97 43 4 3000
 
 ## Exhaustive searches for 42 elements (`complete_search.cpp`)
 
@@ -151,7 +160,7 @@ listed inside the search (M-first) or enumerated completely at the root (`--root
 | `padic_search.cpp` | exact prime-by-prime engine for shapes with at most one large element (`J ∈ {0, 1}`) |
 | `run_chunk.sh`, `tests/` | checkpointed chunk runner; gate suite (`tests/run_gates.sh`: brute force, 48-term list, planted solutions, mutation tests) |
 | `verify_antichain.py`, `verify_antichain.cpp` | independent exact verifiers |
-| `plain_search.cpp` | constructive search (found the 43-element sets) |
+| `plain_search.cpp`, `run_plain.sh` | constructive search (found the 43-element sets) and its checkpointed slice runner; `tests/mitm_gate.sh` is the gate of its exact fixer solver, `tests/sol_to_sets.py` builds `solutions_min.txt` from the run outputs |
 | `complete_search.cpp` | exhaustive search over `M ∪ R` shapes with arbitrary `R`, optional non-semiprime set `X` (`XFILE`) |
 | `xsets.py` | enumeration of the admissible non-semiprime sets `X` |
 | `resolve_two.py` | exact big-integer solver for two-term boundary cases |

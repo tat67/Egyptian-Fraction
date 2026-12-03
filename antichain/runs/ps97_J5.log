@@ -1,0 +1,12 @@
+=== 2026-12-03T21:53:01Z slice 0/4: SLICE=0/4 ./plain_search 97 43 5 228 4 
+done cores=33139 sols=0 capped=1
+B=97 NI=300 K=43 J=5 M=38 window=1/228 cores=33139
+=== 2026-12-03T21:56:48Z slice 1/4: SLICE=1/4 ./plain_search 97 43 5 228 4 
+done cores=33139 sols=0 capped=0
+B=97 NI=300 K=43 J=5 M=38 window=1/228 cores=33139
+=== 2026-12-03T21:57:39Z slice 2/4: SLICE=2/4 ./plain_search 97 43 5 228 4 
+done cores=33139 sols=0 capped=0
+B=97 NI=300 K=43 J=5 M=38 window=1/228 cores=33139
+=== 2026-12-03T21:58:34Z slice 3/4: SLICE=3/4 ./plain_search 97 43 5 228 4 
+done cores=33139 sols=0 capped=0
+B=97 NI=300 K=43 J=5 M=38 window=1/228 cores=33139

@@ -1,0 +1,10 @@
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+  core 91117/403718 sols=0 capped=0 (u=20 fixers=86098 work=1036 mitm: prefixes=2381 tops=3423213 pairs=2361413130)
+  core 117559/403718 sols=0 capped=0 (u=20 fixers=106386 work=964 mitm: prefixes=2298 tops=3462151 pairs=3179170341)
+  core 117753/403718 sols=0 capped=0 (u=18 fixers=44908 work=1025 mitm: prefixes=2487 tops=4083311 pairs=628980456)
+  core 201012/403718 sols=0 capped=0 (u=19 fixers=53086 work=1241 mitm: prefixes=2290 tops=2725475 pairs=921691804)
+  core 202056/403718 sols=0 capped=0 (u=19 fixers=82257 work=1148 mitm: prefixes=2530 tops=3720939 pairs=2075523300)
+  core 294500/403718 sols=0 capped=0 (u=20 fixers=106449 work=995 mitm: prefixes=2398 tops=3743479 pairs=3463035003)
+  core 305947/403718 sols=0 capped=0 (u=20 fixers=180039 work=1908 mitm: prefixes=3681 tops=8089553 pairs=10299279758)
+  core 362837/403718 sols=0 capped=0 (u=21 fixers=165953 work=663 mitm: prefixes=1455 tops=1884611 pairs=5580021452)
+done cores=403718 sols=0 capped=0

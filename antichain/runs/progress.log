@@ -103,3 +103,26 @@
 #          ps61_J4_full (39+4, B=61, full window 1/285, 2,744,312 cores): the 12 known sets, nothing else; ps83_J4_full (B=83, full window): 8/64 slices, abandoned
 #          (all known solutions have 1/rho >= 4,895); ps83_J4_w3000 (B=83, window 1/3000, 403,718 cores): 48/48 slices, 16 solutions (4 new), 8 cores capped (to re-solve).
 #          solutions_min.txt: 16 sets, both verifiers ALL OK.
+2026-12-03T20:01:00Z case=ps97_J4_w3000_new plain_search 97 43 4 3000: slices done 1/12, solutions so far 0, last slice 322 s
+2026-12-03T20:07:26Z case=ps97_J4_w3000_new plain_search 97 43 4 3000: slices done 2/12, solutions so far 0, last slice 378 s
+2026-12-03T20:13:22Z case=ps97_J4_w3000_new plain_search 97 43 4 3000: slices done 3/12, solutions so far 0, last slice 351 s
+2026-12-03T20:18:53Z case=ps97_J4_w3000_new plain_search 97 43 4 3000: slices done 4/12, solutions so far 0, last slice 324 s
+2026-12-03T20:24:15Z case=ps97_J4_w3000_new plain_search 97 43 4 3000: slices done 5/12, solutions so far 0, last slice 318 s
+2026-12-03T20:30:21Z case=ps97_J4_w3000_new plain_search 97 43 4 3000: slices done 6/12, solutions so far 0, last slice 361 s
+2026-12-03T20:35:37Z case=ps97_J4_w3000_new plain_search 97 43 4 3000: slices done 7/12, solutions so far 0, last slice 310 s
+2026-12-03T20:41:27Z case=ps97_J4_w3000_new plain_search 97 43 4 3000: slices done 8/12, solutions so far 0, last slice 344 s
+2026-12-03T20:46:46Z case=ps97_J4_w3000_new plain_search 97 43 4 3000: slices done 9/12, solutions so far 0, last slice 315 s
+2026-12-03T20:51:20Z case=ps97_J4_w3000_new plain_search 97 43 4 3000: slices done 10/12, solutions so far 0, last slice 269 s
+2026-12-03T20:56:14Z case=ps97_J4_w3000_new plain_search 97 43 4 3000: slices done 11/12, solutions so far 1, last slice 286 s
+2026-12-03T21:01:26Z case=ps97_J4_w3000_new plain_search 97 43 4 3000: slices done 12/12, solutions so far 1, last slice 306 s
+2026-12-03T21:54:40Z case=ps97_J5 plain_search 97 43 5 228: slices done 1/4, solutions so far 0, last slice 99 s
+2026-12-03T21:57:39Z case=ps97_J5 plain_search 97 43 5 228: slices done 2/4, solutions so far 0, last slice 51 s
+2026-12-03T21:58:34Z case=ps97_J5 plain_search 97 43 5 228: slices done 3/4, solutions so far 0, last slice 55 s
+2026-12-03T21:58:43Z case=ps97_J5 plain_search 97 43 5 228: slices done 4/4, solutions so far 0, last slice 9 s
+2026-12-03T22:48:48Z case=ps101_J4_w3000_new plain_search 101 43 4 3000: slices done 1/4, solutions so far 0, last slice 469 s
+2026-12-03T22:57:37Z case=ps101_J4_w3000_new plain_search 101 43 4 3000: slices done 2/4, solutions so far 0, last slice 522 s
+2026-12-03T23:05:40Z case=ps101_J4_w3000_new plain_search 101 43 4 3000: slices done 3/4, solutions so far 0, last slice 483 s
+2026-12-03T23:16:15Z case=ps101_J4_w3000_new plain_search 101 43 4 3000: slices done 4/4, solutions so far 0, last slice 635 s
+2026-12-03T23:16:15Z case=ps101_J5_new plain_search 101 43 5 228: slices done 1/1, solutions so far 0, last slice 0 s
+2026-12-03T23:19:26Z phase=2 constructive search finished: F(101,3000,4) exhausted (533,181 cores, 12 capped cores re-solved exactly with the MITM solver): 17 solutions; F(101,228,5) exhausted (33,855 cores): 0 solutions; mitm gates passed (runs/gates.log)
+2026-12-03T23:19:26Z FINAL: minimum = 43 (proved). 43-element solutions: none with <= 1 or >= 6 elements > 1140 (proved); shapes with 2..5 large elements not enumerated completely (hard blocker, NOTES 8); 17 solutions known (solutions_min.txt), all pass both verifiers. No run pending.

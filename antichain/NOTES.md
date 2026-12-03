@@ -266,6 +266,7 @@ K = 43) with `--nprimes 3, 4, 5`: 455 / 2,548 / 9,494 candidates, each list iden
 | root list (2.10) | `ROOTCHECK=1`: the root list must equal the plain enumeration of all `n` tested by `rootTest()` — in every brute-force case (all primes) and at L = 1140, K = 43 for `n` with at most 3 / 4 / 5 primes | identical: 455 / 2,548 / 9,494 candidates out of 284,581 / 8,298,175 / 191,237,821 integers |
 | root list, search | brute force with `--rootlist` variants (incl. `--big`: L up to 120); 47+1 list in root-list mode; planted 41+1 (K = 42 window, shift 1/100 and full slack) and planted 42+1 (K = 43 window, shift 1/100) with `--rootlist`; K = 42, 41+1 complete in both modes | 0 mismatches; exactly the 72 sets; all planted sets found; 0 solutions in both modes (1,190 root candidates) |
 | mutation, root enumerator | `tests/mutate_root.sh`: 7 deliberately wrong rules (per-node limit too small; skipped primes overcharged; wrong bucket; sign of the residue; third-prime budget halved; in-cost lower bound inflated; B-side bound doubled) | all 7 rejected by `ROOTCHECK` at K = 43 scale (`n` with <= 4 primes) |
+| fixer solver of `plain_search` (9.2) | `tests/mitm_gate.sh`: `MITM=1` and `HYBRID=2000` against the standard solver on six families/slices (J = 3, 4, 5) | identical solution sets (60 / 2 / 2 / 6 / 0 / 0 and 60 / 0 / 0 / 1 / 0 / 0) |
 | old shapes | 38+4, 39+3, 40+2 ("no solution"), the 12 known 43-sets, `./plain_search 47 44 5 400 4` (60 sets) | these shapes have J >= 2 and belong to `complete_search.cpp`/`plain_search.cpp`; see section 5 |
 
 ## 4. K = 42 (L = 1140): the two open cases
@@ -313,7 +314,7 @@ K = 40, J = 2: none). No run reported UNRESOLVED or OVERFLOW cases.
 
 ## 7. K = 43 (L = 1140): shapes with at most one element > 1140, and J >= 6
 
-Goal 1 is settled (sections 4 and 6: no solution with K <= 42; twelve explicit 43-element sets): **the minimum is 43.**
+Goal 1 is settled (sections 4 and 6: no solution with K <= 42; explicit 43-element sets): **the minimum is 43.**
 Goal 2 asks for all 43-element solutions. Shapes are again classified by `J` = number of elements `> 1140`.
 
 Value bounds for K = 43 (`UBTABLE=1 ./padic_search 1140 43 0`, `runs/ubtable.log`; `ub_m` as in 2.6, in units 2^-60):
@@ -324,7 +325,7 @@ Value bounds for K = 43 (`UBTABLE=1 ./padic_search 1140 43 0`, `runs/ubtable.log
 | 1 | 0.03056 | 0.03144 | searched (below) |
 | 2 | 0.02352 | 0.02527 | not decided by the value bound |
 | 3 | 0.01643 | 0.01906 | not decided by the value bound |
-| 4 | 0.00896 | 0.01247 | not decided by the value bound (all twelve known sets have this shape) |
+| 4 | 0.00896 | 0.01247 | not decided by the value bound (all 17 known sets have this shape) |
 | 5 | 0.00144 | 0.00583 | not decided by the value bound |
 | >= 6 | <= -0.00631 | <= -0.00105 | **impossible** (`ub_37 + 6/1141 < 1`, and `ub_m + (43-m)/1141` decreases further for `m < 37`) |
 
@@ -397,3 +398,114 @@ be re-examined.
    by both verifiers; it is **not** proved complete, and `RESULT.md` says so explicitly. The constructive search
    (`plain_search.cpp`) was widened as far as the time allowed in order to make the list as long as possible; every run
    and its parameters are listed in section 9.
+
+## 9. Constructive search for 43-element solutions (`plain_search.cpp`): families, runs, results
+
+Nothing in this section is used for the minimum (43), and nothing here is a completeness statement about *all*
+43-element solutions (section 8). The constructive search is exhaustive only inside explicitly defined families; it was
+widened to make `solutions_min.txt` as long as the time allowed.
+
+### 9.1 The family `F(B, W, J)` and why the search inside it is exhaustive
+
+`F(B, W, J)` (for K = 43) is the set of all `T = C u F` with
+
+* `C` ("core"): `43 - J` distinct squarefree semiprimes `p q`, `p < q <= B`, with `1 - 1/W <= sum_C 1/c < 1`;
+* `rho = 1 - sum_C 1/c = a/D` in lowest terms (`D` divides the primorial `D0` of `B`, so `D` is squarefree);
+* `F` ("fixers"): `J` distinct squarefree integers `n | D`, `n <= 10^30`, each with at least 3 prime factors, with
+  `sum_F 1/n = rho`, such that no element of `C` divides a fixer and no fixer divides another fixer.
+
+Every such `T` is an antichain with reciprocal sum 1 (two distinct semiprimes do not divide each other; a number with
+at least 3 prime factors does not divide a semiprime; the other two kinds of divisibility are excluded explicitly), and
+every set printed is in addition checked by both verifiers. If all fixers are `> 1140` then `rho < J/1141`, so
+`W = 285` (J = 4) and `W = 228` (J = 5) are the *full* windows for fixers above 1140; `W = 3000` is a restriction.
+The window is exact: the program keeps the cores with `N >= D0 - floor(D0/W)` (`N = D0 * sum_C 1/c`), and since `W`
+does not divide `D0` this is the same as `sum_C 1/c >= 1 - 1/W`.
+
+*Cores.* DFS over the items `p q` in increasing order with the exact suffix bound `best[pos][need]` (largest sum of
+`need` further items); all sums are integers over the common denominator `D0 <= primorial(101) = 2.3*10^38 < 2^128`
+(this is why `B <= 101`). Exhaustive by construction. `NEWP=p0` keeps the cores with a prime `> p0`, so that
+`F(B', W, J)` is the disjoint union of `F(B, W, J)` and the `NEWP=B` part of the run with bound `B'`
+(checked on the counts: 403,718 + 95,082 = 498,800 and 498,800 + 34,381 = 533,181).
+
+*Fixers.* With `c = D/n` the condition is `sum c = a` over the list `cs` of admissible `c` (admissible = `n` squarefree
+divisor of `D`, at least 3 primes, prime set independent in the graph of `C`, `n <= 10^30`), no two nested.
+The standard solver takes the terms in decreasing order (`left * c >= rem`, `c < rem`, binary search for the last
+term) and has a work cap (default 2*10^9 steps per core); a core that hits the cap is reported ("capped") and its
+index is written to `runs/NAME.capped` — a capped core is *not* exhausted.
+
+### 9.2 Design note: meet-in-the-middle fixer solver (`MITM=k`, `HYBRID=w`) — exact, no cap
+
+*Why.* 12 cores of the runs below hit the cap: their `D` has 18..21 primes and 41,072..180,039 admissible fixers,
+and the standard solver is cubic in practice (the 8 capped cores of the B = 83 run did not finish within 9 minutes on
+4 threads even with the cap raised to 10^11).
+
+*Algorithm* (`Solver::solveMITM`, all solutions with exactly `Lt` terms, `3 <= Lt <= 5`). Order a solution as
+`c_{i_1} > ... > c_{i_Lt}` and split it into the top part (`Lt - 2` terms) and the bottom pair `(k, l)`.
+For the top part only the necessary bounds `c_{i_m} < r_m` and `(Lt - m + 1) c_{i_m} >= r_m` are used
+(`r_m` = what is left before the m-th term; the m-th term is the largest of the remaining `Lt - m + 1`).
+Both parts are joined on the residue of their sum modulo the prime `MH = 1009` (which does not divide `D`): for each
+`t in [0, MH)` the top parts with sum `= t (mod MH)` are put into a hash table keyed by `s = a - (top sum)`; then all
+pairs `k > l` with `c_k + c_l = a - t (mod MH)` are generated from the residue classes of the single `c` (for each `k`
+the partner must lie in one residue class), restricted to `smin <= c_k + c_l <= smax` (the range of the keys in the
+table, which also gives `2 c_k > smin`, `c_k < smax`), and looked up. A hit is accepted only after the exact test:
+equal 128-bit key, `i_{Lt-2} > k`, pairwise non-nested. The cost is (number of top parts) + (number of pairs in the
+range) instead of their product. Solutions with at most 2 terms come from the standard solver (linear).
+*Exactness.* Every solution with `Lt` terms has exactly one decomposition top part / bottom pair; its top part satisfies
+the bounds, lies in the bucket `t = (top sum) mod MH`, and its bottom pair has the complementary residue and a sum
+equal to a key of that bucket, hence inside `[smin, smax]`; nothing else is pruned (in particular "nested" is tested
+only at the end). So the solver returns exactly the solutions with `Lt` terms; `Lt = J, ..., 3` plus the at-most-2-term
+call give all solutions with at most `J` terms, the same set as the standard solver without cap.
+`HYBRID=w`: standard solver with cap `w`; a core that exceeds it is solved again from scratch by the exact solver.
+
+*Gate* (`tests/mitm_gate.sh`, log in `runs/gates.log`): on six families/slices (J = 3, 4, 5; among them the 60-set gate
+`47 44 5 400` and slices of `61 43 4 600` and `47 45 5 300`) the set of solutions with `MITM=1` and with `HYBRID=2000`
+(529..13,330 fall-backs per case) is identical to that of the standard solver (no capped core in the standard runs).
+
+*Speed.* The 8 capped cores of the B = 83 run: standard solver > 540 s x 4 threads without finishing any of them
+(cap 10^11); exact solver 106 s in total (4 threads; 1.9..8.1 million top parts and 0.6..10.3 billion pairs per core).
+
+### 9.3 Runs (all on 4 threads; logs `runs/NAME.log`, checkpoints `runs/NAME.slices`, solutions `runs/NAME.sol`)
+
+| run | family / part | cores | slices | capped cores | solutions (43 elements) |
+|---|---|---|---|---|---|
+| `ps61_J4_full` | `F(61, 285, 4)` (full window) | 2,744,312 | 8/8 | 0 | 12 (exactly the sets of `solutions43.txt`) |
+| `ps61_J5` | `F(61, 228, 5)` (full window) | 7,088 | 1/1 | 0 | 0 |
+| `ps83_J4_w3000` | `F(83, 3000, 4)` | 403,718 | 48/48 | 8, all re-solved exactly (`ps83_J4_w3000.heavy.log`): 0 further solutions | 16 = the 12 + 4 new |
+| `ps97_J4_w3000_new` | `F(97, 3000, 4)`, cores with a prime > 83 | 95,082 | 12/12 | 3, re-solved exactly (`.heavy.log`): 0 | 1 new |
+| `ps101_J4_w3000_new` | `F(101, 3000, 4)`, cores with a prime > 97 (`HYBRID=2*10^7`, 700 cores by the exact solver) | 34,381 | 4/4 | 0 | 0 |
+| `ps97_J5` | `F(97, 228, 5)` (full window) | 33,139 | 4/4 | 1, re-solved exactly (`ps97_J5.heavy.log`): 0 | 0 |
+| `ps101_J5_new` | `F(101, 228, 5)`, cores with a prime > 97 | 716 | 1/1 | 0 | 0 |
+| `ps83_J4_full` | `F(83, 285, 4)` (full window) — **abandoned**, only 8 of 64 slices | 23,665,597 | 8/64 | 0 | 0 in the 8 slices |
+
+Total 20,252 s x 4 threads (22.5 thread-hours) for the slices, about 3 thread-hours more for the passes that located
+the capped cores, the exact re-solving and the gates of 9.2.
+
+### 9.4 What these runs establish
+
+* `F(101, 3000, 4)` contains **exactly 17** sets (16 with all primes <= 83, one with the prime 97), and `F(61, 285, 4)`
+  exactly 12; `F(101, 228, 5)` is **empty**. Exhaustive inside these families (no capped core is left).
+* The 17 sets are the content of `solutions_min.txt`. All have shape 39 + 4 at L = 1140 (39 semiprimes <= 1140 and four
+  squarefree elements > 1140 with at least 3 prime factors); their residues `rho` satisfy 4,704 <= 1/rho <= 5.4*10^7.
+  Largest prime of the 5 new sets: 67, 71, 79, 83, 97.
+* **The list is not complete and should not be expected to be**: new solutions kept appearing when the prime bound was
+  raised (61 -> 67, 71, 79, 83, 97; none with 89 or 101), the window `1/3000 < rho <= 1/285` was searched only for
+  `B = 61` (and for 1/8 of `B = 83`), and the families do not contain solutions with non-squarefree elements, with
+  elements having at least 3 prime factors below 1141 other than fixers, with fixers not dividing `D` (shared primes that
+  cancel), with primes > 101, or with 2 or 3 large elements (J = 2, 3: the numbers of cores are too large; the
+  enumeration runs out of memory).
+
+### 9.5 Decisions and incidents during these runs
+
+* *Window 1/3000 instead of the full window for B > 61.* The full-window run for `B = 83` needs 64 slices of about
+  5 minutes (5.2 h) and had found nothing in 8 slices, while all known solutions have `1/rho >= 4,704`; the time was
+  spent on `W = 3000` up to `B = 101` instead (5 new solutions). The 8 finished slices are kept (`runs/ps83_J4_full.*`);
+  the run can be resumed with `./run_plain.sh ps83_J4_full 64 83 43 4 285`.
+* *Capped cores.* First reported as capped (work cap 2*10^9), then located (`CAPLOG`), then re-solved exactly with the
+  new solver of 9.2 instead of raising the cap (which did not terminate).
+* *Slices longer than the 9-minute rule.* One slice of `ps83_J4_w3000` (when run with 4 slices) and the last slice of
+  `ps101_J4_w3000_new` (635 s) exceeded the foreground limit; the first run was restarted with 48 slices, the second
+  finished in the background before the limit of the harness. Every slice is recorded only after it completed.
+* *Worker restart.* The session's worker was restarted once during `ps83_J4_w3000`; the interrupted slice was simply run
+  again (slices are recorded in `runs/NAME.slices` after completion; solutions are de-duplicated by `sort -u`).
+* *Binaries.* `ac`, `padic_search`, `plain_search`, `verify_antichain` were removed from version control (`.gitignore`);
+  build commands are in the README / RESULT.md.

@@ -1,0 +1,6 @@
+B=97 NI=300 K=43 J=4 M=39 window=1/3000 cores=498800
+NEWP=83: 95082 cores with a prime > 83
+  core 31433/95082 sols=0 capped=0 (u=20 fixers=107342 work=635 mitm: prefixes=1615 tops=2069876 pairs=2552712823)
+  core 32996/95082 sols=0 capped=0 (u=20 fixers=106386 work=781 mitm: prefixes=1955 tops=2730915 pairs=2856599505)
+  core 33626/95082 sols=0 capped=0 (u=18 fixers=102234 work=1238 mitm: prefixes=2556 tops=5042547 pairs=3181085918)
+done cores=95082 sols=0 capped=0

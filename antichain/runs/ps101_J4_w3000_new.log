@@ -1,0 +1,20 @@
+=== 2026-12-03T22:40:59Z slice 0/4: NEWP=97 HYBRID=20000000 SLICE=0/4 ./plain_search 101 43 4 3000 4 
+done cores=34381 sols=0 capped=0
+B=101 NI=325 K=43 J=4 M=39 window=1/3000 cores=533181
+NEWP=97: 34381 cores with a prime > 97
+hybrid: 161 cores solved by the meet-in-the-middle solver
+=== 2026-12-03T22:48:55Z slice 1/4: NEWP=97 HYBRID=20000000 SLICE=1/4 ./plain_search 101 43 4 3000 4 
+done cores=34381 sols=0 capped=0
+B=101 NI=325 K=43 J=4 M=39 window=1/3000 cores=533181
+NEWP=97: 34381 cores with a prime > 97
+hybrid: 170 cores solved by the meet-in-the-middle solver
+=== 2026-12-03T22:57:37Z slice 2/4: NEWP=97 HYBRID=20000000 SLICE=2/4 ./plain_search 101 43 4 3000 4 
+done cores=34381 sols=0 capped=0
+B=101 NI=325 K=43 J=4 M=39 window=1/3000 cores=533181
+NEWP=97: 34381 cores with a prime > 97
+hybrid: 195 cores solved by the meet-in-the-middle solver
+=== 2026-12-03T23:05:40Z slice 3/4: NEWP=97 HYBRID=20000000 SLICE=3/4 ./plain_search 101 43 4 3000 4 
+done cores=34381 sols=0 capped=0
+B=101 NI=325 K=43 J=4 M=39 window=1/3000 cores=533181
+NEWP=97: 34381 cores with a prime > 97
+hybrid: 174 cores solved by the meet-in-the-middle solver

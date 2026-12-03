@@ -52,3 +52,24 @@ On K = 42, 41+1 the final engine now has two independent complete runs: M-first 
 |---|---|---|
 | old | no method (the non-semiprime sets X cannot be enumerated) | - |
 | engine | 1,612 nodes, 0.5 s; `--noloss`: 86,988 nodes, 0.5 s | no solution |
+
+## Constructive search (`plain_search`): fixer solver on heavy cores (NOTES 9.2)
+
+Fixed sample: the 8 cores of `./plain_search 83 43 4 3000` on which the standard solver hit its work cap
+(`runs/ps83_J4_w3000.capped`; denominators with 18..21 primes, 44,908..180,039 admissible fixers).
+
+| solver | measured (4 threads) | result |
+|---|---|---|
+| standard (bounded recursion, binary search for the last term), cap 2*10^9 | 219 s for the 8 cores, all capped (~1.8*10^7 steps/thread-s) | not exhausted |
+| standard, cap 10^11 | 540 s, none of the 8 cores finished | not exhausted |
+| **meet in the middle** (`MITM=4`, top terms hashed, bottom pairs joined modulo 1009) | **106 s for all 8 cores** (1.9..8.1 million top parts, 0.6..10.3 billion pairs per core) | exhausted, no solution |
+
+Speed-up on this sample: more than 40x (lower bound; the standard solver never finished). Whole families:
+
+| run | cores | wall time (4 threads) | solver |
+|---|---|---|---|
+| `F(83, 3000, 4)` | 403,718 | 11,030 s (+ 106 s for the 8 capped cores) | standard, then MITM for the capped cores |
+| `F(97, 3000, 4)`, cores with a prime > 83 | 95,082 | 3,884 s (+ 21 s for 3 capped cores) | standard, then MITM |
+| `F(101, 3000, 4)`, cores with a prime > 97 | 34,381 | 2,109 s | `HYBRID=2*10^7` (700 cores by MITM), no capped core |
+| `F(61, 285, 4)` | 2,744,312 | 634 s | standard |
+| `F(97, 228, 5)` | 33,139 | 214 s (+ 1 s for 1 capped core) | standard, then MITM |

@@ -1,0 +1,48 @@
+=== 2026-12-03T19:55:38Z slice 0/12: NEWP=83 SLICE=0/12 ./plain_search 97 43 4 3000 4 
+done cores=95082 sols=0 capped=0
+B=97 NI=300 K=43 J=4 M=39 window=1/3000 cores=498800
+NEWP=83: 95082 cores with a prime > 83
+=== 2026-12-03T20:01:08Z slice 1/12: NEWP=83 SLICE=1/12 ./plain_search 97 43 4 3000 4 
+done cores=95082 sols=0 capped=0
+B=97 NI=300 K=43 J=4 M=39 window=1/3000 cores=498800
+NEWP=83: 95082 cores with a prime > 83
+=== 2026-12-03T20:07:31Z slice 2/12: NEWP=83 SLICE=2/12 ./plain_search 97 43 4 3000 4 
+done cores=95082 sols=0 capped=1
+B=97 NI=300 K=43 J=4 M=39 window=1/3000 cores=498800
+NEWP=83: 95082 cores with a prime > 83
+=== 2026-12-03T20:13:29Z slice 3/12: NEWP=83 SLICE=3/12 ./plain_search 97 43 4 3000 4 
+done cores=95082 sols=0 capped=0
+B=97 NI=300 K=43 J=4 M=39 window=1/3000 cores=498800
+NEWP=83: 95082 cores with a prime > 83
+=== 2026-12-03T20:18:57Z slice 4/12: NEWP=83 SLICE=4/12 ./plain_search 97 43 4 3000 4 
+done cores=95082 sols=0 capped=0
+B=97 NI=300 K=43 J=4 M=39 window=1/3000 cores=498800
+NEWP=83: 95082 cores with a prime > 83
+=== 2026-12-03T20:24:20Z slice 5/12: NEWP=83 SLICE=5/12 ./plain_search 97 43 4 3000 4 
+done cores=95082 sols=0 capped=1
+B=97 NI=300 K=43 J=4 M=39 window=1/3000 cores=498800
+NEWP=83: 95082 cores with a prime > 83
+=== 2026-12-03T20:30:27Z slice 6/12: NEWP=83 SLICE=6/12 ./plain_search 97 43 4 3000 4 
+done cores=95082 sols=0 capped=0
+B=97 NI=300 K=43 J=4 M=39 window=1/3000 cores=498800
+NEWP=83: 95082 cores with a prime > 83
+=== 2026-12-03T20:35:43Z slice 7/12: NEWP=83 SLICE=7/12 ./plain_search 97 43 4 3000 4 
+done cores=95082 sols=0 capped=0
+B=97 NI=300 K=43 J=4 M=39 window=1/3000 cores=498800
+NEWP=83: 95082 cores with a prime > 83
+=== 2026-12-03T20:41:31Z slice 8/12: NEWP=83 SLICE=8/12 ./plain_search 97 43 4 3000 4 
+done cores=95082 sols=0 capped=1
+B=97 NI=300 K=43 J=4 M=39 window=1/3000 cores=498800
+NEWP=83: 95082 cores with a prime > 83
+=== 2026-12-03T20:46:51Z slice 9/12: NEWP=83 SLICE=9/12 ./plain_search 97 43 4 3000 4 
+done cores=95082 sols=0 capped=0
+B=97 NI=300 K=43 J=4 M=39 window=1/3000 cores=498800
+NEWP=83: 95082 cores with a prime > 83
+=== 2026-12-03T20:51:28Z slice 10/12: NEWP=83 SLICE=10/12 ./plain_search 97 43 4 3000 4 
+done cores=95082 sols=1 capped=0
+B=97 NI=300 K=43 J=4 M=39 window=1/3000 cores=498800
+NEWP=83: 95082 cores with a prime > 83
+=== 2026-12-03T20:56:20Z slice 11/12: NEWP=83 SLICE=11/12 ./plain_search 97 43 4 3000 4 
+done cores=95082 sols=0 capped=0
+B=97 NI=300 K=43 J=4 M=39 window=1/3000 cores=498800
+NEWP=83: 95082 cores with a prime > 83

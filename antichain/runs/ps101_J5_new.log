@@ -1,0 +1,5 @@
+=== 2026-12-03T23:16:15Z slice 0/1: NEWP=97 HYBRID=20000000 SLICE=0/1 ./plain_search 101 43 5 228 4 
+done cores=716 sols=0 capped=0
+B=101 NI=325 K=43 J=5 M=38 window=1/228 cores=33855
+NEWP=97: 716 cores with a prime > 97
+hybrid: 0 cores solved by the meet-in-the-middle solver

@@ -9,7 +9,7 @@ Benchmarks: [`runs/benchmarks.md`](runs/benchmarks.md). Logs and checkpoints: [`
 |---|---|
 | **Minimum size** | **43** (proved: no solution with at most 42 elements; explicit 43-element solutions) |
 | Lower bound 42 of the problem statement | **not assumed**: re-proved (no solution with `K ≤ 41`, §3) |
-| 43-element solutions known | **@@NKNOWN@@**, all in [`solutions_min.txt`](solutions_min.txt), each verified by both verifiers |
+| 43-element solutions known | **17**, all in [`solutions_min.txt`](solutions_min.txt), each verified by both verifiers |
 | **Exact number of 43-element solutions** | **not determined** — see §5. Proved: every 43-element solution has exactly 2, 3, 4 or 5 elements `> 1140`; there is none with at most one, and none with six or more. |
 
 One minimal solution:
@@ -51,7 +51,7 @@ of the `k = K − J` elements `≤ L` ("main set"). Lemmas (proofs in NOTES §1,
 | 43 | ≥ 6 | value bound (`ub_37 + 6/1141 < 1`) | `runs/ubtable.log` |
 | 43 | 0 | exhaustive search (engine): 1,612 nodes; `--noloss`: 86,988 nodes | `runs/k43_J0*.log` |
 | 43 | 1 | exhaustive search (engine, root-list mode): 286,844 candidates `n`, 1,742,124 nodes, 0 solutions | `runs/k43_J1_rootlist.log` |
-| 43 | 2, 3, 4, 5 | **open as far as completeness is concerned**; @@NKNOWN@@ solutions known (all of shape `J = 4`@@SHAPENOTE@@) | `solutions_min.txt` |
+| 43 | 2, 3, 4, 5 | **open as far as completeness is concerned**; 17 solutions known (all of shape `J = 4`: 39 semiprimes ≤ 1140 and four elements > 1140) | `solutions_min.txt` |
 
 Hence no solution has `K ≤ 42` elements, and 43 is attained: **the minimum is 43.**
 
@@ -82,8 +82,10 @@ congruences (states modulo `q^{E_q}`) plus a window argument (NOTES 2.3).
   Every run is a tree of resumable tasks with checkpoints (2.8); `complete=1` means the whole tree was covered.
 * **`complete_search.cpp`** (shapes with `J = 2, 3, 4`): every main set in the value window, then all completions by
   the classical bounded recursion and an exact two-term solver (README).
-* **`plain_search.cpp`** (constructive): semiprime cores plus "fixers" dividing the denominator (README); used to find
-  solutions, not to prove anything.
+* **`plain_search.cpp`** (constructive): semiprime cores plus "fixers" dividing the denominator (README, NOTES §9);
+  exhaustive inside its families `F(B, W, J)` (§5), used to find solutions, not for the minimum. Its fixer step has two
+  exact solvers: the classical bounded recursion (with a work cap; capped cores are reported) and a new
+  meet-in-the-middle solver without cap (NOTES §9.2), gated against each other (`tests/mitm_gate.sh`).
 * **Verifiers**: `verify_antichain.py` (Python fractions) and `verify_antichain.cpp` (128-bit integers).
 
 Gates passed by the final engine binary (`runs/gates.log`, NOTES §3): exact agreement with plain brute force on small
@@ -102,6 +104,7 @@ remain gates of `complete_search` / `plain_search` (README) — see §6.
 | K = 42, 41 + 1 | ~22 days on 4 cores (estimated from measured throughput; semiprime main sets only) | 264 s (M-first), 87 s (root list) | ~7,000× / ~20,000× |
 | K = 42, 42 + 0 with non-semiprime elements | not feasible (> 10^6 sets `X`) | 0.5 s | — |
 | K = 43, 42 + 1 | M-first engine: 9 ppm in 520 s (ETA of the order of 10^2–10^3 days) | root list: 5,427 s | ~10^4× |
+| constructive search, the 8 heaviest cores (`B = 83`) | bounded recursion: none of the 8 finished in 540 s×4 (cap 10^11) | meet in the middle: 106 s×4 for all 8 | > 40× (lower bound) |
 
 ## 5. Enumeration of all minimal solutions (Goal 2): what is and is not proved
 
@@ -114,7 +117,24 @@ new engine fast is specific to a single large element (NOTES §8 gives the estim
 hard blocker of the job.
 
 `solutions_min.txt` therefore contains **all 43-element solutions known**, one per line, elements ascending, lines
-sorted lexicographically (as integer sequences): @@NKNOWN@@ sets. @@FAMILYNOTE@@
+sorted lexicographically (as integer sequences): 17 sets. They come from the constructive search
+`plain_search` (NOTES §9), which is exhaustive inside explicitly defined families: *cores* of `43 − J` squarefree
+semiprimes `p·q` with `p < q ≤ B` whose reciprocal sum lies in `[1 − 1/W, 1)`, completed by `J` squarefree *fixers* with
+at least three prime factors that divide the denominator `D` of the residue `ρ = 1 − Σ_core` (fixers `≤ 10^30`).
+
+| family | result (exhaustive inside the family) |
+|---|---|
+| `B = 61`, `J = 4`, full window `W = 285` | exactly the 12 sets known before (`solutions43.txt`) |
+| `B = 101`, `J = 4`, window `ρ ≤ 1/3000` | exactly **17** sets: the 12 and 5 new ones (largest prime 67, 71, 79, 83, 97) |
+| `B = 101`, `J = 5`, full window `W = 228` | none |
+
+533,181 + 33,855 cores for `B = 101`; the 12 cores on which the standard fixer solver hit its work cap were re-solved
+with a new exact meet-in-the-middle solver (NOTES §9.2; gate `tests/mitm_gate.sh`), so no core is left unexhausted.
+
+**This list should not be expected to be complete.** New solutions kept appearing when the prime bound was raised
+(61 → 97), the window `1/3000 < ρ ≤ 1/285` was searched only for `B = 61`, and solutions outside these families
+(non-squarefree elements, fixers that do not divide `D`, primes above 101, two or three large elements) were not
+searched constructively at all. The true number of 43-element solutions is therefore **at least 17 and unknown**.
 
 ## 6. What is still assumed / not independently re-proved
 
@@ -137,12 +157,14 @@ Nothing else is assumed; in particular neither the lower bound 42 nor the semipr
 | K = 42, J = 0; K = 38..41 (engine + `complete_search`) | < 2 min×4 in total |
 | K = 43, J = 0 | 1 s |
 | K = 43, J = 1 (root list, 11 chunks) | 5,427 s×4 = 6.0 thread-h |
-| constructive searches (`plain_search`) | @@PLAINCPU@@ |
+| constructive searches (`plain_search`) | 20,252 s×4 = 22.5 thread-h for the runs of NOTES §9.3, plus ≈ 3 thread-h (locating/re-solving capped cores, solver gates) |
 | abandoned/auxiliary runs (K = 43 M-first attempt, cross-check `k42_J1_noprune`, root list v1) | ≈ 2.5 thread-h |
 | gates, mutation tests, benchmarks during development | several thread-hours (not all logged) |
 
 **Total for the runs that constitute the proof: about 11.5 thread-hours** (≈ 3 hours on this 4-core machine).
 Job timeline: started 2026-12-03 08:15 UTC; minimum settled 12:05 UTC; K = 43 shapes with `J ≤ 1` closed 14:50 UTC.
+Constructive searches 15:20–23:20 UTC (one worker restart, resumed from the checkpoints).
+All logged runs together: about 45 thread-hours.
 
 ## 8. Reproduction
 
@@ -171,5 +193,14 @@ Job timeline: started 2026-12-03 08:15 UTC; minimum settled 12:05 UTC; K = 43 sh
     ./run_chunk.sh k43_J1_rootlist 520 1140 43 1 --rootlist --threads 4 --budget 10     # 11 chunks of 520 s
     # (to resume from the stored root list: gunzip -k runs/k43_J1_rootlist.root.gz)
 
-    # constructive search (the twelve first solutions)
-    ./plain_search 61 43 4 600 4
+    # constructive search (NOTES §9; each ./run_plain.sh line: repeat until it prints "all slices done")
+    ./plain_search 61 43 4 600 4                                         # the twelve first solutions (about 11 minutes)
+    ./run_plain.sh ps61_J4_full 8 61 43 4 285                            # full window, B = 61: 12 sets
+    HYBRID=20000000 ./run_plain.sh ps83_J4_w3000 48 83 43 4 3000         # 16 sets (the stored run used the standard
+                                                                         #   solver, then MITM=4 IDS=runs/ps83_J4_w3000.capped
+                                                                         #   ./plain_search 83 43 4 3000 1 for the 8 capped cores)
+    NEWP=83 HYBRID=20000000 ./run_plain.sh ps97_J4_w3000_new 12 97 43 4 3000     # +1 set
+    NEWP=97 HYBRID=20000000 ./run_plain.sh ps101_J4_w3000_new 4 101 43 4 3000    # +0
+    HYBRID=20000000 ./run_plain.sh ps97_J5 4 97 43 5 228 ; NEWP=97 HYBRID=20000000 ./run_plain.sh ps101_J5_new 1 101 43 5 228   # none
+    tests/mitm_gate.sh ; ALT="HYBRID=2000" tests/mitm_gate.sh            # gates of the exact fixer solver
+    python3 tests/sol_to_sets.py --size 43 solutions43.txt runs/ps*.sol > solutions_min.txt

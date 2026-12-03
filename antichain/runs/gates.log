@@ -28,3 +28,27 @@
 [planted 41+1 full slack, root list] DONE cases=1 failures=0
 [planted 41+1 shift 1/200] DONE cases=3 failures=0
 === end (the last two gates were run separately: the suite exceeded a 10-minute limit)
+=== 2026-12-03T22:36:24Z tests/mitm_gate.sh (plain_search md5 8a997b5f3851)
+ok   plain_search 47 44 5 400 SLICE=0/1 : 60 solutions, identical (done cores=4922 sols=60 capped=0) 
+ok   plain_search 47 45 5 300 SLICE=0/80 : 0 solutions, identical (done cores=2711024 sols=0 capped=0) 
+ok   plain_search 61 43 4 600 SLICE=0/8 : 0 solutions, identical (done cores=498825 sols=0 capped=0) 
+ok   plain_search 61 43 4 600 SLICE=1/8 : 1 solutions, identical (done cores=498825 sols=1 capped=0) 
+ok   plain_search 43 44 4 300 SLICE=0/1 : 0 solutions, identical (done cores=25724 sols=0 capped=0) 
+ok   plain_search 43 44 3 300 SLICE=0/60 : 0 solutions, identical (done cores=3423742 sols=0 capped=0) 
+GATE PASSED (MITM=1)
+=== 2026-12-03T22:31Z ALT="HYBRID=2000" tests/mitm_gate.sh (same source)
+ok   plain_search 47 44 5 400 SLICE=0/1 : 60 solutions, identical (done cores=4922 sols=60 capped=0) hybrid: 529 cores solved by the meet-in-the-middle solver
+ok   plain_search 47 45 5 300 SLICE=0/80 : 0 solutions, identical (done cores=2711024 sols=0 capped=0) hybrid: 1708 cores solved by the meet-in-the-middle solver
+ok   plain_search 61 43 4 600 SLICE=0/8 : 0 solutions, identical (done cores=498825 sols=0 capped=0) hybrid: 13330 cores solved by the meet-in-the-middle solver
+ok   plain_search 61 43 4 600 SLICE=1/8 : 1 solutions, identical (done cores=498825 sols=1 capped=0) hybrid: 13287 cores solved by the meet-in-the-middle solver
+ok   plain_search 43 44 4 300 SLICE=0/1 : 0 solutions, identical (done cores=25724 sols=0 capped=0) hybrid: 480 cores solved by the meet-in-the-middle solver
+ok   plain_search 43 44 3 300 SLICE=0/60 : 0 solutions, identical (done cores=3423742 sols=0 capped=0) hybrid: 7 cores solved by the meet-in-the-middle solver
+GATE PASSED (HYBRID=2000)
+=== 2026-12-03T22:20Z tests/mitm_gate.sh, earlier run with coarser slices (before the HYBRID option was added; MITM code unchanged since)
+ok   plain_search 47 44 5 400 SLICE=0/1 : 60 solutions, identical
+ok   plain_search 47 45 5 300 SLICE=0/40 : 2 solutions, identical
+ok   plain_search 61 43 4 600 SLICE=0/4 : 2 solutions, identical
+ok   plain_search 61 43 4 600 SLICE=1/4 : 6 solutions, identical
+ok   plain_search 43 44 4 300 SLICE=0/1 : 0 solutions, identical
+ok   plain_search 43 44 3 300 SLICE=0/30 : 0 solutions, identical
+MITM GATE PASSED
