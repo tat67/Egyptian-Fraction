@@ -196,6 +196,63 @@ pending, i.e. the whole search tree has been covered.
 5. Processing order: with the large primes first (default) a large prime in `U` immediately gives a list, and all lists
    die. Total for K = 42, J = 1: 230,116 nodes, 211,896 materialisations, 2,010 candidates, 264 s on 4 threads.
 
+### 2.10 Root list (`--rootlist`, J = 1): all `n` that pass the loss test at the root
+
+*Why.* For K = 43 the slack is larger (root budget 0.0314 instead of 0.0244) and the M-first search of 2.4/2.5 no longer
+dies quickly: with one or two large primes in `U` the candidate list is too long to be written down, and every node with
+three primes in `U` needs a meet-in-the-middle of about 1.5 million parts (1 s) that returns nothing. Measured
+(`runs/k43_J1_umode.log`): 9 ppm of the tree in 520 s on 4 threads. A sample showed, however, that only about 10^5..10^6
+integers `n` pass the *exact* loss test at the root. So the list is built once, at the root, and the DFS runs in list mode
+from the first node.
+
+*Statement.* Let `bS = LAM k + surSuf[0] - T_dn`. The root list is
+
+    V = { n = prod_q q^{e_q} :  0 <= e_q <= E_q (primes of the table),  n > L,
+          sum_{q big} L_q[req_q(n) - s0_q]  <=  bS + ceil(2^60 / max(n, L+1)) }
+
+(`req_q(n)` = the final state forced by `n`, 2.3; `req_q = 0` if `q` does not divide `n`; `s0` = initial state).
+**Every solution `(M, n)` has `n in V`:** by 2.3 `n` is a product of table primes with `e_q <= E_q`; apply the Claim of
+2.7 with `idx = 0` (the variant "rank(q) <= rc": all big primes) and `F = M`: `R_q = req_q(n) - s0_q`, and
+`sum_M up >= T_dn - ceil(2^60/n)`. After that the search is exactly the list mode of 2.5, which needs only that the list
+contains the `n` of every solution below the node. (In list mode every candidate is re-tested at every filter step, so
+the root list need not be minimal; it must be complete.)
+
+*Enumeration (exact).* `nb = 9`: the primes of index `< nb` (2..23) are the only ones with `E_q > 1` (checked by the
+program). Write `n = a b`, `a` = product of a set `A` of primes of index `>= nb` (exponent 1), `b` over all exponent
+vectors of the primes `< 29` (`B` side, 102,060 values for L = 1140). For a prime `q in A` the cost depends only on
+`x_q = n/q mod q`: `inCost_q(x) = L_q[-1/x - s0_q]`; for `q` not in `A`: `out_q = L_q[-s0_q]`; `minIn_q = min_x inCost_q`.
+
+* The sets `A` are enumerated by a DFS, largest prime first ("next chosen prime" loop). A branch is cut when
+  `(out-costs of the primes already skipped) + sum_{q in A} minIn_q + sum_{undecided} min(out, minIn) + lowMin > lim`,
+  with `lowMin = sum over the big primes < 29 of min_R L_q[R]` and
+  `lim = bS + ceil(2^60/max(a_cur, L+1))`, `a_cur` = product of the primes chosen so far (evaluated for the first three
+  primes of `A`, kept afterwards; `lim <= bmax := bS + ceil(2^60/(L+1))`). All terms on the left are lower bounds of the
+  true costs; every `n` below the branch is a multiple of `a_cur`, so `n >= max(a_cur, L+1)` and `lim` is an upper bound
+  of the right-hand side of the defining inequality: no `n in V` is lost.
+* For a complete set `A` with `|A| >= 2`, let `p1 > p2` be its two largest primes and `rem = bmax - (lower bound of A)`.
+  For every pair of residues `(x1, x2)` with `inCost_{p1}(x1) - minIn_{p1} + inCost_{p2}(x2) - minIn_{p2} <= rem` (lists
+  sorted by cost), `b` must satisfy `b = x1 (a/p1)^{-1} (mod p1)` and `b = x2 (a/p2)^{-1} (mod p2)`; these `b` are read
+  from a table of the `B` side bucketed by `(b mod p1, b mod p2)` (built once per pair `(p1, p2)`). An `n in V` has
+  residues `(x1, x2)` satisfying that inequality, so its `b` is found in the corresponding bucket.
+  For `|A| <= 1` all `b` are tried. (`rem` is computed with `lim` instead of `bmax`; same argument.)
+* Residues modulo the primes of `A` are stored as discrete logarithms (one primitive root per prime, tables `lg`, `lgp`,
+  `blog`), so that products become additions and the inner loops contain no division; `b = x (a/p)^{-1}` becomes
+  `log b = log x - log(a/p) (mod p-1)`. This is a change of representation only (all residues involved are units).
+* Each `(A, b)` is then checked prime by prime (costs of the other primes of `A`, cut when the partial sum plus the
+  remaining lower bounds exceeds `bmax`), and every survivor is re-tested by `rootTest()`, which evaluates the defining
+  inequality of `V` from scratch. So the output is exactly `V` provided the enumeration is complete.
+* Parallel/resumable: one task per pair `(p1, p2)` (plus `|A| <= 1`); finished tasks and their candidates are appended
+  to `PREFIX.root`.
+
+*Complexity.* Number of DFS nodes = number of sets `A` whose lower bound fits the budget (K = 42: 7.3*10^9 with the
+per-node limit, 1.2*10^10 with `bmax`; K = 43: see section 7), each with about one table lookup; the `B` table has
+`|B|/(p1 p2)` entries per bucket.
+
+*Validation.* `ROOTCHECK=1` compares the list with a plain enumeration of all `n` (all subsets of primes, all exponents,
+at most `--nprimes` primes) tested by `rootTest()`; used in every brute-force gate run and at real scale (L = 1140,
+K = 43) with `--nprimes 3, 4, 5`: 455 / 2,548 / 9,494 candidates, each list identical to the brute force over
+284,581 / 8,298,175 / 191,237,821 integers `n`. See section 3 for the other gates of this mode.
+
 ## 3. Gates (all passed with the final binary; logs in `runs/gates.log`)
 
 | gate | what | result |

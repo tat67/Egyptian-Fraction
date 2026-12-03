@@ -10,6 +10,7 @@
 // build:  g++ -O3 -march=native -pthread -o padic_search padic_search.cpp
 // usage:  ./padic_search L K J [--semi] [--target a b] [--threads T] [--split P] [--time SEC] [--ckpt PREFIX]
 //                              [--cmax N] [--noprune] [--quiet] [--budget SEC] [--budgetnodes N] [--forcesplit D] [--first LO HI] [--noloss]
+//                              [--rootlist]   (J = 1: start from the list of all n that pass the loss test at the root, NOTES 2.10)
 #include <bits/stdc++.h>
 #include <atomic>
 #include <thread>
@@ -232,6 +233,7 @@ static int NPRIMES = 1000;          // optional restriction: n has at most NPRIM
 static size_t SIDECAP = 1 << 21;
 static long BUDGETMS = 0; static u64 BUDGETNODES = 0; static int FORCESPLIT = 0;
 struct Searcher; static vector<Searcher*> allS; static int WATCH = 0;
+static bool ROOTLIST = false; static vector<Cand> rootCands;   // --rootlist (NOTES 2.10): all n passing the exact loss test at the root
 
 
 struct Searcher {
@@ -479,11 +481,203 @@ struct Searcher {
         nch = 0; nU = 0; memset(Uexp, 0, sizeof Uexp); memset(dead[0], 0, sizeof dead[0]); forced = f; flen = fl; fpos = 0;
         Ctx c; c.ldepth = 0; c.ncur = 1; c.allmask = 0; c.chkB0 = np + 10; c.chkN = 0; rootCand.key = 0;
         if (J == 0) { rootCand.mask = 0; rootCand.nsat = SATMAX; memset(rootCand.ex, 0, 9); c.mat = true; c.lp = &rootCand; c.ln = 1; c.LO = T_dn - 1; }
+        else if (ROOTLIST) { c.mat = true; c.lp = rootCands.data(); c.ln = (int)rootCands.size(); c.LO = T_dn - ceilInv((u64)L + 1); if (c.ln == 0) return; }
         else { c.mat = false; c.lp = nullptr; c.ln = 0; c.LO = T_dn - ceilInv((u64)L + 1); }
         if (N == 0 || Kmain == 0) return;
         rec(0, Kmain, 0, 0, c);
     }
 };
+
+
+// ---------- root list (NOTES 2.10) ----------------------------------------------------------------------------------
+// All n = prod q^e (primes of the table, e <= E_q, n > L, at most NPRIMES primes) that pass the loss test 2.7 at the root:
+//     sum over the big primes q of  L_q[req_q(n) - s0_q]  <=  LAM*k + surSuf[0] - T_dn + ceil(2^60 / max(n, L+1)).
+// Every n of a solution is in this list (2.3 and the Claim of 2.7 with idx = 0).  Enumeration: n = a * b, a = product of a set A of
+// primes of index >= nb (exponent 1), b over all exponent vectors of the primes of index < nb.  The sets A are enumerated by a
+// DFS (largest prime first) pruned by lower bounds of the loss; for |A| >= 2 the cofactors b are looked up in a table indexed by
+// (b mod p1, b mod p2), p1 > p2 the two largest primes of A: for every pair of affordable residues (n/p1 mod p1, n/p2 mod p2)
+// the residues of b are determined.  Every (A, b) that survives the incremental tests is finally re-tested by rootTest().
+static i64 rootBS = 0;
+static u32 reqStateG(u128 mask, const u8* ex, int q) {
+    int e = (mask >> q & 1) ? (q < 9 ? ex[q] : 1) : 0; if (!e) return 0;
+    u32 m = powtab[q][e]; u32 P = Searcher::prodExcept(mask, ex, q, m); u32 u = (m - invmod(P, m)) % m; return (u32)((u64)u * powtab[q][Eq[q] - e] % modq[q]);
+}
+static bool rootTest(u128 mask, const u8* ex, u64 nsat) {
+    if (LIDX >= np) return true;
+    i64 lim = rootBS + ceilInv(max(nsat, (u64)L + 1)), t = 0;
+    for (int q = LIDX; q < np; q++) { u32 m = modq[q]; u32 req = reqStateG(mask, ex, q); i64 c = Ltab[Loff[q] + (req + m - s0[q]) % m]; if (c >= LINF) return false; t += c; if (t > lim) return false; }
+    return true;
+}
+struct RootEnum {
+    // residues modulo a prime p of the A side are kept as discrete logarithms (base: a primitive root of p), so that the
+    // inner loops need no division:  lg[q][x], lgp[q][j] = log of primes[j] mod p,  blog = logs of the B side
+    int nb = 0, nB = 0; i64 bmax = 0, lowMin = 0;
+    vector<i64> outC, minIn, sufMin, outPre; vector<int> infPre;
+    vector<vector<pair<i64, u32>>> G;            // (cost, log of x = n/q mod q), ascending cost
+    vector<vector<i64>> inCostL;                 // inCostL[q][log x]
+    vector<vector<unsigned short>> lg, lgp;
+    struct BE { u128 val, mask; u64 nsat; i64 lb; u8 ex[9]; u8 npr; };
+    vector<BE> B; vector<unsigned short> blog;
+    atomic<bool> stop{false}; atomic<u64> totNodes{0}, totLook{0}, totHits{0};
+    static inline i64 sadd(i64 a, i64 b) { i64 x = a + b; return x >= LINF ? LINF : x; }
+    static inline i64 Lc(int q, u32 R) { return (LIDX < np && q >= LIDX) ? Ltab[Loff[q] + R] : 0; }
+    bool timeUp() const { return timeLimit && chrono::duration_cast<chrono::milliseconds>(chrono::steady_clock::now() - tStart).count() >= timeLimit * 1000; }
+    void init() {
+        nb = min(np, 9); rootBS = LIDX < np ? LAM * (i64)Kmain + surSuf[0] - T_dn : ONE; bmax = rootBS + ceilInv((u64)L + 1);
+        outC.assign(np, 0); minIn.assign(np, LINF); G.assign(np, {}); inCostL.assign(np, {}); lg.assign(np, {}); lgp.assign(np, {});
+        for (int q = 0; q < np; q++) outC[q] = Lc(q, (modq[q] - s0[q]) % modq[q]);
+        for (int q = nb; q < np; q++) { u32 p = primes[q];
+            // primitive root and logarithm table
+            u32 g = 2; for (;; g++) { u32 x = 1; u32 ord = 0; do { x = (u32)((u64)x * g % p); ord++; } while (x != 1); if (ord == p - 1) break; }
+            lg[q].assign(p, 0); { u32 x = 1; for (u32 l = 0; l + 1 < p; l++) { lg[q][x] = (unsigned short)l; x = (u32)((u64)x * g % p); } }
+            lgp[q].assign(np, 0); for (int j = 0; j < np; j++) if (j != q) lgp[q][j] = lg[q][primes[j] % p];
+            if (Eq[q] < 1) continue; inCostL[q].assign(p, LINF);
+            for (u32 x = 1; x < p; x++) { u32 ix = invmod(x, p); u32 f = (p - ix) % p; i64 c = Lc(q, (f + p - s0[q]) % p); inCostL[q][lg[q][x]] = c; if (c < LINF) { G[q].push_back({c, (u32)lg[q][x]}); if (c < minIn[q]) minIn[q] = c; } }
+            sort(G[q].begin(), G[q].end()); }
+        lowMin = 0; if (LIDX < np) for (int j = LIDX; j < nb; j++) lowMin = sadd(lowMin, Lmin1[j]);
+        sufMin.assign(np + 1, 0); outPre.assign(np + 1, 0); infPre.assign(np + 1, 0);
+        for (int j = nb; j < np; j++) { sufMin[j + 1] = sadd(sufMin[j], min(outC[j], minIn[j])); outPre[j + 1] = outC[j] >= LINF ? outPre[j] : outPre[j] + outC[j]; infPre[j + 1] = infPre[j] + (outC[j] >= LINF); }
+        // B side: all exponent vectors of the primes of index < nb
+        B.clear(); BE b0; b0.val = 1; b0.mask = 0; b0.nsat = 1; b0.lb = 0; memset(b0.ex, 0, 9); b0.npr = 0; vector<BE> cur(1, b0);
+        for (int j = 0; j < nb; j++) { vector<BE> nx; for (auto& b : cur) for (int e = 0; e <= Eq[j]; e++) { BE c = b;
+                if (e == 0) { if (LIDX < np && j >= LIDX) { if (outC[j] >= LINF) continue; c.lb += outC[j]; if (c.lb > bmax) continue; } }
+                else { if (c.npr + 1 > NPRIMES) continue; c.val *= powtab[j][e]; c.nsat = satmul(c.nsat, powtab[j][e]); c.mask |= (u128)1 << j; c.ex[j] = (u8)e; c.npr++; }
+                nx.push_back(c); }
+            cur.swap(nx); }
+        B.swap(cur); nB = B.size();
+        blog.assign((size_t)max(np - nb, 0) * nB, 0);
+        for (int q = nb; q < np; q++) { u32 p = primes[q]; unsigned short* m = &blog[(size_t)(q - nb) * nB]; for (int i = 0; i < nB; i++) m[i] = lg[q][(u32)(B[i].val % p)]; }
+    }
+    struct RTh {
+        vector<int> start, items, cur; int ch[MAXP]; int k = 0; u32 r3[MAXP + 1][3]; u64 asat[MAXP + 1]; u128 amask[MAXP + 1]; i64 minInSum[MAXP + 1], lim[MAXP + 1];
+        u32 ares[MAXP]; bool lazy = false; vector<Cand> out; u64 nodes = 0, look = 0, hits = 0;
+    };
+    void reset(RTh& t) const { t.k = 0; t.asat[0] = 1; t.amask[0] = 0; t.minInSum[0] = 0; t.lim[0] = bmax; t.out.clear(); }
+    // lim[k]: upper bound of the right-hand side of the root test for every n divisible by the current a (n >= a)
+    void pushPrime(RTh& t, int j) const {
+        int k = t.k; u32 p = primes[j];
+        for (int i = 0; i < 3 && i < k; i++) { int qi = t.ch[i]; u32 x = t.r3[k][i] + lgp[qi][j], m = primes[qi] - 1; t.r3[k + 1][i] = x >= m ? x - m : x; }
+        if (k < 3) { u32 x = 0, m = p - 1; for (int i = 0; i < k; i++) { x += lgp[j][t.ch[i]]; if (x >= m) x -= m; } t.r3[k + 1][k] = x; }
+        t.ch[k] = j; t.asat[k + 1] = satmul(t.asat[k], p); t.amask[k + 1] = t.amask[k] | (u128)1 << j; t.minInSum[k + 1] = t.minInSum[k] + minIn[j];
+        t.lim[k + 1] = k < 3 ? rootBS + ceilInv(max(t.asat[k + 1], (u64)L + 1)) : t.lim[k]; t.k = k + 1;
+    }
+    void buildPair(RTh& t) const {
+        int q1 = t.ch[0], q2 = t.ch[1]; u32 m2n = primes[q2] - 1; size_t sz = (size_t)(primes[q1] - 1) * m2n;
+        t.start.assign(sz + 1, 0); t.items.resize(nB); const unsigned short* m1 = &blog[(size_t)(q1 - nb) * nB]; const unsigned short* m2 = &blog[(size_t)(q2 - nb) * nB];
+        for (int i = 0; i < nB; i++) t.start[(size_t)m1[i] * m2n + m2[i] + 1]++;
+        for (size_t x = 1; x <= sz; x++) t.start[x] += t.start[x - 1];
+        t.cur.assign(t.start.begin(), t.start.end() - 1);
+        for (int i = 0; i < nB; i++) t.items[t.cur[(size_t)m1[i] * m2n + m2[i]]++] = i;
+    }
+    void fillLazy(RTh& t) const { int k = t.k; for (int i = 3; i < k; i++) { int q = t.ch[i]; u32 m = primes[q] - 1, x = 0; for (int h = 0; h < k; h++) if (h != i) { x += lgp[q][t.ch[h]]; if (x >= m) x -= m; } t.ares[i] = x; } t.lazy = true; }
+    // (A, b): the exact costs of the first `from` primes of A are already in `cost`
+    void check(RTh& t, int bi, i64 cost, int from) const {
+        int k = t.k; const BE& b = B[bi]; i64 restIn = t.minInSum[k]; for (int i = 0; i < from; i++) restIn -= minIn[t.ch[i]];
+        i64 lowlb = max(lowMin, b.lb), lim = t.lim[k];
+        for (int i = from; i < k; i++) { int q = t.ch[i]; u32 m = primes[q] - 1, aq;
+            if (i < 3) aq = t.r3[k][i]; else { if (!t.lazy) fillLazy(t); aq = t.ares[i]; }
+            u32 x = aq + blog[(size_t)(q - nb) * nB + bi]; if (x >= m) x -= m; i64 c = inCostL[q][x]; if (c >= LINF) return;
+            restIn -= minIn[q]; cost += c; if (cost + restIn + lowlb > lim) return; }
+        if (cost + lowlb > lim) return;
+        Cand cd; cd.mask = t.amask[k] | b.mask; memcpy(cd.ex, b.ex, 9); cd.nsat = satmul(t.asat[k], b.nsat); cd.key = 0;
+        if (cd.nsat <= (u64)L) return; if (k + b.npr > NPRIMES) return;
+        if (!rootTest(cd.mask, cd.ex, cd.nsat)) return;
+        t.out.push_back(cd);
+    }
+    // A = t.ch[0..k-1] taken as the complete set of primes of index >= nb; cfix = out-costs of all other primes of index >= nb
+    void process(RTh& t, i64 cfix) const {
+        int k = t.k; i64 lim = t.lim[k], lb = cfix + t.minInSum[k] + lowMin; if (lb > lim) return; t.lazy = false; i64 rem = lim - lb;
+        if (k < 2) { for (int bi = 0; bi < nB; bi++) { t.hits++; check(t, bi, cfix, 0); } return; }
+        int q1 = t.ch[0], q2 = t.ch[1]; u32 m1 = primes[q1] - 1, m2 = primes[q2] - 1, a1 = m1 - t.r3[k][0], a2 = m2 - t.r3[k][1];
+        const int* st = t.start.data(); const int* it = t.items.data(); i64 mi1 = minIn[q1], mi2 = minIn[q2];
+        if (k == 2) {
+            for (auto& g1 : G[q1]) { i64 d1 = g1.first - mi1; if (d1 > rem) break; u32 b1 = g1.second + a1; if (b1 >= m1) b1 -= m1;
+                for (auto& g2 : G[q2]) { i64 d2 = g2.first - mi2; if (d1 + d2 > rem) break; u32 b2 = g2.second + a2; if (b2 >= m2) b2 -= m2;
+                    size_t key = (size_t)b1 * m2 + b2; t.look++; for (int z = st[key]; z < st[key + 1]; z++) { t.hits++; check(t, it[z], cfix + g1.first + g2.first, 2); } } }
+            return; }
+        // k >= 3: the third prime of A is tested inline
+        int q3 = t.ch[2]; u32 m3 = primes[q3] - 1, a3 = t.r3[k][2]; const unsigned short* bl3 = &blog[(size_t)(q3 - nb) * nB]; const i64* ic3 = inCostL[q3].data();
+        i64 slack3 = lim - cfix - (t.minInSum[k] - mi1 - mi2 - minIn[q3]) - lowMin;          // budget for the exact costs of the first three primes
+        for (auto& g1 : G[q1]) { i64 d1 = g1.first - mi1; if (d1 > rem) break; u32 b1 = g1.second + a1; if (b1 >= m1) b1 -= m1;
+            for (auto& g2 : G[q2]) { i64 d2 = g2.first - mi2; if (d1 + d2 > rem) break; u32 b2 = g2.second + a2; if (b2 >= m2) b2 -= m2;
+                size_t key = (size_t)b1 * m2 + b2; t.look++; i64 c12 = g1.first + g2.first;
+                for (int z = st[key]; z < st[key + 1]; z++) { int bi = it[z]; t.hits++; u32 x = a3 + bl3[bi]; if (x >= m3) x -= m3; i64 c3 = ic3[x]; if (c12 + c3 > slack3) continue;
+                    check(t, bi, cfix + c12 + c3, 3); } } }
+    }
+    // all primes of index >= li are decided (k >= 2); fixedOut = out-costs of the decided primes that are not in A
+    void dfs(RTh& t, int li, i64 fixedOut) {
+        t.nodes++; if ((t.nodes & 0x3ffff) == 0 && (stop || timeUp())) stop = true; if (stop) return;
+        if (infPre[li] == 0) process(t, fixedOut + outPre[li]);
+        int k = t.k; i64 lim = t.lim[k], base = fixedOut + t.minInSum[k] + lowMin, skipped = 0;
+        for (int j = li - 1; j >= nb; j--) {
+            if (Eq[j] >= 1 && minIn[j] < LINF && k < NPRIMES && base + skipped + minIn[j] + sufMin[j] <= lim) { pushPrime(t, j); dfs(t, j, fixedOut + skipped); t.k = k; if (stop) return; }
+            if (outC[j] >= LINF) break; skipped += outC[j]; if (base + skipped + sufMin[j] > lim) break;
+        }
+    }
+    // task (j1, j2): the two largest primes of A are j1 > j2 (j2 = -1: A = {j1}; j1 = -1: A empty).  false = interrupted
+    bool runTask(RTh& t, int j1, int j2) {
+        reset(t);
+        if (j1 < 0) { if (infPre[np] == 0) process(t, outPre[np]); return !stop; }
+        i64 fo = 0; for (int j = np - 1; j > j1; j--) { if (outC[j] >= LINF) return true; fo += outC[j]; }
+        if (Eq[j1] < 1 || minIn[j1] >= LINF || NPRIMES < 1) return true;
+        pushPrime(t, j1);
+        if (j2 < 0) { if (infPre[j1] == 0) process(t, fo + outPre[j1]); return !stop; }
+        for (int j = j1 - 1; j > j2; j--) { if (outC[j] >= LINF) return true; fo += outC[j]; }
+        if (Eq[j2] < 1 || minIn[j2] >= LINF || NPRIMES < 2) return true;
+        if (fo + t.minInSum[1] + minIn[j2] + sufMin[j2] + lowMin > bmax) return true;
+        pushPrime(t, j2); buildPair(t); dfs(t, j2, fo); return !stop;
+    }
+};
+// returns true if the list is complete.  ckpt (optional): resumable file PREFIX.root
+static bool buildRootList(int threads, const string& ckpt, u64 h) {
+    static RootEnum R; R.init();
+    vector<pair<int, int>> tasks; tasks.push_back({-1, -1});
+    for (int j1 = np - 1; j1 >= R.nb; j1--) { tasks.push_back({j1, -1}); for (int j2 = j1 - 1; j2 >= R.nb; j2--) tasks.push_back({j1, j2}); }
+    int nt = tasks.size(); vector<char> done(nt, 0); vector<vector<Cand>> res(nt); string rf = ckpt + ".root"; FILE* cf = nullptr; long ndone = 0;
+    auto wr = [&](FILE* f, int id) { for (auto& c : res[id]) { fprintf(f, "C %d %llx %llx %llu", id, (unsigned long long)(c.mask >> 64), (unsigned long long)c.mask, (unsigned long long)c.nsat); for (int j = 0; j < 9; j++) fprintf(f, " %d", c.ex[j]); fprintf(f, "\n"); } fprintf(f, "T %d %zu\n", id, res[id].size()); };
+    if (!ckpt.empty()) {
+        FILE* f = fopen(rf.c_str(), "r");
+        if (f) { char* line = nullptr; size_t cap = 0; ssize_t len; bool first = true; map<int, vector<Cand>> tmp;
+            while ((len = getline(&line, &cap, f)) > 0) { if (line[len - 1] != '\n') break;
+                if (first) { unsigned long long hh; int n2; if (sscanf(line, "H %llu %d", &hh, &n2) != 2 || hh != h || n2 != nt) { fprintf(stderr, "root checkpoint %s belongs to a different run\n", rf.c_str()); exit(1); } first = false; continue; }
+                if (line[0] == 'C') { int id; unsigned long long mh, ml, ns; int e[9]; if (sscanf(line, "C %d %llx %llx %llu %d %d %d %d %d %d %d %d %d", &id, &mh, &ml, &ns, e, e + 1, e + 2, e + 3, e + 4, e + 5, e + 6, e + 7, e + 8) != 13) break;
+                    Cand c; c.mask = (u128)mh << 64 | ml; c.nsat = ns; c.key = 0; for (int j = 0; j < 9; j++) c.ex[j] = (u8)e[j]; tmp[id].push_back(c); }
+                else if (line[0] == 'T') { int id; unsigned long cnt; if (sscanf(line, "T %d %lu", &id, &cnt) != 2 || id < 0 || id >= nt) break; auto& v = tmp[id]; if (v.size() < cnt) break; res[id].assign(v.end() - cnt, v.end()); done[id] = 1; v.clear(); } }
+            free(line); fclose(f); }
+        // rewrite a clean file, then append
+        string tmpf = rf + ".tmp"; f = fopen(tmpf.c_str(), "w"); fprintf(f, "H %llu %d\n", (unsigned long long)h, nt); for (int id = 0; id < nt; id++) if (done[id]) { wr(f, id); ndone++; } fclose(f); rename(tmpf.c_str(), rf.c_str());
+        cf = fopen(rf.c_str(), "a");
+    }
+    printf("root list: %d tasks (%ld done before), B side %d cofactors, budget %lld / 2^60\n", nt, ndone, R.nB, (long long)R.bmax); fflush(stdout);
+    atomic<int> next(0); mutex mu; atomic<long> ndoneA(ndone);
+    auto worker = [&]() { RootEnum::RTh t;
+        for (;;) { int id = next++; if (id >= nt || R.stop) break; if (done[id]) continue;
+            bool ok = R.runTask(t, tasks[id].first, tasks[id].second);
+            if (!ok) break;
+            lock_guard<mutex> lk(mu); res[id] = t.out; done[id] = 1; ndoneA++; if (cf) { wr(cf, id); fflush(cf); } }
+        R.totNodes += t.nodes; R.totLook += t.look; R.totHits += t.hits; };
+    vector<thread> th; for (int i = 0; i < threads; i++) th.emplace_back(worker); for (auto& x : th) x.join(); if (cf) fclose(cf);
+    bool complete = true; for (int id = 0; id < nt; id++) if (!done[id]) complete = false;
+    rootCands.clear(); if (complete) for (int id = 0; id < nt; id++) for (auto& c : res[id]) rootCands.push_back(c);
+    long ms = chrono::duration_cast<chrono::milliseconds>(chrono::steady_clock::now() - tStart).count();
+    printf("root list: tasks done %ld/%d, candidates %zu, nodes=%llu lookups=%llu checks=%llu, %ld ms, complete=%d\n", (long)ndoneA, nt, rootCands.size(), (unsigned long long)R.totNodes, (unsigned long long)R.totLook, (unsigned long long)R.totHits, ms, (int)complete); fflush(stdout);
+    if (!complete) return false;
+    for (auto& c : rootCands) Searcher::setKey(c);
+    sort(rootCands.begin(), rootCands.end(), [](const Cand& x, const Cand& y) { return x.key > y.key; });
+    if (getenv("ROOTCHECK")) { // brute force over all n (at most NPRIMES primes): the list must be exactly the set of n passing rootTest
+        vector<pair<u128, array<u8, 9>>> a, b; for (auto& c : rootCands) { array<u8, 9> e; memcpy(e.data(), c.ex, 9); a.push_back({c.mask, e}); }
+        u64 cnt = 0; bool over = false; u8 ex[9]; memset(ex, 0, 9);
+        function<void(int, u128, u64, int)> rec = [&](int q, u128 mask, u64 ns, int npr) {
+            if (over) return; if (++cnt > 400000000ULL) { over = true; return; }
+            if (ns > (u64)L && rootTest(mask, ex, ns)) { array<u8, 9> e; memcpy(e.data(), ex, 9); b.push_back({mask, e}); }
+            if (npr >= NPRIMES) return;
+            for (int j = q; j < np; j++) for (int e = 1; e <= Eq[j]; e++) { if (j < 9) ex[j] = (u8)e; rec(j + 1, mask | (u128)1 << j, satmul(ns, powtab[j][e]), npr + 1); if (j < 9) ex[j] = 0; } };
+        rec(0, 0, 1, 0);
+        if (over) printf("ROOTCHECK skipped (too many n)\n");
+        else { sort(a.begin(), a.end()); sort(b.begin(), b.end()); if (a != b) { printf("ROOTCHECK FAILED: list %zu, brute force %zu\n", a.size(), b.size()); exit(3); } printf("ROOTCHECK ok: %zu candidates = brute force over %llu n\n", a.size(), (unsigned long long)cnt); }
+    }
+    return true;
+}
 
 int main(int argc, char** argv) {
     if (argc < 4) { fprintf(stderr, "usage: %s L K J [--semi] [--target a b] [--threads T] [--split P] [--time SEC] [--ckpt PREFIX] [--cmax N] [--noprune] [--quiet]\n", argv[0]); return 1; }
@@ -492,7 +686,7 @@ int main(int argc, char** argv) {
         if (a == "--semi") SEMI = true; else if (a == "--noprune") NOPRUNE = true; else if (a == "--quiet") QUIET = true;
         else if (a == "--target") { TA = atoll(argv[++i]); TB = atoll(argv[++i]); } else if (a == "--threads") threads = atoi(argv[++i]);
         else if (a == "--split") splitP = atoi(argv[++i]); else if (a == "--time") timeLimit = atol(argv[++i]); else if (a == "--ckpt") ckpt = argv[++i];
-        else if (a == "--cmax") CMAX = atoll(argv[++i]); else if (a == "--nprimes") NPRIMES = atoi(argv[++i]); else if (a == "--watch") WATCH = atoi(argv[++i]); else if (a == "--first") { FIRST_LO = atoi(argv[++i]); FIRST_HI = atoi(argv[++i]); } else if (a == "--sidecap") SIDECAP = atoll(argv[++i]); else if (a == "--noloss") NOLOSS = true; else if (a == "--mdbg") MDBG = true;
+        else if (a == "--cmax") CMAX = atoll(argv[++i]); else if (a == "--nprimes") NPRIMES = atoi(argv[++i]); else if (a == "--watch") WATCH = atoi(argv[++i]); else if (a == "--first") { FIRST_LO = atoi(argv[++i]); FIRST_HI = atoi(argv[++i]); } else if (a == "--sidecap") SIDECAP = atoll(argv[++i]); else if (a == "--noloss") NOLOSS = true; else if (a == "--mdbg") MDBG = true; else if (a == "--rootlist") ROOTLIST = true;
         else if (a == "--plant") { string sv = argv[++i]; size_t p = 0; while (p < sv.size()) { while (p < sv.size() && sv[p] == ' ') p++; if (p >= sv.size()) break; u128 x = 0; while (p < sv.size() && sv[p] != ' ') { x = x * 10 + (sv[p] - '0'); p++; } PLANT.push_back(x); } } else if (a == "--budget") BUDGETMS = atol(argv[++i]) * 1000; else if (a == "--budgetms") BUDGETMS = atol(argv[++i]); else if (a == "--budgetnodes") BUDGETNODES = atoll(argv[++i]); else if (a == "--forcesplit") FORCESPLIT = atoi(argv[++i]); else { fprintf(stderr, "unknown option %s\n", a.c_str()); return 1; } }
     if (J < 0 || Kmain < 1 || Kmain > MAXK - 2) { fprintf(stderr, "bad K/J\n"); return 1; }
     { u64 g = __gcd(TA, TB); TA /= g; TB /= g; }
@@ -525,6 +719,7 @@ int main(int argc, char** argv) {
       if (FIRST_HI < FIRST_LO || (int)ord.size() != np) { ord.clear(); for (int q = np - 1; q >= 0; q--) ord.push_back(q); }
       for (int i = 0; i < np; i++) { byRank[np - 1 - i] = ord[i]; rankOf[ord[i]] = np - 1 - i; } }
     buildUniverse(vals); buildLossTables();
+    if (getenv("ELDUMP")) { printf("ELDUMP"); for (int i = 0; i < N; i++) printf(" %d", el[i].v); printf("\n"); }
     printf("loss tables: LIDX=%d (prime %d) LAM=%lld/2^60\n", LIDX, LIDX < np ? primes[LIDX] : 0, (long long)LAM);
     if (getenv("LOSSDUMP") && LIDX < np) { i64 slack0 = LAM * Kmain + surSuf[0] - LO0; printf("root Lagrangian slack = %lld (ub slack %lld)\n", (long long)slack0, (long long)(ubSuf[0][Kmain] - LO0));
         for (int q = LIDX; q < np; q++) { u32 m = modq[q]; int good = 0; for (u32 r = 0; r < m; r++) if (Ltab[Loff[q] + r] <= slack0) good++;
@@ -536,6 +731,9 @@ int main(int argc, char** argv) {
     // ---- adaptive task tree (NOTES 2.8).  A task is a prefix p = (i_1 < ... < i_k) of element indices: "the first k elements
     // of M (in processing order) are exactly p".  A task that exceeds its budget is replaced by its children p + (i), i > i_k.
     u64 h = 1469598103934665603ULL; for (auto& e : el) { h ^= e.v; h *= 1099511628211ULL; } h ^= (u64)L * 1000003 + K * 1009 + J * 17 + (SEMI ? 7 : 0) + TA * 31 + TB * 37 + NPRIMES * 977;
+    if (J != 1) ROOTLIST = false;
+    if (ROOTLIST) { h ^= 0x9e3779b97f4a7c15ULL;
+        if (!buildRootList(threads, ckpt, h)) { long secs = chrono::duration_cast<chrono::milliseconds>(chrono::steady_clock::now() - tStart).count(); printf("RESULT root list incomplete ms=%ld complete=0\n", secs); return 0; } }
     struct Task { vector<short> p; u64 w; };
     auto childrenOf = [&](const vector<short>& p, vector<short>& ch) { ch.clear(); if ((int)p.size() >= Kmain) return; int need = Kmain - (int)p.size();
         for (int i = p.empty() ? 0 : p.back() + 1; i + need <= N; i++) { bool ok = true; for (short j : p) if (comp[j][i >> 6] >> (i & 63) & 1) { ok = false; break; } if (ok) ch.push_back((short)i); } };

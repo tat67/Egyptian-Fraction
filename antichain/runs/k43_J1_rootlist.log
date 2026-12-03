@@ -1,0 +1,22 @@
+=== 2026-12-03T13:18:22Z chunk: ./padic_search 1140 43 1 --rootlist --threads 4 --budget 10 --quiet --ckpt runs/k43_J1_rootlist --time 520
+universe: 924 elements <= 1140; upper bound for 42-antichain sum minus lower target = 36244388140390456 / 2^60
+root pruning: 924 -> 518 elements (3 rounds)
+loss tables: LIDX=4 (prime 11) LAM=8119165525400331/2^60
+exponent caps: 2^6 3^4 5^3 7^2 11^2 13^2 17^2 19^2 23^2 29^1 31^1 37^1
+root list: 4561 tasks (0 done before), B side 102060 cofactors, budget 36244388140390456 / 2^60
+root list: tasks done 404/4561, candidates 0, nodes=62992826705 lookups=25060682062 checks=14927549137, 520001 ms, complete=0
+RESULT root list incomplete ms=520001 complete=0
+=== 2026-12-03T13:27:21Z chunk: ./padic_search 1140 43 1 --rootlist --threads 4 --budget 10 --quiet --ckpt runs/k43_J1_rootlist --time 520
+universe: 924 elements <= 1140; upper bound for 42-antichain sum minus lower target = 36244388140390456 / 2^60
+root pruning: 924 -> 518 elements (3 rounds)
+loss tables: LIDX=4 (prime 11) LAM=8119165525400331/2^60
+exponent caps: 2^6 3^4 5^3 7^2 11^2 13^2 17^2 19^2 23^2 29^1 31^1 37^1
+root list: 4561 tasks (404 done before), B side 102060 cofactors, budget 36244388140390456 / 2^60
+root list: tasks done 847/4561, candidates 0, nodes=62698783814 lookups=27738830114 checks=18914519355, 520001 ms, complete=0
+RESULT root list incomplete ms=520001 complete=0
+=== 2026-12-03T13:36:13Z chunk: ./padic_search 1140 43 1 --rootlist --threads 4 --budget 10 --quiet --ckpt runs/k43_J1_rootlist --time 520
+universe: 924 elements <= 1140; upper bound for 42-antichain sum minus lower target = 36244388140390456 / 2^60
+root pruning: 924 -> 518 elements (3 rounds)
+loss tables: LIDX=4 (prime 11) LAM=8119165525400331/2^60
+exponent caps: 2^6 3^4 5^3 7^2 11^2 13^2 17^2 19^2 23^2 29^1 31^1 37^1
+root list: 4561 tasks (847 done before), B side 102060 cofactors, budget 36244388140390456 / 2^60

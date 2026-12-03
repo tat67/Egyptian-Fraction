@@ -14,3 +14,9 @@
 #          lower bound: K=38..41 with J<=1 closed (k38_J0 .. k41_J1), K=41 J=2,3 and K=40 J=2 closed with complete_search (runs/run41_*.txt, run40_*.txt).
 #          running: cross-check k42_J1_noprune (resumable).  next: K=43 shapes 43+0 and 42+1.
 2026-12-03T12:05:02Z case=k42_J1_noprune args='1140 42 1 --threads 4 --budget 10 --noprune' RESULT tasks_done=63533 split=77 pending=1602 (this run: done=63533 split=77) progress_ppm=84865 solutions_this_run=0 nodes=264597 leaves=0 mats=178078 matcand=2357 parts=8020042859 ms=1500187 complete=0
+2026-12-03T12:05:35Z case=k43_J0 args='1140 43 0 --threads 4 --budget 10' RESULT tasks_done=1 split=0 pending=0 (this run: done=1 split=0) progress_ppm=1000000 solutions_this_run=0 nodes=1612 leaves=0 mats=0 matcand=0 parts=0 ms=489 complete=1
+2026-12-03T12:05:46Z case=k43_J0_noloss args='1140 43 0 --threads 4 --budget 10 --noloss' RESULT tasks_done=1 split=0 pending=0 (this run: done=1 split=0) progress_ppm=1000000 solutions_this_run=0 nodes=86988 leaves=0 mats=0 matcand=0 parts=0 ms=503 complete=1
+2026-12-03T12:31:29Z case=k43_J1 args='1140 43 1 --threads 4 --budget 20' RESULT tasks_done=1053 split=9 pending=3220 (this run: done=1053 split=9) progress_ppm=9 solutions_this_run=0 nodes=4625 leaves=0 mats=2168 matcand=0 parts=3340504688 ms=520187 complete=0
+2026-12-03T13:08:42Z case=k43_J1_rootlist args='1140 43 1 --rootlist --threads 4 --budget 10' 
+2026-12-03T13:27:02Z case=k43_J1_rootlist args='1140 43 1 --rootlist --threads 4 --budget 10' RESULT root list incomplete ms=520001 complete=0
+2026-12-03T13:36:01Z case=k43_J1_rootlist args='1140 43 1 --rootlist --threads 4 --budget 10' RESULT root list incomplete ms=520001 complete=0
