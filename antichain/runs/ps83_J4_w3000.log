@@ -1,0 +1,144 @@
+=== 2026-12-03T16:42:22Z slice 0/48: SLICE=0/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T16:46:33Z slice 1/48: SLICE=1/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T16:50:02Z slice 2/48: SLICE=2/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T16:53:39Z slice 3/48: SLICE=3/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T16:57:36Z slice 4/48: SLICE=4/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T17:01:35Z slice 5/48: SLICE=5/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=1
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T17:06:25Z slice 6/48: SLICE=6/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T17:09:54Z slice 7/48: SLICE=7/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=1
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T17:14:53Z slice 8/48: SLICE=8/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=1 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T17:18:22Z slice 9/48: SLICE=9/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=1
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T17:22:51Z slice 10/48: SLICE=10/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T17:26:28Z slice 11/48: SLICE=11/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T17:29:41Z slice 12/48: SLICE=12/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=1 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T17:33:08Z slice 13/48: SLICE=13/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=1
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T17:38:23Z slice 14/48: SLICE=14/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T17:42:36Z slice 15/48: SLICE=15/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T17:46:14Z slice 16/48: SLICE=16/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T17:49:48Z slice 17/48: SLICE=17/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T17:53:46Z slice 18/48: SLICE=18/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=1 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T17:57:20Z slice 19/48: SLICE=19/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T18:00:57Z slice 20/48: SLICE=20/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=1
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T18:05:26Z slice 21/48: SLICE=21/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T18:08:52Z slice 22/48: SLICE=22/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=5 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T18:12:42Z slice 23/48: SLICE=23/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T18:16:17Z slice 24/48: SLICE=24/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=1 capped=1
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T18:20:37Z slice 25/48: SLICE=25/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T18:25:35Z slice 26/48: SLICE=26/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T18:29:40Z slice 27/48: SLICE=27/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T18:33:13Z slice 28/48: SLICE=28/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=1 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T18:36:54Z slice 29/48: SLICE=29/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T18:40:50Z slice 30/48: SLICE=30/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T18:45:14Z slice 31/48: SLICE=31/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T18:48:53Z slice 32/48: SLICE=32/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=1 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T18:52:23Z slice 33/48: SLICE=33/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T18:55:44Z slice 34/48: SLICE=34/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T19:00:39Z slice 35/48: SLICE=35/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=2 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T19:04:15Z slice 36/48: SLICE=36/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=1
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T19:07:55Z slice 37/48: SLICE=37/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T19:11:41Z slice 38/48: SLICE=38/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T19:16:07Z slice 39/48: SLICE=39/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T19:20:54Z slice 40/48: SLICE=40/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T19:24:26Z slice 41/48: SLICE=41/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=1 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T19:27:42Z slice 42/48: SLICE=42/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=1 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T19:31:17Z slice 43/48: SLICE=43/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=1
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T19:35:36Z slice 44/48: SLICE=44/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T19:39:19Z slice 45/48: SLICE=45/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T19:42:41Z slice 46/48: SLICE=46/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=1 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718
+=== 2026-12-03T19:45:58Z slice 47/48: SLICE=47/48 ./plain_search 83 43 4 3000 4
+done cores=403718 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/3000 cores=403718

@@ -73,14 +73,21 @@ int main(int argc,char**argv){
   for(int pos=NI-1;pos>=0;pos--) for(int t=1;t<=M+1;t++) best[pos][t]= (pos+t<=NI)? best[pos+1][t-1]+val[pos] : 0;
   dfs(0,0,0);
   fprintf(stderr,"B=%d NI=%d K=%d J=%d M=%d window=1/%lld cores=%zu\n",B,NI,K,J,M,W,cores.size());
+  if(getenv("COUNTONLY")) return 0;
+  // SLICE=i/n : only the cores with index = i (mod n) are solved (chunked, resumable runs; the union over i = 0..n-1 is the full run)
+  // IDS=file : only the cores whose indices are listed in the file are solved (used to re-solve capped cores with a larger cap);
+  // CAPLOG=file : the indices of the cores that hit the work cap are appended to this file
+  vector<char> only; if(getenv("IDS")){ only.assign(cores.size(),0); ifstream f(getenv("IDS")); size_t x; while(f>>x) if(x<cores.size()) only[x]=1; }
+  FILE* caplog = getenv("CAPLOG") ? fopen(getenv("CAPLOG"),"a") : nullptr;
+  size_t sliceI=0, sliceN=1; if(getenv("SLICE")){ unsigned long a=0,b=1; if(sscanf(getenv("SLICE"),"%lu/%lu",&a,&b)==2 && b>0 && a<b){ sliceI=a; sliceN=b; } else { fprintf(stderr,"bad SLICE\n"); return 1; } }
   atomic<size_t> ticket(0); atomic<long long> sols(0), capped(0); mutex mx; vector<thread> th;
-  for(int t=0;t<nth;t++) th.emplace_back([&](){ while(true){ size_t id=ticket++; if(id>=cores.size()) break; Core&c=cores[id];
+  for(int t=0;t<nth;t++) th.emplace_back([&](){ while(true){ size_t id=ticket++; if(id>=cores.size()) break; if(id%sliceN!=sliceI) continue; if(!only.empty() && !only[id]) continue; Core&c=cores[id];
       u128 R=D0-c.N; u128 g=gcd128(R,D0); Solver S; S.D=D0/g; u128 a=R/g; S.cap=cap;
       for(int i=0;i<NP;i++) if(S.D%(u128)PR[i]==0) S.up.push_back(PR[i]); S.u=S.up.size(); S.adj.assign(S.u,0); S.odd=(S.D&1);
       map<int,int> idx; for(int i=0;i<S.u;i++) idx[S.up[i]]=i;
       for(int i=0;i<NI;i++) if(c.in[i]){ auto x=idx.find(PR[itemP[i]]); auto y=idx.find(PR[itemQ[i]]); if(x!=idx.end()&&y!=idx.end()){ S.adj[x->second]|=1u<<y->second; S.adj[y->second]|=1u<<x->second; } }
       S.build(); S.solve(a,J,(int)S.cs.size());
-      if(S.work>cap) capped++;
+      if(S.work>cap){ capped++; if(caplog){ lock_guard<mutex> lk(mx); fprintf(caplog,"%zu\n",id); fflush(caplog); } }
       if(!S.out.empty()){ lock_guard<mutex> lk(mx); for(auto&v:S.out){ sols++; printf("SOLUTION size=%d :",(int)(M+v.size())); for(int i=0;i<NI;i++) if(c.in[i]) printf(" %d",itemN[i]); printf(" |"); for(int x:v) printf(" %s",s128(S.D/S.cs[x]).c_str()); printf("\n"); } fflush(stdout); }
       if(id%200==0){ fprintf(stderr,"  core %zu/%zu sols=%lld capped=%lld (u=%d fixers=%zu work=%lld)\n",id,cores.size(),(long long)sols,(long long)capped,S.u,S.cs.size(),S.work); }
   }});

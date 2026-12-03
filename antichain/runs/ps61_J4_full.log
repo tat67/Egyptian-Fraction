@@ -1,0 +1,24 @@
+=== 2026-12-03T15:24:43Z slice 0/8: SLICE=0/8 ./plain_search 61 43 4 285 4
+done cores=2744312 sols=2 capped=0
+B=61 NI=153 K=43 J=4 M=39 window=1/285 cores=2744312
+=== 2026-12-03T15:26:14Z slice 1/8: SLICE=1/8 ./plain_search 61 43 4 285 4
+done cores=2744312 sols=0 capped=0
+B=61 NI=153 K=43 J=4 M=39 window=1/285 cores=2744312
+=== 2026-12-03T15:27:29Z slice 2/8: SLICE=2/8 ./plain_search 61 43 4 285 4
+done cores=2744312 sols=0 capped=0
+B=61 NI=153 K=43 J=4 M=39 window=1/285 cores=2744312
+=== 2026-12-03T15:28:43Z slice 3/8: SLICE=3/8 ./plain_search 61 43 4 285 4
+done cores=2744312 sols=1 capped=0
+B=61 NI=153 K=43 J=4 M=39 window=1/285 cores=2744312
+=== 2026-12-03T15:30:00Z slice 4/8: SLICE=4/8 ./plain_search 61 43 4 285 4
+done cores=2744312 sols=0 capped=0
+B=61 NI=153 K=43 J=4 M=39 window=1/285 cores=2744312
+=== 2026-12-03T15:31:22Z slice 5/8: SLICE=5/8 ./plain_search 61 43 4 285 4
+done cores=2744312 sols=1 capped=0
+B=61 NI=153 K=43 J=4 M=39 window=1/285 cores=2744312
+=== 2026-12-03T15:32:44Z slice 6/8: SLICE=6/8 ./plain_search 61 43 4 285 4
+done cores=2744312 sols=7 capped=0
+B=61 NI=153 K=43 J=4 M=39 window=1/285 cores=2744312
+=== 2026-12-03T15:34:06Z slice 7/8: SLICE=7/8 ./plain_search 61 43 4 285 4
+done cores=2744312 sols=1 capped=0
+B=61 NI=153 K=43 J=4 M=39 window=1/285 cores=2744312

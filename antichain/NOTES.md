@@ -377,15 +377,21 @@ be re-examined.
      to be covered by one of J elements whose prime sets are independent in the graph of `M`), so essentially only the
      value bound prunes; the tree is the 4*10^12-set window above (and already for J = 1, K = 43, where `n` is forced,
      the M-first search managed 9 ppm in 520 s).
-   * Large-elements-first (analogue of the root list): the loss test depends only on `rho = sum 1/n_i = a/D`. For
-     J = 1, `a = 1`. For J >= 2 the candidates are tuples; e.g. for J = 2, `n_1 = g u`, `n_2 = g v` with
-     `gcd(u, v) = 1`, `rho = (u+v)/(g u v)` reduced, where `g` may even contain primes outside the table if they divide
-     `u + v`. The primes 2, 3, 5, 7 carry no loss cost and 11..23 little, so every admissible pattern at the primes
-     >= 29 comes with about 10^10 ways of distributing the small prime powers over `(g, u, v)` and 3^|A| ways of
-     distributing the primes of `A`; a rough count gives more than 10^13 candidate pairs for J = 2, each of which would
-     still need a list-mode search. Bounding `n_1 <= L2` and treating `n_1 > L2` by a thin value window reduces both
-     sides but needs two new engines (pairs with a joint root list; a thin-window M-first search with an exact two-term
-     solver) and their gates; the analogous constructions for J = 3, 4, 5 are open.
+   * Large-elements-first (analogue of the root list): the loss test depends only on `rho = sum 1/n_i = a/D`
+     (`R_q = -a (D/q)^{-1} mod q`); for J = 1, `a = 1`. For J >= 2 the candidates are tuples. In the simplest case
+     (no big prime shared by two large elements) the cost of a tuple is `O + sum_i delta(n_i)`, where `O` = cost of the
+     pattern "all primes out" (33,042 units of 2^-20 in the K = 43, J = 1 tables; more than every budget) and
+     `delta(n)` = (in-costs of the primes of `n`) - (their out-costs). The single-`n` lists `S(theta) = {n : delta(n) <= theta}`
+     grow by a factor of about 2.1 per 1,000 units (1,190 candidates at budget 25,580; 286,844 at 32,964), and
+     `S(0)` already holds about 3*10^5 *neutral* integers (23-smooth numbers and the like: no cost, no gain). A J-tuple
+     needs `sum delta(n_i) <= budget - O`; counting the combinations of one or two "strong" elements with neutral ones
+     gives of the order of 10^10 pairs for J = 2 and 10^12..10^15 tuples for J = 3, 4, before the cases with shared
+     big primes (joint residues) and cancelled primes (`n_1 = g u`, `n_2 = g v` with `g` containing primes that divide
+     `u + v`, possibly outside the table or beyond the exponent caps) are added. The loss test has no grip on the
+     neutral elements; they are constrained only by the exact states at 2, 3, 5, 7, which depend on all of `M`.
+     For J = 2 alone a pair engine (lists `S(theta)`, joint treatment of shared primes, one list-mode search per
+     strong element) looks feasible in principle, but it is a new engine with new completeness proofs and gates, and
+     J = 3, 4, 5 would still be open.
 3. *Decision.* The complete enumeration is proved for the shapes with at most one large element (none exists) and for
    J >= 6 (none exists). For J = 2..5 the list `solutions_min.txt` contains **all solutions known to me**, each verified
    by both verifiers; it is **not** proved complete, and `RESULT.md` says so explicitly. The constructive search

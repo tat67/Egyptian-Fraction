@@ -1,0 +1,3 @@
+=== 2026-12-03T15:23:37Z slice 0/1: SLICE=0/1 ./plain_search 61 43 5 228 4
+done cores=7088 sols=0 capped=0
+B=61 NI=153 K=43 J=5 M=38 window=1/228 cores=7088
