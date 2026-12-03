@@ -12,3 +12,19 @@
 [planted 42+0]          DONE cases=4 failures=0
 [planted 41+1 shift 1/100] DONE cases=4 failures=0
 === end
+=== gates 2026-12-03T14:58:34Z  binary: 76d57543a4cd  source: 03c395742319
+[brute, full universe]  DONE runs=680 mismatches=0
+[brute, semiprimes]     DONE runs=345 mismatches=0
+[48-term list]          known 48-term semiprime solutions read: 620;shape 48+0: expected 28 sets, engine found 28, identical=True, complete=True;shape 47+1: expected 72 sets, engine found 72, identical=True, complete=True;shape 47+1 (root list): expected 72 sets, engine found 72, identical=True, complete=True;GATE48 PASS;
+[planted 42+0]          DONE cases=4 failures=0
+[planted 41+1 shift 1/100] DONE cases=4 failures=0
+[brute, root list, L up to 120]  DONE runs=84 mismatches=0
+[root list = brute force, K=43, n with <= 3 primes]  ROOTCHECK ok: 455 candidates = brute force over 284581 n;RESULT tasks_done=1 split=0 pending=0 (this run: done=1 split=0) progress_ppm=1000000 solutions_this_run=0 nodes=40455 leaves=0 mats=0 matcand=0 parts=0 ms=570 complete=1;
+[root list = brute force, K=43, n with <= 4 primes]  ROOTCHECK ok: 2548 candidates = brute force over 8298175 n;RESULT tasks_done=1 split=0 pending=0 (this run: done=1 split=0) progress_ppm=1000000 solutions_this_run=0 nodes=55571 leaves=0 mats=0 matcand=0 parts=0 ms=1453 complete=1;
+[planted 41+1 shift 1/100, root list] DONE cases=4 failures=0
+[planted 42+1 (K=43) shift 1/100, root list] DONE cases=3 failures=0
+[mutation, root enumerator]  7 of 7 mutants rejected
+[root list = brute force, K=43, n with <= 5 primes]  ROOTCHECK ok: 9494 candidates = brute force over 191237821 n;RESULT tasks_done=1 split=0 pending=0 (this run: done=1 split=0) progress_ppm=1000000 solutions_this_run=0 nodes=105900 leaves=0 mats=0 matcand=0 parts=0 ms=22870 complete=1;
+[planted 41+1 full slack, root list] DONE cases=1 failures=0
+[planted 41+1 shift 1/200] DONE cases=3 failures=0
+=== end (the last two gates were run separately: the suite exceeded a 10-minute limit)

@@ -20,3 +20,70 @@ root pruning: 924 -> 518 elements (3 rounds)
 loss tables: LIDX=4 (prime 11) LAM=8119165525400331/2^60
 exponent caps: 2^6 3^4 5^3 7^2 11^2 13^2 17^2 19^2 23^2 29^1 31^1 37^1
 root list: 4561 tasks (847 done before), B side 102060 cofactors, budget 36244388140390456 / 2^60
+root list: tasks done 1249/4561, candidates 0, nodes=51921609202 lookups=24890046091 checks=18996851851, 520001 ms, complete=0
+RESULT root list incomplete ms=520002 complete=0
+=== 2026-12-03T13:45:00Z chunk: ./padic_search 1140 43 1 --rootlist --threads 4 --budget 10 --quiet --ckpt runs/k43_J1_rootlist --time 520
+universe: 924 elements <= 1140; upper bound for 42-antichain sum minus lower target = 36244388140390456 / 2^60
+root pruning: 924 -> 518 elements (3 rounds)
+loss tables: LIDX=4 (prime 11) LAM=8119165525400331/2^60
+exponent caps: 2^6 3^4 5^3 7^2 11^2 13^2 17^2 19^2 23^2 29^1 31^1 37^1
+root list: 4561 tasks (1249 done before), B side 102060 cofactors, budget 36244388140390456 / 2^60
+root list: tasks done 1579/4561, candidates 0, nodes=44322611295 lookups=21958055604 checks=17677764172, 520000 ms, complete=0
+RESULT root list incomplete ms=520000 complete=0
+=== 2026-12-03T13:53:48Z chunk: ./padic_search 1140 43 1 --rootlist --threads 4 --budget 10 --quiet --ckpt runs/k43_J1_rootlist --time 520
+universe: 924 elements <= 1140; upper bound for 42-antichain sum minus lower target = 36244388140390456 / 2^60
+root pruning: 924 -> 518 elements (3 rounds)
+loss tables: LIDX=4 (prime 11) LAM=8119165525400331/2^60
+exponent caps: 2^6 3^4 5^3 7^2 11^2 13^2 17^2 19^2 23^2 29^1 31^1 37^1
+root list: 4561 tasks (1579 done before), B side 102060 cofactors, budget 36244388140390456 / 2^60
+root list: tasks done 2006/4561, candidates 0, nodes=48284364273 lookups=27301940915 checks=24822676070, 520000 ms, complete=0
+RESULT root list incomplete ms=520000 complete=0
+=== 2026-12-03T14:02:43Z chunk: ./padic_search 1140 43 1 --rootlist --threads 4 --budget 10 --quiet --ckpt runs/k43_J1_rootlist --time 520
+universe: 924 elements <= 1140; upper bound for 42-antichain sum minus lower target = 36244388140390456 / 2^60
+root pruning: 924 -> 518 elements (3 rounds)
+loss tables: LIDX=4 (prime 11) LAM=8119165525400331/2^60
+exponent caps: 2^6 3^4 5^3 7^2 11^2 13^2 17^2 19^2 23^2 29^1 31^1 37^1
+root list: 4561 tasks (2006 done before), B side 102060 cofactors, budget 36244388140390456 / 2^60
+root list: tasks done 2441/4561, candidates 0, nodes=50086405947 lookups=37723643570 checks=38257676252, 520007 ms, complete=0
+RESULT root list incomplete ms=520007 complete=0
+=== 2026-12-03T14:11:31Z chunk: ./padic_search 1140 43 1 --rootlist --threads 4 --budget 10 --quiet --ckpt runs/k43_J1_rootlist --time 520
+universe: 924 elements <= 1140; upper bound for 42-antichain sum minus lower target = 36244388140390456 / 2^60
+root pruning: 924 -> 518 elements (3 rounds)
+loss tables: LIDX=4 (prime 11) LAM=8119165525400331/2^60
+exponent caps: 2^6 3^4 5^3 7^2 11^2 13^2 17^2 19^2 23^2 29^1 31^1 37^1
+root list: 4561 tasks (2441 done before), B side 102060 cofactors, budget 36244388140390456 / 2^60
+root list: tasks done 2818/4561, candidates 0, nodes=34732080251 lookups=45807319002 checks=55818826817, 520009 ms, complete=0
+RESULT root list incomplete ms=520009 complete=0
+=== 2026-12-03T14:20:17Z chunk: ./padic_search 1140 43 1 --rootlist --threads 4 --budget 10 --quiet --ckpt runs/k43_J1_rootlist --time 520
+universe: 924 elements <= 1140; upper bound for 42-antichain sum minus lower target = 36244388140390456 / 2^60
+root pruning: 924 -> 518 elements (3 rounds)
+loss tables: LIDX=4 (prime 11) LAM=8119165525400331/2^60
+exponent caps: 2^6 3^4 5^3 7^2 11^2 13^2 17^2 19^2 23^2 29^1 31^1 37^1
+root list: 4561 tasks (2818 done before), B side 102060 cofactors, budget 36244388140390456 / 2^60
+root list: tasks done 3236/4561, candidates 0, nodes=30397794875 lookups=48728931379 checks=73322496874, 520006 ms, complete=0
+RESULT root list incomplete ms=520006 complete=0
+=== 2026-12-03T14:29:04Z chunk: ./padic_search 1140 43 1 --rootlist --threads 4 --budget 10 --quiet --ckpt runs/k43_J1_rootlist --time 520
+universe: 924 elements <= 1140; upper bound for 42-antichain sum minus lower target = 36244388140390456 / 2^60
+root pruning: 924 -> 518 elements (3 rounds)
+loss tables: LIDX=4 (prime 11) LAM=8119165525400331/2^60
+exponent caps: 2^6 3^4 5^3 7^2 11^2 13^2 17^2 19^2 23^2 29^1 31^1 37^1
+root list: 4561 tasks (3236 done before), B side 102060 cofactors, budget 36244388140390456 / 2^60
+root list: tasks done 3583/4561, candidates 0, nodes=19937923051 lookups=50351727883 checks=95678612342, 520015 ms, complete=0
+RESULT root list incomplete ms=520015 complete=0
+=== 2026-12-03T14:37:59Z chunk: ./padic_search 1140 43 1 --rootlist --threads 4 --budget 10 --quiet --ckpt runs/k43_J1_rootlist --time 520
+universe: 924 elements <= 1140; upper bound for 42-antichain sum minus lower target = 36244388140390456 / 2^60
+root pruning: 924 -> 518 elements (3 rounds)
+loss tables: LIDX=4 (prime 11) LAM=8119165525400331/2^60
+exponent caps: 2^6 3^4 5^3 7^2 11^2 13^2 17^2 19^2 23^2 29^1 31^1 37^1
+root list: 4561 tasks (3583 done before), B side 102060 cofactors, budget 36244388140390456 / 2^60
+root list: tasks done 4066/4561, candidates 0, nodes=10237595545 lookups=47033634867 checks=135290847978, 520040 ms, complete=0
+RESULT root list incomplete ms=520040 complete=0
+=== 2026-12-03T14:46:47Z chunk: ./padic_search 1140 43 1 --rootlist --threads 4 --budget 10 --quiet --ckpt runs/k43_J1_rootlist --time 520
+universe: 924 elements <= 1140; upper bound for 42-antichain sum minus lower target = 36244388140390456 / 2^60
+root pruning: 924 -> 518 elements (3 rounds)
+loss tables: LIDX=4 (prime 11) LAM=8119165525400331/2^60
+exponent caps: 2^6 3^4 5^3 7^2 11^2 13^2 17^2 19^2 23^2 29^1 31^1 37^1
+root list: 4561 tasks (4066 done before), B side 102060 cofactors, budget 36244388140390456 / 2^60
+root list: tasks done 4561/4561, candidates 286844, nodes=509134762 lookups=11472739627 checks=66526311305, 204975 ms, complete=1
+search: L=1140 K=43 J=1 target=1/1 elements=518 primes=104; tasks pending=1 done=0 split=0 progress=0 ppm
+RESULT tasks_done=477 split=1 pending=0 (this run: done=477 split=1) progress_ppm=1000000 solutions_this_run=0 nodes=1742124 leaves=0 mats=0 matcand=0 parts=0 ms=226985 complete=1

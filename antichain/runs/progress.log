@@ -20,3 +20,17 @@
 2026-12-03T13:08:42Z case=k43_J1_rootlist args='1140 43 1 --rootlist --threads 4 --budget 10' 
 2026-12-03T13:27:02Z case=k43_J1_rootlist args='1140 43 1 --rootlist --threads 4 --budget 10' RESULT root list incomplete ms=520001 complete=0
 2026-12-03T13:36:01Z case=k43_J1_rootlist args='1140 43 1 --rootlist --threads 4 --budget 10' RESULT root list incomplete ms=520001 complete=0
+2026-12-03T13:44:53Z case=k43_J1_rootlist args='1140 43 1 --rootlist --threads 4 --budget 10' RESULT root list incomplete ms=520002 complete=0
+2026-12-03T13:53:40Z case=k43_J1_rootlist args='1140 43 1 --rootlist --threads 4 --budget 10' RESULT root list incomplete ms=520000 complete=0
+2026-12-03T14:02:28Z case=k43_J1_rootlist args='1140 43 1 --rootlist --threads 4 --budget 10' RESULT root list incomplete ms=520000 complete=0
+2026-12-03T14:11:23Z case=k43_J1_rootlist args='1140 43 1 --rootlist --threads 4 --budget 10' [root list: tasks done 2441/4561] solutions_so_far=0 RESULT root list incomplete ms=520007 complete=0
+2026-12-03T14:20:11Z case=k43_J1_rootlist args='1140 43 1 --rootlist --threads 4 --budget 10' [root list: tasks done 2818/4561] solutions_so_far=0 RESULT root list incomplete ms=520009 complete=0
+2026-12-03T14:28:57Z case=k43_J1_rootlist args='1140 43 1 --rootlist --threads 4 --budget 10' [root list: tasks done 3236/4561] solutions_so_far=0 RESULT root list incomplete ms=520006 complete=0
+2026-12-03T14:37:44Z case=k43_J1_rootlist args='1140 43 1 --rootlist --threads 4 --budget 10' [root list: tasks done 3583/4561] solutions_so_far=0 RESULT root list incomplete ms=520015 complete=0
+2026-12-03T14:46:39Z case=k43_J1_rootlist args='1140 43 1 --rootlist --threads 4 --budget 10' [root list: tasks done 4066/4561] solutions_so_far=0 RESULT root list incomplete ms=520040 complete=0
+2026-12-03T14:50:34Z case=k43_J1_rootlist args='1140 43 1 --rootlist --threads 4 --budget 10' [root list: tasks done 4561/4561] solutions_so_far=0 RESULT tasks_done=477 split=1 pending=0 (this run: done=477 split=1) progress_ppm=1000000 solutions_this_run=0 nodes=1742124 leaves=0 mats=0 matcand=0 parts=0 ms=226985 complete=1
+2026-12-03T15:18:41Z case=k42_J1_rootlist args='1140 42 1 --rootlist --threads 4 --budget 10' [root list: tasks done 4561/4561] solutions_so_far=0 RESULT tasks_done=1 split=0 pending=0 (this run: done=1 split=0) progress_ppm=1000000 solutions_this_run=0 nodes=14415 leaves=0 mats=0 matcand=0 parts=0 ms=83327 complete=1
+# 2026-12-03T15:15Z PHASE 2 status: K=43 43+0 closed (k43_J0: 0 solutions), K=43 42+1 closed (k43_J1_rootlist: root list 4561/4561 tasks,
+#          286,844 candidates; search 478/478 tasks, 1,742,124 nodes, 0 solutions; 5,427 s on 4 threads). J >= 6: value bound.
+#          Gates re-run on the final binary (runs/gates.log 14:58Z): all pass.  Shapes J = 2..5: complete enumeration not feasible (NOTES 8);
+#          next: wider constructive searches (plain_search) to extend the list of known 43-element solutions.

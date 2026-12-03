@@ -257,12 +257,15 @@ K = 43) with `--nprimes 3, 4, 5`: 455 / 2,548 / 9,494 candidates, each list iden
 
 | gate | what | result |
 |---|---|---|
-| brute force | `tests/brute_gate.py`: random small cases (L in 30..120, k = 3..7, J in {0,1}, targets = sums of random antichains (+1/n) or simple fractions); engine output must equal plain enumeration; option variants: default, `--noprune`, `--forcesplit`, `--budgetnodes`, `--cmax 1`, `--cmax 1e8`, `--first lo hi`, `--noloss` | 0 mismatches in every run (540 + 270 runs with the final binary) |
+| brute force | `tests/brute_gate.py`: random small cases (L in 30..120, k = 3..7, J in {0,1}, targets = sums of random antichains (+1/n) or simple fractions); engine output must equal plain enumeration; option variants: default, `--noprune`, `--forcesplit`, `--budgetnodes`, `--cmax 1`, `--cmax 1e8`, `--first lo hi`, `--noloss`, and for J = 1 five `--rootlist` variants | 0 mismatches in every run (680 + 345 + 84 runs with the final binary; earlier binaries: 540 + 270 and more) |
 | 48+0 | all 48-term semiprime solutions with all elements <= 1140 (independent list `../solutions48.txt`, 620 sets) | exactly the 28 sets |
 | 47+1 | the same list, one element > 1140 (`--nprimes 2`) | exactly the 72 sets |
 | resume | 47+1 run interrupted every second with `--ckpt` | same 72 sets, no duplicates |
 | planted | `tests/plant_gate.py`: random M in the value window of the real problem (+ random n), target = its sum; the engine must find the planted set and every reported set must verify exactly | J = 0: 3/3; J = 1: all found (see gates.log) |
 | mutation | five deliberately wrong pruning rules (deficit weight 1 instead of 1/2; SURmax doubled; need table +1; value bound too tight; join budget halved) | every mutant is rejected by the 48-term gate; 3 by brute force, 4 by the planted gate |
+| root list (2.10) | `ROOTCHECK=1`: the root list must equal the plain enumeration of all `n` tested by `rootTest()` — in every brute-force case (all primes) and at L = 1140, K = 43 for `n` with at most 3 / 4 / 5 primes | identical: 455 / 2,548 / 9,494 candidates out of 284,581 / 8,298,175 / 191,237,821 integers |
+| root list, search | brute force with `--rootlist` variants (incl. `--big`: L up to 120); 47+1 list in root-list mode; planted 41+1 (K = 42 window, shift 1/100 and full slack) and planted 42+1 (K = 43 window, shift 1/100) with `--rootlist`; K = 42, 41+1 complete in both modes | 0 mismatches; exactly the 72 sets; all planted sets found; 0 solutions in both modes (1,190 root candidates) |
+| mutation, root enumerator | `tests/mutate_root.sh`: 7 deliberately wrong rules (per-node limit too small; skipped primes overcharged; wrong bucket; sign of the residue; third-prime budget halved; in-cost lower bound inflated; B-side bound doubled) | all 7 rejected by `ROOTCHECK` at K = 43 scale (`n` with <= 4 primes) |
 | old shapes | 38+4, 39+3, 40+2 ("no solution"), the 12 known 43-sets, `./plain_search 47 44 5 400 4` (60 sets) | these shapes have J >= 2 and belong to `complete_search.cpp`/`plain_search.cpp`; see section 5 |
 
 ## 4. K = 42 (L = 1140): the two open cases
@@ -307,3 +310,84 @@ for J >= 2):
 
 `xsets.py K J` lists the admissible non-semiprime sets X for `complete_search` (K = 41: J = 3: 1 set, J = 2: 667 sets;
 K = 40, J = 2: none). No run reported UNRESOLVED or OVERFLOW cases.
+
+## 7. K = 43 (L = 1140): shapes with at most one element > 1140, and J >= 6
+
+Goal 1 is settled (sections 4 and 6: no solution with K <= 42; twelve explicit 43-element sets): **the minimum is 43.**
+Goal 2 asks for all 43-element solutions. Shapes are again classified by `J` = number of elements `> 1140`.
+
+Value bounds for K = 43 (`UBTABLE=1 ./padic_search 1140 43 0`, `runs/ubtable.log`; `ub_m` as in 2.6, in units 2^-60):
+
+| J | `ub_{43-J} - 1` | `ub_{43-J} + J/1141 - 1` (slack of the shape) | |
+|---|---|---|---|
+| 0 | 0.03755 | 0.03755 | searched (below) |
+| 1 | 0.03056 | 0.03144 | searched (below) |
+| 2 | 0.02352 | 0.02527 | not decided by the value bound |
+| 3 | 0.01643 | 0.01906 | not decided by the value bound |
+| 4 | 0.00896 | 0.01247 | not decided by the value bound (all twelve known sets have this shape) |
+| 5 | 0.00144 | 0.00583 | not decided by the value bound |
+| >= 6 | <= -0.00631 | <= -0.00105 | **impossible** (`ub_37 + 6/1141 < 1`, and `ub_m + (43-m)/1141` decreases further for `m < 37`) |
+
+* **43 + 0** (`./padic_search 1140 43 0`, `runs/k43_J0.log`): complete, **no solution**; 1,612 nodes with the loss bound,
+  86,988 nodes with `--noloss` (independent confirmation, `runs/k43_J0_noloss.log`).
+* **42 + 1**: the M-first search of 2.4/2.5 is not feasible (`runs/k43_J1_umode.log`: 9 ppm of the tree in 520 s);
+  the root-list mode 2.10 is used: `./padic_search 1140 43 1 --rootlist` in checkpointed chunks
+  (`runs/k43_J1_rootlist.log`, `.root.gz`, `.done`, `.sol`).
+  **Result: complete, no solution.** Root list: 4,561 tasks, 4.16*10^11 enumeration nodes, 3.68*10^11 table lookups,
+  5.60*10^11 pair checks, **286,844 candidates** `n`, 5,405 s on 4 threads (11 chunks). List-mode search over these
+  candidates: 1,742,124 nodes, 478 tasks (1 split), 0 leaves, 22 s. Total 5,427 s wall = 6.0 thread-hours.
+
+Consequently **every 43-element solution has between 2 and 5 elements > 1140.**
+
+Gates for this mode at this scale (section 3): root list = brute force for all `n` with at most 3, 4, 5 primes
+(455 / 2,548 / 9,494 candidates out of 2.8*10^5 / 8.3*10^6 / 1.9*10^8 integers), mutation test of the enumerator (7 wrong
+rules, all rejected), planted solutions in the K = 43 value window, the 47+1 list of the 48-term problem, and the
+K = 42 comparison (root-list mode and M-first mode both complete with 0 solutions; 1,190 root candidates).
+
+## 8. Goal 2 (all 43-element solutions): what is proved, what is not, and why (hard blocker for J = 2..5)
+
+**Proved (exhaustive searches):** a 43-element solution has exactly 2, 3, 4 or 5 elements `> 1140`
+(J >= 6: value bound; J = 0 and J = 1: complete searches of section 7).
+
+**Not proved: completeness of the list for J = 2, 3, 4, 5.** I did not find an exact method that finishes these four
+shapes on this machine within days, let alone the 12 h target; the reasons are recorded here so that the decision can
+be re-examined.
+
+1. *Main-set-first* (the method of `complete_search.cpp`: enumerate every main set `M` in the value window
+   `1 - J/1141 <= sum_M < 1`, then solve `sum_{i<=J} 1/n_i = 1 - sum_M` exactly). The number of main sets grows by a
+   factor of about 3..3000 from K = 42 to K = 43, because the slack of every shape grows by `ub_k - ub_{k-1} - 1/1141`,
+   about 0.0062 (table of section 7; the K = 42 shape with one large element fewer has almost the same slack as the
+   K = 43 shape). Measured for K = 42 (README): 10,611 / 23,315,868 / 987,428,295 semiprime main sets for
+   38+4 / 39+3 / 40+2, and about 2*10^12 for 41+1. Hence for K = 43, by the slack correspondence
+   (K = 43, J) <-> (K = 42, J-1) (slack 0.00583 vs 0.00495; 0.01247 vs 0.01159; 0.01906 vs 0.01818; 0.02527 vs 0.02439):
+
+   | shape | main sets (semiprime only; estimate) | measured cost per main set (old program, K = 42) | ETA on 4 cores |
+   |---|---|---|---|
+   | 38 + 5 | a few 10^4 | no solver for 5 free elements (`complete_search` handles J <= 4) | - |
+   | 39 + 4 | about 3*10^7 | 0.29 thread-s (38+4: 10,611 sets in 13 min on 4 threads) | about 25 days |
+   | 40 + 3 | about 3*10^9 | 1.2*10^-4 thread-s (39+3: 23.3M sets in 16 min on 3 threads) | about 1 day |
+   | 41 + 2 | more than 4*10^12 | 3.8*10^-6 thread-s (40+2: 987M sets in 21 min on 3 threads) | about 45 days |
+
+   plus the runs for the main sets with non-semiprime elements (for K = 42 these doubled the work).
+2. *Why the new engine does not transfer.* For J = 1 the large element is a function of `M` (2.3) and of very special
+   form; both the M-first pruning (U-mode, lists) and the root list 2.10 use that a single `n` has to satisfy one
+   congruence per prime of `U`. For J >= 2 the required residue at a prime only constrains the *sum* of the polar parts
+   of the large elements:
+   * M-first: with two or more free large elements a non-zero final state does not determine any of them (it only has
+     to be covered by one of J elements whose prime sets are independent in the graph of `M`), so essentially only the
+     value bound prunes; the tree is the 4*10^12-set window above (and already for J = 1, K = 43, where `n` is forced,
+     the M-first search managed 9 ppm in 520 s).
+   * Large-elements-first (analogue of the root list): the loss test depends only on `rho = sum 1/n_i = a/D`. For
+     J = 1, `a = 1`. For J >= 2 the candidates are tuples; e.g. for J = 2, `n_1 = g u`, `n_2 = g v` with
+     `gcd(u, v) = 1`, `rho = (u+v)/(g u v)` reduced, where `g` may even contain primes outside the table if they divide
+     `u + v`. The primes 2, 3, 5, 7 carry no loss cost and 11..23 little, so every admissible pattern at the primes
+     >= 29 comes with about 10^10 ways of distributing the small prime powers over `(g, u, v)` and 3^|A| ways of
+     distributing the primes of `A`; a rough count gives more than 10^13 candidate pairs for J = 2, each of which would
+     still need a list-mode search. Bounding `n_1 <= L2` and treating `n_1 > L2` by a thin value window reduces both
+     sides but needs two new engines (pairs with a joint root list; a thin-window M-first search with an exact two-term
+     solver) and their gates; the analogous constructions for J = 3, 4, 5 are open.
+3. *Decision.* The complete enumeration is proved for the shapes with at most one large element (none exists) and for
+   J >= 6 (none exists). For J = 2..5 the list `solutions_min.txt` contains **all solutions known to me**, each verified
+   by both verifiers; it is **not** proved complete, and `RESULT.md` says so explicitly. The constructive search
+   (`plain_search.cpp`) was widened as far as the time allowed in order to make the list as long as possible; every run
+   and its parameters are listed in section 9.

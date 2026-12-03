@@ -25,6 +25,8 @@ mut "wrong bucket (pairs)" 'if (d1 > rem) break; u32 b1 = g1.second + a1; if (b1
                     size_t key = (size_t)b1 * m2 + b2; t.look++; for'
 mut "sign of the residue" 'u32 ix = invmod(x, p); u32 f = (p - ix) % p;' 'u32 ix = invmod(x, p); u32 f = ix % p;'
 mut "third prime budget halved" 'if (c12 + c3 > slack3) continue;' 'if (c12 + c3 > slack3 / 2) continue;'
-mut "suffix minimum doubled" 'sufMin[j + 1] = sadd(sufMin[j], min(outC[j], minIn[j]));' 'sufMin[j + 1] = sadd(sufMin[j], 2 * min(outC[j], minIn[j]) + 50);'
+mut "in-cost lower bound inflated" 't.minInSum[k + 1] = t.minInSum[k] + minIn[j];' 't.minInSum[k + 1] = t.minInSum[k] + minIn[j] + (minIn[j] >> 1);'
+# (a mutant that doubles sufMin was tried as well; it is an equivalent mutant at L = 1140: the K = 42 root enumeration
+#  gave the identical tree, 7,284,183,687 nodes and 1,190 candidates -- the suffix term never decides a cut there)
 mut "B side lower bound doubled" 'c.lb += outC[j]; if (c.lb > bmax) continue;' 'c.lb += 2 * outC[j] + 30; if (c.lb > bmax) continue;'
 rm -rf $TMP

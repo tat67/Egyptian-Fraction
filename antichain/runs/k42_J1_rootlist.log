@@ -1,0 +1,9 @@
+=== 2026-12-03T15:17:18Z chunk: ./padic_search 1140 42 1 --rootlist --threads 4 --budget 10 --quiet --ckpt runs/k42_J1_rootlist --time 520
+universe: 924 elements <= 1140; upper bound for 41-antichain sum minus lower target = 28125222614990125 / 2^60
+root pruning: 924 -> 488 elements (3 rounds)
+loss tables: LIDX=4 (prime 11) LAM=8176748259623029/2^60
+exponent caps: 2^5 3^3 5^2 7^2 11^2 13^2 17^2 19^2 23^2 29^1 31^1 37^1
+root list: 4561 tasks (0 done before), B side 52488 cofactors, budget 28125222614990125 / 2^60
+root list: tasks done 4561/4561, candidates 1190, nodes=7284183687 lookups=7951801719 checks=10478985722, 83226 ms, complete=1
+search: L=1140 K=42 J=1 target=1/1 elements=488 primes=104; tasks pending=1 done=0 split=0 progress=0 ppm
+RESULT tasks_done=1 split=0 pending=0 (this run: done=1 split=0) progress_ppm=1000000 solutions_this_run=0 nodes=14415 leaves=0 mats=0 matcand=0 parts=0 ms=83327 complete=1
