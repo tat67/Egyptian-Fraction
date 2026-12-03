@@ -475,9 +475,9 @@ call give all solutions with at most `J` terms, the same set as the standard sol
 | `ps101_J4_w3000_new` | `F(101, 3000, 4)`, cores with a prime > 97 (`HYBRID=2*10^7`, 700 cores by the exact solver) | 34,381 | 4/4 | 0 | 0 |
 | `ps97_J5` | `F(97, 228, 5)` (full window) | 33,139 | 4/4 | 1, re-solved exactly (`ps97_J5.heavy.log`): 0 | 0 |
 | `ps101_J5_new` | `F(101, 228, 5)`, cores with a prime > 97 | 716 | 1/1 | 0 | 0 |
-| `ps83_J4_full` | `F(83, 285, 4)` (full window) — **abandoned**, only 8 of 64 slices | 23,665,597 | 8/64 | 0 | 0 in the 8 slices |
+| `ps83_J4_full` | `F(83, 285, 4)` (full window) — **abandoned**, only 9 of 64 slices | 23,665,597 | 9/64 | 0 | 0 in the 9 slices |
 
-Total 20,252 s x 4 threads (22.5 thread-hours) for the slices, about 3 thread-hours more for the passes that located
+Total 20,673 s x 4 threads (23.0 thread-hours) for the slices, about 3 thread-hours more for the passes that located
 the capped cores, the exact re-solving and the gates of 9.2.
 
 ### 9.4 What these runs establish
@@ -488,8 +488,8 @@ the capped cores, the exact re-solving and the gates of 9.2.
   squarefree elements > 1140 with at least 3 prime factors); their residues `rho` satisfy 4,704 <= 1/rho <= 5.4*10^7.
   Largest prime of the 5 new sets: 67, 71, 79, 83, 97.
 * **The list is not complete and should not be expected to be**: new solutions kept appearing when the prime bound was
-  raised (61 -> 67, 71, 79, 83, 97; none with 89 or 101), the window `1/3000 < rho <= 1/285` was searched only for
-  `B = 61` (and for 1/8 of `B = 83`), and the families do not contain solutions with non-squarefree elements, with
+  raised (61 -> 67, 71, 79, 83, 97; none with largest prime 73, 89 or 101), the window `1/3000 < rho <= 1/285` was searched only for
+  `B = 61` (and for 9/64 of `B = 83`), and the families do not contain solutions with non-squarefree elements, with
   elements having at least 3 prime factors below 1141 other than fixers, with fixers not dividing `D` (shared primes that
   cancel), with primes > 101, or with 2 or 3 large elements (J = 2, 3: the numbers of cores are too large; the
   enumeration runs out of memory).
@@ -497,9 +497,14 @@ the capped cores, the exact re-solving and the gates of 9.2.
 ### 9.5 Decisions and incidents during these runs
 
 * *Window 1/3000 instead of the full window for B > 61.* The full-window run for `B = 83` needs 64 slices of about
-  5 minutes (5.2 h) and had found nothing in 8 slices, while all known solutions have `1/rho >= 4,704`; the time was
-  spent on `W = 3000` up to `B = 101` instead (5 new solutions). The 8 finished slices are kept (`runs/ps83_J4_full.*`);
-  the run can be resumed with `./run_plain.sh ps83_J4_full 64 83 43 4 285`.
+  5 minutes (5.2 h) and found nothing in 9 slices (and the full window for `B = 61`, 2.7 million cores, contains no
+  solution with `1/rho < 4,894`), while all known solutions have `1/rho >= 4,704`; the time was spent on `W = 3000` up
+  to `B = 101` instead (5 new solutions). The 9 finished slices are kept (`runs/ps83_J4_full.*`); the run can be resumed
+  with `./run_plain.sh ps83_J4_full 64 83 43 4 285` (about 290 s per slice with the standard solver; `HYBRID=2*10^6` was
+  slower on this family: 421 s for slice 8, because most of its cores are small).
+* *Where the constructive search stops.* It has no natural end (section 8: completeness is out of reach), so it was
+  stopped when the families `F(101, 3000, 4)` and `F(101, 228, 5)` were exhausted; `B > 101` needs a wider integer type
+  for the common denominator (the primorial of 103 exceeds 2^128).
 * *Capped cores.* First reported as capped (work cap 2*10^9), then located (`CAPLOG`), then re-solved exactly with the
   new solver of 9.2 instead of raising the cap (which did not terminate).
 * *Slices longer than the 9-minute rule.* One slice of `ps83_J4_w3000` (when run with 4 slices) and the last slice of

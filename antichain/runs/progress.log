@@ -126,3 +126,4 @@
 2026-12-03T23:16:15Z case=ps101_J5_new plain_search 101 43 5 228: slices done 1/1, solutions so far 0, last slice 0 s
 2026-12-03T23:19:26Z phase=2 constructive search finished: F(101,3000,4) exhausted (533,181 cores, 12 capped cores re-solved exactly with the MITM solver): 17 solutions; F(101,228,5) exhausted (33,855 cores): 0 solutions; mitm gates passed (runs/gates.log)
 2026-12-03T23:19:26Z FINAL: minimum = 43 (proved). 43-element solutions: none with <= 1 or >= 6 elements > 1140 (proved); shapes with 2..5 large elements not enumerated completely (hard blocker, NOTES 8); 17 solutions known (solutions_min.txt), all pass both verifiers. No run pending.
+2026-12-03T23:35:52Z case=ps83_J4_full plain_search 83 43 4 285: slices done 9/64, solutions so far 0, last slice 421 s

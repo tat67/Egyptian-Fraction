@@ -22,3 +22,7 @@ B=83 NI=253 K=43 J=4 M=39 window=1/285 cores=23665597
 === 2026-12-03T16:14:50Z slice 7/64: SLICE=7/64 ./plain_search 83 43 4 285 4
 done cores=23665597 sols=0 capped=0
 B=83 NI=253 K=43 J=4 M=39 window=1/285 cores=23665597
+=== 2026-12-03T23:28:51Z slice 8/64: HYBRID=2000000 SLICE=8/64 ./plain_search 83 43 4 285 4 
+done cores=23665597 sols=0 capped=0
+B=83 NI=253 K=43 J=4 M=39 window=1/285 cores=23665597
+hybrid: 1117 cores solved by the meet-in-the-middle solver

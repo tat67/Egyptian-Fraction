@@ -132,7 +132,7 @@ at least three prime factors that divide the denominator `D` of the residue `ρ 
 with a new exact meet-in-the-middle solver (NOTES §9.2; gate `tests/mitm_gate.sh`), so no core is left unexhausted.
 
 **This list should not be expected to be complete.** New solutions kept appearing when the prime bound was raised
-(61 → 97), the window `1/3000 < ρ ≤ 1/285` was searched only for `B = 61`, and solutions outside these families
+(61 → 97), the window `1/3000 < ρ ≤ 1/285` was searched only for `B = 61` (and 9/64 of `B = 83`), and solutions outside these families
 (non-squarefree elements, fixers that do not divide `D`, primes above 101, two or three large elements) were not
 searched constructively at all. The true number of 43-element solutions is therefore **at least 17 and unknown**.
 
@@ -157,7 +157,7 @@ Nothing else is assumed; in particular neither the lower bound 42 nor the semipr
 | K = 42, J = 0; K = 38..41 (engine + `complete_search`) | < 2 min×4 in total |
 | K = 43, J = 0 | 1 s |
 | K = 43, J = 1 (root list, 11 chunks) | 5,427 s×4 = 6.0 thread-h |
-| constructive searches (`plain_search`) | 20,252 s×4 = 22.5 thread-h for the runs of NOTES §9.3, plus ≈ 3 thread-h (locating/re-solving capped cores, solver gates) |
+| constructive searches (`plain_search`) | 20,673 s×4 = 23.0 thread-h for the runs of NOTES §9.3, plus ≈ 3 thread-h (locating/re-solving capped cores, solver gates) |
 | abandoned/auxiliary runs (K = 43 M-first attempt, cross-check `k42_J1_noprune`, root list v1) | ≈ 2.5 thread-h |
 | gates, mutation tests, benchmarks during development | several thread-hours (not all logged) |
 
