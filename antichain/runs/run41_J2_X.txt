@@ -1,0 +1,669 @@
+# 2026-12-03T11:54:46Z command: XFILE=runs/xsets_41_2.txt ./ac 1140 41 2 4
+XDONE 1/667 X: 116 | MSIZE=38 items=322 tasks=253 leaves=95 unresolved=0 sols=0 t=0s
+XDONE 2/667 X: 124 | MSIZE=38 items=322 tasks=654 leaves=230 unresolved=0 sols=0 t=0s
+XDONE 3/667 X: 148 | MSIZE=38 items=322 tasks=4416 leaves=1333 unresolved=0 sols=0 t=0s
+XDONE 4/667 X: 148 268 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 5/667 X: 164 | MSIZE=38 items=322 tasks=10150 leaves=3031 unresolved=0 sols=0 t=0s
+XDONE 6/667 X: 164 236 | MSIZE=37 items=321 tasks=3 leaves=2 unresolved=0 sols=0 t=0s
+XDONE 7/667 X: 164 244 | MSIZE=37 items=321 tasks=5 leaves=2 unresolved=0 sols=0 t=0s
+XDONE 8/667 X: 164 268 | MSIZE=37 items=321 tasks=7 leaves=4 unresolved=0 sols=0 t=0s
+XDONE 9/667 X: 164 284 | MSIZE=37 items=321 tasks=4 leaves=2 unresolved=0 sols=0 t=0s
+XDONE 10/667 X: 164 292 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 11/667 X: 164 316 | MSIZE=37 items=321 tasks=2 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 12/667 X: 164 332 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 13/667 X: 172 | MSIZE=38 items=322 tasks=14288 leaves=4282 unresolved=0 sols=0 t=0s
+XDONE 14/667 X: 172 212 | MSIZE=37 items=321 tasks=2 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 15/667 X: 172 236 | MSIZE=37 items=321 tasks=8 leaves=3 unresolved=0 sols=0 t=0s
+XDONE 16/667 X: 172 244 | MSIZE=37 items=321 tasks=14 leaves=7 unresolved=0 sols=0 t=0s
+XDONE 17/667 X: 172 268 | MSIZE=37 items=321 tasks=14 leaves=6 unresolved=0 sols=0 t=0s
+XDONE 18/667 X: 172 284 | MSIZE=37 items=321 tasks=13 leaves=6 unresolved=0 sols=0 t=0s
+XDONE 19/667 X: 172 292 | MSIZE=37 items=321 tasks=10 leaves=5 unresolved=0 sols=0 t=0s
+XDONE 20/667 X: 172 316 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 21/667 X: 172 332 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 22/667 X: 172 356 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 23/667 X: 188 | MSIZE=38 items=322 tasks=24654 leaves=7365 unresolved=0 sols=0 t=0s
+XDONE 24/667 X: 188 212 | MSIZE=37 items=321 tasks=10 leaves=4 unresolved=0 sols=0 t=0s
+XDONE 25/667 X: 188 236 | MSIZE=37 items=321 tasks=30 leaves=16 unresolved=0 sols=0 t=0s
+XDONE 26/667 X: 188 244 | MSIZE=37 items=321 tasks=38 leaves=18 unresolved=0 sols=0 t=0s
+XDONE 27/667 X: 188 268 | MSIZE=37 items=321 tasks=49 leaves=19 unresolved=0 sols=0 t=0s
+XDONE 28/667 X: 188 284 | MSIZE=37 items=321 tasks=38 leaves=16 unresolved=0 sols=0 t=0s
+XDONE 29/667 X: 188 292 | MSIZE=37 items=321 tasks=31 leaves=12 unresolved=0 sols=0 t=0s
+XDONE 30/667 X: 188 316 | MSIZE=37 items=321 tasks=19 leaves=8 unresolved=0 sols=0 t=0s
+XDONE 31/667 X: 188 332 | MSIZE=37 items=321 tasks=12 leaves=5 unresolved=0 sols=0 t=0s
+XDONE 32/667 X: 188 356 | MSIZE=37 items=321 tasks=7 leaves=5 unresolved=0 sols=0 t=0s
+XDONE 33/667 X: 188 387 | MSIZE=37 items=321 tasks=2 leaves=2 unresolved=0 sols=0 t=0s
+XDONE 34/667 X: 188 388 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 35/667 X: 188 404 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 36/667 X: 188 412 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 37/667 X: 188 423 | MSIZE=37 items=321 tasks=2 leaves=2 unresolved=0 sols=0 t=0s
+XDONE 38/667 X: 188 428 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 39/667 X: 188 436 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 40/667 X: 188 452 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 41/667 X: 207 | MSIZE=38 items=322 tasks=23 leaves=16 unresolved=0 sols=0 t=0s
+XDONE 42/667 X: 212 | MSIZE=38 items=322 tasks=41547 leaves=12896 unresolved=0 sols=0 t=0s
+XDONE 43/667 X: 212 236 | MSIZE=37 items=321 tasks=112 leaves=41 unresolved=0 sols=0 t=0s
+XDONE 44/667 X: 212 244 | MSIZE=37 items=321 tasks=133 leaves=48 unresolved=0 sols=0 t=0s
+XDONE 45/667 X: 212 268 | MSIZE=37 items=321 tasks=149 leaves=56 unresolved=0 sols=0 t=0s
+XDONE 46/667 X: 212 284 | MSIZE=37 items=321 tasks=122 leaves=42 unresolved=0 sols=0 t=0s
+XDONE 47/667 X: 212 292 | MSIZE=37 items=321 tasks=108 leaves=41 unresolved=0 sols=0 t=0s
+XDONE 48/667 X: 212 316 | MSIZE=37 items=321 tasks=78 leaves=29 unresolved=0 sols=0 t=0s
+XDONE 49/667 X: 212 332 | MSIZE=37 items=321 tasks=56 leaves=22 unresolved=0 sols=0 t=0s
+XDONE 50/667 X: 212 356 | MSIZE=37 items=321 tasks=31 leaves=13 unresolved=0 sols=0 t=0s
+XDONE 51/667 X: 212 369 | MSIZE=37 items=321 tasks=6 leaves=6 unresolved=0 sols=0 t=0s
+XDONE 52/667 X: 212 387 | MSIZE=37 items=321 tasks=9 leaves=8 unresolved=0 sols=0 t=0s
+XDONE 53/667 X: 212 388 | MSIZE=37 items=321 tasks=19 leaves=8 unresolved=0 sols=0 t=0s
+XDONE 54/667 X: 212 404 | MSIZE=37 items=321 tasks=15 leaves=6 unresolved=0 sols=0 t=0s
+XDONE 55/667 X: 212 412 | MSIZE=37 items=321 tasks=14 leaves=6 unresolved=0 sols=0 t=0s
+XDONE 56/667 X: 212 423 | MSIZE=37 items=321 tasks=9 leaves=9 unresolved=0 sols=0 t=0s
+XDONE 57/667 X: 212 428 | MSIZE=37 items=321 tasks=10 leaves=5 unresolved=0 sols=0 t=0s
+XDONE 58/667 X: 212 436 | MSIZE=37 items=321 tasks=10 leaves=5 unresolved=0 sols=0 t=0s
+XDONE 59/667 X: 212 452 | MSIZE=37 items=321 tasks=7 leaves=5 unresolved=0 sols=0 t=0s
+XDONE 60/667 X: 212 477 | MSIZE=37 items=321 tasks=3 leaves=3 unresolved=0 sols=0 t=0s
+XDONE 61/667 X: 212 508 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 62/667 X: 212 524 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 63/667 X: 212 531 | MSIZE=37 items=321 tasks=3 leaves=3 unresolved=0 sols=0 t=0s
+XDONE 64/667 X: 212 536 | MSIZE=37 items=321 tasks=2 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 65/667 X: 212 548 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 66/667 X: 212 549 | MSIZE=37 items=321 tasks=3 leaves=3 unresolved=0 sols=0 t=0s
+XDONE 67/667 X: 212 556 | MSIZE=37 items=321 tasks=2 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 68/667 X: 212 568 | MSIZE=37 items=321 tasks=2 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 69/667 X: 212 584 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 70/667 X: 212 596 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 71/667 X: 212 603 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 72/667 X: 212 604 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 73/667 X: 212 628 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 74/667 X: 212 632 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 75/667 X: 212 639 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 76/667 X: 212 652 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 77/667 X: 212 657 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 78/667 X: 236 | MSIZE=38 items=322 tasks=50873 leaves=16369 unresolved=0 sols=0 t=0s
+XDONE 79/667 X: 236 244 | MSIZE=37 items=321 tasks=259 leaves=84 unresolved=0 sols=0 t=0s
+XDONE 80/667 X: 236 268 | MSIZE=37 items=321 tasks=264 leaves=82 unresolved=0 sols=0 t=0s
+XDONE 81/667 X: 236 284 | MSIZE=37 items=321 tasks=226 leaves=68 unresolved=0 sols=0 t=0s
+XDONE 82/667 X: 236 292 | MSIZE=37 items=321 tasks=207 leaves=67 unresolved=0 sols=0 t=0s
+XDONE 83/667 X: 236 316 | MSIZE=37 items=321 tasks=156 leaves=53 unresolved=0 sols=0 t=0s
+XDONE 84/667 X: 236 332 | MSIZE=37 items=321 tasks=120 leaves=41 unresolved=0 sols=0 t=0s
+XDONE 85/667 X: 236 333 | MSIZE=37 items=321 tasks=4 leaves=4 unresolved=0 sols=0 t=0s
+XDONE 86/667 X: 236 356 | MSIZE=37 items=321 tasks=79 leaves=27 unresolved=0 sols=0 t=0s
+XDONE 87/667 X: 236 369 | MSIZE=37 items=321 tasks=20 leaves=18 unresolved=0 sols=0 t=0s
+XDONE 88/667 X: 236 387 | MSIZE=37 items=321 tasks=31 leaves=28 unresolved=0 sols=0 t=0s
+XDONE 89/667 X: 236 388 | MSIZE=37 items=321 tasks=55 leaves=21 unresolved=0 sols=0 t=0s
+XDONE 90/667 X: 236 404 | MSIZE=37 items=321 tasks=44 leaves=17 unresolved=0 sols=0 t=0s
+XDONE 91/667 X: 236 412 | MSIZE=37 items=321 tasks=39 leaves=15 unresolved=0 sols=0 t=0s
+XDONE 92/667 X: 236 423 | MSIZE=37 items=321 tasks=27 leaves=22 unresolved=0 sols=0 t=0s
+XDONE 93/667 X: 236 428 | MSIZE=37 items=321 tasks=28 leaves=11 unresolved=0 sols=0 t=0s
+XDONE 94/667 X: 236 436 | MSIZE=37 items=321 tasks=26 leaves=9 unresolved=0 sols=0 t=0s
+XDONE 95/667 X: 236 452 | MSIZE=37 items=321 tasks=21 leaves=9 unresolved=0 sols=0 t=0s
+XDONE 96/667 X: 236 477 | MSIZE=37 items=321 tasks=17 leaves=16 unresolved=0 sols=0 t=0s
+XDONE 97/667 X: 236 488 | MSIZE=37 items=321 tasks=3 leaves=2 unresolved=0 sols=0 t=0s
+XDONE 98/667 X: 236 508 | MSIZE=37 items=321 tasks=14 leaves=6 unresolved=0 sols=0 t=0s
+XDONE 99/667 X: 236 524 | MSIZE=37 items=321 tasks=11 leaves=5 unresolved=0 sols=0 t=0s
+XDONE 100/667 X: 236 531 | MSIZE=37 items=321 tasks=10 leaves=10 unresolved=0 sols=0 t=0s
+XDONE 101/667 X: 236 536 | MSIZE=37 items=321 tasks=7 leaves=4 unresolved=0 sols=0 t=0s
+XDONE 102/667 X: 236 548 | MSIZE=37 items=321 tasks=10 leaves=5 unresolved=0 sols=0 t=0s
+XDONE 103/667 X: 236 549 | MSIZE=37 items=321 tasks=10 leaves=10 unresolved=0 sols=0 t=0s
+XDONE 104/667 X: 236 556 | MSIZE=37 items=321 tasks=9 leaves=5 unresolved=0 sols=0 t=0s
+XDONE 105/667 X: 236 568 | MSIZE=37 items=321 tasks=7 leaves=5 unresolved=0 sols=0 t=0s
+XDONE 106/667 X: 236 584 | MSIZE=37 items=321 tasks=6 leaves=4 unresolved=0 sols=0 t=0s
+XDONE 107/667 X: 236 596 | MSIZE=37 items=321 tasks=4 leaves=2 unresolved=0 sols=0 t=0s
+XDONE 108/667 X: 236 603 | MSIZE=37 items=321 tasks=4 leaves=4 unresolved=0 sols=0 t=0s
+XDONE 109/667 X: 236 604 | MSIZE=37 items=321 tasks=4 leaves=2 unresolved=0 sols=0 t=0s
+XDONE 110/667 X: 236 628 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 111/667 X: 236 632 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 112/667 X: 236 639 | MSIZE=37 items=321 tasks=3 leaves=3 unresolved=0 sols=0 t=0s
+XDONE 113/667 X: 236 652 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 114/667 X: 236 657 | MSIZE=37 items=321 tasks=3 leaves=3 unresolved=0 sols=0 t=0s
+XDONE 115/667 X: 236 664 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 116/667 X: 236 668 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 117/667 X: 236 692 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 118/667 X: 236 711 | MSIZE=37 items=321 tasks=3 leaves=3 unresolved=0 sols=0 t=0s
+XDONE 119/667 X: 236 712 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 120/667 X: 236 716 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 121/667 X: 236 724 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 122/667 X: 236 725 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 123/667 X: 236 747 | MSIZE=37 items=321 tasks=3 leaves=3 unresolved=0 sols=0 t=0s
+XDONE 124/667 X: 236 764 | MSIZE=37 items=321 tasks=2 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 125/667 X: 236 772 | MSIZE=37 items=321 tasks=2 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 126/667 X: 236 775 | MSIZE=37 items=321 tasks=2 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 127/667 X: 236 776 | MSIZE=37 items=321 tasks=2 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 128/667 X: 236 788 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 129/667 X: 236 796 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 130/667 X: 236 801 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 131/667 X: 236 808 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 132/667 X: 236 824 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 133/667 X: 236 844 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 134/667 X: 236 856 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 135/667 X: 236 872 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 136/667 X: 236 873 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 137/667 X: 236 892 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 138/667 X: 236 904 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 139/667 X: 236 908 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 140/667 X: 236 909 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 141/667 X: 236 916 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 142/667 X: 236 925 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 143/667 X: 236 927 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 144/667 X: 236 931 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 145/667 X: 236 932 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 146/667 X: 236 956 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 147/667 X: 244 | MSIZE=38 items=322 tasks=51989 leaves=16744 unresolved=0 sols=0 t=0s
+XDONE 148/667 X: 244 268 | MSIZE=37 items=321 tasks=286 leaves=86 unresolved=0 sols=0 t=0s
+XDONE 149/667 X: 244 284 | MSIZE=37 items=321 tasks=245 leaves=70 unresolved=0 sols=0 t=0s
+XDONE 150/667 X: 244 292 | MSIZE=37 items=321 tasks=222 leaves=67 unresolved=0 sols=0 t=0s
+XDONE 151/667 X: 244 316 | MSIZE=37 items=321 tasks=168 leaves=57 unresolved=0 sols=0 t=0s
+XDONE 152/667 X: 244 332 | MSIZE=37 items=321 tasks=128 leaves=45 unresolved=0 sols=0 t=0s
+XDONE 153/667 X: 244 333 | MSIZE=37 items=321 tasks=6 leaves=6 unresolved=0 sols=0 t=0s
+XDONE 154/667 X: 244 356 | MSIZE=37 items=321 tasks=90 leaves=29 unresolved=0 sols=0 t=0s
+XDONE 155/667 X: 244 369 | MSIZE=37 items=321 tasks=24 leaves=21 unresolved=0 sols=0 t=0s
+XDONE 156/667 X: 244 387 | MSIZE=37 items=321 tasks=33 leaves=30 unresolved=0 sols=0 t=0s
+XDONE 157/667 X: 244 388 | MSIZE=37 items=321 tasks=63 leaves=23 unresolved=0 sols=0 t=0s
+XDONE 158/667 X: 244 404 | MSIZE=37 items=321 tasks=51 leaves=18 unresolved=0 sols=0 t=0s
+XDONE 159/667 X: 244 412 | MSIZE=37 items=321 tasks=45 leaves=16 unresolved=0 sols=0 t=0s
+XDONE 160/667 X: 244 423 | MSIZE=37 items=321 tasks=32 leaves=28 unresolved=0 sols=0 t=0s
+XDONE 161/667 X: 244 428 | MSIZE=37 items=321 tasks=37 leaves=13 unresolved=0 sols=0 t=0s
+XDONE 162/667 X: 244 436 | MSIZE=37 items=321 tasks=33 leaves=13 unresolved=0 sols=0 t=0s
+XDONE 163/667 X: 244 452 | MSIZE=37 items=321 tasks=27 leaves=11 unresolved=0 sols=0 t=0s
+XDONE 164/667 X: 244 472 | MSIZE=37 items=321 tasks=2 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 165/667 X: 244 477 | MSIZE=37 items=321 tasks=20 leaves=19 unresolved=0 sols=0 t=0s
+XDONE 166/667 X: 244 508 | MSIZE=37 items=321 tasks=16 leaves=6 unresolved=0 sols=0 t=0s
+XDONE 167/667 X: 244 524 | MSIZE=37 items=321 tasks=14 leaves=6 unresolved=0 sols=0 t=0s
+XDONE 168/667 X: 244 531 | MSIZE=37 items=321 tasks=14 leaves=13 unresolved=0 sols=0 t=0s
+XDONE 169/667 X: 244 536 | MSIZE=37 items=321 tasks=10 leaves=4 unresolved=0 sols=0 t=0s
+XDONE 170/667 X: 244 548 | MSIZE=37 items=321 tasks=12 leaves=5 unresolved=0 sols=0 t=0s
+XDONE 171/667 X: 244 549 | MSIZE=37 items=321 tasks=12 leaves=11 unresolved=0 sols=0 t=0s
+XDONE 172/667 X: 244 556 | MSIZE=37 items=321 tasks=10 leaves=4 unresolved=0 sols=0 t=0s
+XDONE 173/667 X: 244 568 | MSIZE=37 items=321 tasks=8 leaves=4 unresolved=0 sols=0 t=0s
+XDONE 174/667 X: 244 584 | MSIZE=37 items=321 tasks=8 leaves=4 unresolved=0 sols=0 t=0s
+XDONE 175/667 X: 244 596 | MSIZE=37 items=321 tasks=8 leaves=4 unresolved=0 sols=0 t=0s
+XDONE 176/667 X: 244 603 | MSIZE=37 items=321 tasks=7 leaves=7 unresolved=0 sols=0 t=0s
+XDONE 177/667 X: 244 604 | MSIZE=37 items=321 tasks=7 leaves=4 unresolved=0 sols=0 t=0s
+XDONE 178/667 X: 244 628 | MSIZE=37 items=321 tasks=6 leaves=4 unresolved=0 sols=0 t=0s
+XDONE 179/667 X: 244 632 | MSIZE=37 items=321 tasks=6 leaves=4 unresolved=0 sols=0 t=0s
+XDONE 180/667 X: 244 639 | MSIZE=37 items=321 tasks=5 leaves=5 unresolved=0 sols=0 t=0s
+XDONE 181/667 X: 244 652 | MSIZE=37 items=321 tasks=4 leaves=2 unresolved=0 sols=0 t=0s
+XDONE 182/667 X: 244 657 | MSIZE=37 items=321 tasks=4 leaves=4 unresolved=0 sols=0 t=0s
+XDONE 183/667 X: 244 664 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 184/667 X: 244 668 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 185/667 X: 244 692 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 186/667 X: 244 711 | MSIZE=37 items=321 tasks=3 leaves=3 unresolved=0 sols=0 t=0s
+XDONE 187/667 X: 244 712 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 188/667 X: 244 716 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 189/667 X: 244 724 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 190/667 X: 244 725 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 191/667 X: 244 747 | MSIZE=37 items=321 tasks=3 leaves=3 unresolved=0 sols=0 t=0s
+XDONE 192/667 X: 244 764 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 193/667 X: 244 772 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 194/667 X: 244 775 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 195/667 X: 244 776 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 196/667 X: 244 788 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 197/667 X: 244 796 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 198/667 X: 244 801 | MSIZE=37 items=321 tasks=3 leaves=3 unresolved=0 sols=0 t=0s
+XDONE 199/667 X: 244 808 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 200/667 X: 244 824 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 201/667 X: 244 844 | MSIZE=37 items=321 tasks=2 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 202/667 X: 244 856 | MSIZE=37 items=321 tasks=2 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 203/667 X: 244 872 | MSIZE=37 items=321 tasks=2 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 204/667 X: 244 873 | MSIZE=37 items=321 tasks=2 leaves=2 unresolved=0 sols=0 t=0s
+XDONE 205/667 X: 244 892 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 206/667 X: 244 904 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 207/667 X: 244 908 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 208/667 X: 244 909 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 209/667 X: 244 916 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 210/667 X: 244 925 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 211/667 X: 244 927 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 212/667 X: 244 931 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=0s
+XDONE 213/667 X: 244 932 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=0s
+XDONE 214/667 X: 244 956 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 215/667 X: 244 963 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 216/667 X: 244 964 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 217/667 X: 244 981 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 218/667 X: 244 1004 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 219/667 X: 244 1016 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 220/667 X: 244 1017 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 221/667 X: 244 1025 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 222/667 X: 244 1028 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 223/667 X: 244 1048 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 224/667 X: 244 1052 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 225/667 X: 244 1072 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 226/667 X: 244 1075 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 227/667 X: 244 1076 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 228/667 X: 244 1084 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 229/667 X: 244 1096 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 230/667 X: 244 1108 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 231/667 X: 261 | MSIZE=38 items=322 tasks=1224 leaves=555 unresolved=0 sols=0 t=1s
+XDONE 232/667 X: 268 | MSIZE=38 items=322 tasks=50642 leaves=15809 unresolved=0 sols=0 t=1s
+XDONE 233/667 X: 268 284 | MSIZE=37 items=321 tasks=237 leaves=70 unresolved=0 sols=0 t=1s
+XDONE 234/667 X: 268 292 | MSIZE=37 items=321 tasks=219 leaves=64 unresolved=0 sols=0 t=1s
+XDONE 235/667 X: 268 316 | MSIZE=37 items=321 tasks=155 leaves=47 unresolved=0 sols=0 t=1s
+XDONE 236/667 X: 268 332 | MSIZE=37 items=321 tasks=126 leaves=41 unresolved=0 sols=0 t=1s
+XDONE 237/667 X: 268 333 | MSIZE=37 items=321 tasks=10 leaves=9 unresolved=0 sols=0 t=1s
+XDONE 238/667 X: 268 356 | MSIZE=37 items=321 tasks=91 leaves=30 unresolved=0 sols=0 t=1s
+XDONE 239/667 X: 268 369 | MSIZE=37 items=321 tasks=30 leaves=26 unresolved=0 sols=0 t=1s
+XDONE 240/667 X: 268 387 | MSIZE=37 items=321 tasks=32 leaves=23 unresolved=0 sols=0 t=1s
+XDONE 241/667 X: 268 388 | MSIZE=37 items=321 tasks=54 leaves=18 unresolved=0 sols=0 t=1s
+XDONE 242/667 X: 268 404 | MSIZE=37 items=321 tasks=45 leaves=15 unresolved=0 sols=0 t=1s
+XDONE 243/667 X: 268 412 | MSIZE=37 items=321 tasks=42 leaves=15 unresolved=0 sols=0 t=1s
+XDONE 244/667 X: 268 423 | MSIZE=37 items=321 tasks=32 leaves=28 unresolved=0 sols=0 t=1s
+XDONE 245/667 X: 268 428 | MSIZE=37 items=321 tasks=36 leaves=12 unresolved=0 sols=0 t=1s
+XDONE 246/667 X: 268 436 | MSIZE=37 items=321 tasks=32 leaves=11 unresolved=0 sols=0 t=1s
+XDONE 247/667 X: 268 452 | MSIZE=37 items=321 tasks=29 leaves=10 unresolved=0 sols=0 t=1s
+XDONE 248/667 X: 268 472 | MSIZE=37 items=321 tasks=2 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 249/667 X: 268 477 | MSIZE=37 items=321 tasks=21 leaves=19 unresolved=0 sols=0 t=1s
+XDONE 250/667 X: 268 488 | MSIZE=37 items=321 tasks=6 leaves=3 unresolved=0 sols=0 t=1s
+XDONE 251/667 X: 268 508 | MSIZE=37 items=321 tasks=15 leaves=6 unresolved=0 sols=0 t=1s
+XDONE 252/667 X: 268 524 | MSIZE=37 items=321 tasks=12 leaves=5 unresolved=0 sols=0 t=1s
+XDONE 253/667 X: 268 531 | MSIZE=37 items=321 tasks=12 leaves=11 unresolved=0 sols=0 t=1s
+XDONE 254/667 X: 268 548 | MSIZE=37 items=321 tasks=10 leaves=4 unresolved=0 sols=0 t=1s
+XDONE 255/667 X: 268 549 | MSIZE=37 items=321 tasks=10 leaves=9 unresolved=0 sols=0 t=1s
+XDONE 256/667 X: 268 556 | MSIZE=37 items=321 tasks=10 leaves=4 unresolved=0 sols=0 t=1s
+XDONE 257/667 X: 268 568 | MSIZE=37 items=321 tasks=8 leaves=3 unresolved=0 sols=0 t=1s
+XDONE 258/667 X: 268 584 | MSIZE=37 items=321 tasks=8 leaves=3 unresolved=0 sols=0 t=1s
+XDONE 259/667 X: 268 596 | MSIZE=37 items=321 tasks=7 leaves=3 unresolved=0 sols=0 t=1s
+XDONE 260/667 X: 268 603 | MSIZE=37 items=321 tasks=7 leaves=7 unresolved=0 sols=0 t=1s
+XDONE 261/667 X: 268 604 | MSIZE=37 items=321 tasks=7 leaves=3 unresolved=0 sols=0 t=1s
+XDONE 262/667 X: 268 628 | MSIZE=37 items=321 tasks=7 leaves=3 unresolved=0 sols=0 t=1s
+XDONE 263/667 X: 268 632 | MSIZE=37 items=321 tasks=7 leaves=3 unresolved=0 sols=0 t=1s
+XDONE 264/667 X: 268 639 | MSIZE=37 items=321 tasks=7 leaves=7 unresolved=0 sols=0 t=1s
+XDONE 265/667 X: 268 652 | MSIZE=37 items=321 tasks=6 leaves=3 unresolved=0 sols=0 t=1s
+XDONE 266/667 X: 268 657 | MSIZE=37 items=321 tasks=6 leaves=6 unresolved=0 sols=0 t=1s
+XDONE 267/667 X: 268 664 | MSIZE=37 items=321 tasks=6 leaves=3 unresolved=0 sols=0 t=1s
+XDONE 268/667 X: 268 668 | MSIZE=37 items=321 tasks=5 leaves=2 unresolved=0 sols=0 t=1s
+XDONE 269/667 X: 268 692 | MSIZE=37 items=321 tasks=4 leaves=2 unresolved=0 sols=0 t=1s
+XDONE 270/667 X: 268 711 | MSIZE=37 items=321 tasks=3 leaves=3 unresolved=0 sols=0 t=1s
+XDONE 271/667 X: 268 712 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 272/667 X: 268 716 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 273/667 X: 268 724 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 274/667 X: 268 725 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 275/667 X: 268 747 | MSIZE=37 items=321 tasks=3 leaves=3 unresolved=0 sols=0 t=1s
+XDONE 276/667 X: 268 764 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 277/667 X: 268 772 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 278/667 X: 268 775 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 279/667 X: 268 776 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 280/667 X: 268 788 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 281/667 X: 268 796 | MSIZE=37 items=321 tasks=2 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 282/667 X: 268 801 | MSIZE=37 items=321 tasks=2 leaves=2 unresolved=0 sols=0 t=1s
+XDONE 283/667 X: 268 808 | MSIZE=37 items=321 tasks=2 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 284/667 X: 268 824 | MSIZE=37 items=321 tasks=2 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 285/667 X: 268 844 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 286/667 X: 268 856 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 287/667 X: 268 872 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 288/667 X: 268 873 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 289/667 X: 268 892 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 290/667 X: 268 904 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 291/667 X: 268 908 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 292/667 X: 268 909 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 293/667 X: 268 916 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 294/667 X: 268 925 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 295/667 X: 268 927 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 296/667 X: 268 931 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 297/667 X: 268 932 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 298/667 X: 268 956 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 299/667 X: 268 963 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 300/667 X: 268 964 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 301/667 X: 268 981 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 302/667 X: 268 1004 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 303/667 X: 268 1016 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 304/667 X: 268 1017 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 305/667 X: 268 1025 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 306/667 X: 268 1028 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 307/667 X: 268 1048 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 308/667 X: 268 1052 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 309/667 X: 268 1075 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 310/667 X: 268 1076 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 311/667 X: 268 1084 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 312/667 X: 268 1096 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 313/667 X: 268 1108 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 314/667 X: 268 1112 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 315/667 X: 268 1124 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 316/667 X: 268 1127 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 317/667 X: 268 1132 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 318/667 X: 268 1136 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 319/667 X: 279 | MSIZE=38 items=322 tasks=2564 leaves=1112 unresolved=0 sols=0 t=1s
+XDONE 320/667 X: 284 | MSIZE=38 items=322 tasks=47398 leaves=14391 unresolved=0 sols=0 t=1s
+XDONE 321/667 X: 284 292 | MSIZE=37 items=321 tasks=184 leaves=54 unresolved=0 sols=0 t=1s
+XDONE 322/667 X: 284 316 | MSIZE=37 items=321 tasks=134 leaves=42 unresolved=0 sols=0 t=1s
+XDONE 323/667 X: 284 332 | MSIZE=37 items=321 tasks=106 leaves=32 unresolved=0 sols=0 t=1s
+XDONE 324/667 X: 284 333 | MSIZE=37 items=321 tasks=7 leaves=7 unresolved=0 sols=0 t=1s
+XDONE 325/667 X: 284 356 | MSIZE=37 items=321 tasks=69 leaves=23 unresolved=0 sols=0 t=1s
+XDONE 326/667 X: 284 369 | MSIZE=37 items=321 tasks=20 leaves=18 unresolved=0 sols=0 t=1s
+XDONE 327/667 X: 284 387 | MSIZE=37 items=321 tasks=27 leaves=23 unresolved=0 sols=0 t=1s
+XDONE 328/667 X: 284 388 | MSIZE=37 items=321 tasks=43 leaves=16 unresolved=0 sols=0 t=1s
+XDONE 329/667 X: 284 404 | MSIZE=37 items=321 tasks=38 leaves=15 unresolved=0 sols=0 t=1s
+XDONE 330/667 X: 284 412 | MSIZE=37 items=321 tasks=36 leaves=14 unresolved=0 sols=0 t=1s
+XDONE 331/667 X: 284 423 | MSIZE=37 items=321 tasks=27 leaves=23 unresolved=0 sols=0 t=1s
+XDONE 332/667 X: 284 428 | MSIZE=37 items=321 tasks=27 leaves=8 unresolved=0 sols=0 t=1s
+XDONE 333/667 X: 284 436 | MSIZE=37 items=321 tasks=24 leaves=7 unresolved=0 sols=0 t=1s
+XDONE 334/667 X: 284 452 | MSIZE=37 items=321 tasks=20 leaves=7 unresolved=0 sols=0 t=1s
+XDONE 335/667 X: 284 472 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 336/667 X: 284 477 | MSIZE=37 items=321 tasks=16 leaves=15 unresolved=0 sols=0 t=1s
+XDONE 337/667 X: 284 488 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 338/667 X: 284 508 | MSIZE=37 items=321 tasks=10 leaves=3 unresolved=0 sols=0 t=1s
+XDONE 339/667 X: 284 524 | MSIZE=37 items=321 tasks=9 leaves=3 unresolved=0 sols=0 t=1s
+XDONE 340/667 X: 284 531 | MSIZE=37 items=321 tasks=9 leaves=9 unresolved=0 sols=0 t=1s
+XDONE 341/667 X: 284 536 | MSIZE=37 items=321 tasks=7 leaves=3 unresolved=0 sols=0 t=1s
+XDONE 342/667 X: 284 548 | MSIZE=37 items=321 tasks=9 leaves=3 unresolved=0 sols=0 t=1s
+XDONE 343/667 X: 284 549 | MSIZE=37 items=321 tasks=9 leaves=9 unresolved=0 sols=0 t=1s
+XDONE 344/667 X: 284 556 | MSIZE=37 items=321 tasks=9 leaves=3 unresolved=0 sols=0 t=1s
+XDONE 345/667 X: 284 584 | MSIZE=37 items=321 tasks=7 leaves=3 unresolved=0 sols=0 t=1s
+XDONE 346/667 X: 284 596 | MSIZE=37 items=321 tasks=4 leaves=2 unresolved=0 sols=0 t=1s
+XDONE 347/667 X: 284 603 | MSIZE=37 items=321 tasks=4 leaves=4 unresolved=0 sols=0 t=1s
+XDONE 348/667 X: 284 604 | MSIZE=37 items=321 tasks=4 leaves=2 unresolved=0 sols=0 t=1s
+XDONE 349/667 X: 284 628 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 350/667 X: 284 632 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 351/667 X: 284 639 | MSIZE=37 items=321 tasks=3 leaves=3 unresolved=0 sols=0 t=1s
+XDONE 352/667 X: 284 652 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 353/667 X: 284 657 | MSIZE=37 items=321 tasks=3 leaves=3 unresolved=0 sols=0 t=1s
+XDONE 354/667 X: 284 664 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 355/667 X: 284 668 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 356/667 X: 284 692 | MSIZE=37 items=321 tasks=2 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 357/667 X: 284 711 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 358/667 X: 284 712 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 359/667 X: 284 716 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 360/667 X: 284 724 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 361/667 X: 284 725 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 362/667 X: 284 747 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 363/667 X: 284 764 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 364/667 X: 284 772 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 365/667 X: 284 775 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 366/667 X: 284 776 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 367/667 X: 284 788 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 368/667 X: 284 796 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 369/667 X: 284 801 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 370/667 X: 284 808 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 371/667 X: 284 824 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 372/667 X: 284 844 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 373/667 X: 284 856 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 374/667 X: 284 872 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 375/667 X: 284 873 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 376/667 X: 284 892 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 377/667 X: 284 904 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 378/667 X: 284 908 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 379/667 X: 284 909 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 380/667 X: 284 916 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 381/667 X: 284 925 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 382/667 X: 284 927 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 383/667 X: 284 931 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 384/667 X: 284 932 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 385/667 X: 284 956 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 386/667 X: 284 963 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 387/667 X: 284 964 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 388/667 X: 292 | MSIZE=38 items=322 tasks=45461 leaves=13611 unresolved=0 sols=0 t=1s
+XDONE 389/667 X: 292 316 | MSIZE=37 items=321 tasks=123 leaves=38 unresolved=0 sols=0 t=1s
+XDONE 390/667 X: 292 332 | MSIZE=37 items=321 tasks=89 leaves=30 unresolved=0 sols=0 t=1s
+XDONE 391/667 X: 292 333 | MSIZE=37 items=321 tasks=4 leaves=4 unresolved=0 sols=0 t=1s
+XDONE 392/667 X: 292 356 | MSIZE=37 items=321 tasks=62 leaves=21 unresolved=0 sols=0 t=1s
+XDONE 393/667 X: 292 369 | MSIZE=37 items=321 tasks=18 leaves=17 unresolved=0 sols=0 t=1s
+XDONE 394/667 X: 292 387 | MSIZE=37 items=321 tasks=25 leaves=22 unresolved=0 sols=0 t=1s
+XDONE 395/667 X: 292 388 | MSIZE=37 items=321 tasks=40 leaves=15 unresolved=0 sols=0 t=1s
+XDONE 396/667 X: 292 404 | MSIZE=37 items=321 tasks=33 leaves=12 unresolved=0 sols=0 t=1s
+XDONE 397/667 X: 292 412 | MSIZE=37 items=321 tasks=27 leaves=8 unresolved=0 sols=0 t=1s
+XDONE 398/667 X: 292 423 | MSIZE=37 items=321 tasks=23 leaves=20 unresolved=0 sols=0 t=1s
+XDONE 399/667 X: 292 428 | MSIZE=37 items=321 tasks=23 leaves=7 unresolved=0 sols=0 t=1s
+XDONE 400/667 X: 292 436 | MSIZE=37 items=321 tasks=21 leaves=7 unresolved=0 sols=0 t=1s
+XDONE 401/667 X: 292 452 | MSIZE=37 items=321 tasks=16 leaves=5 unresolved=0 sols=0 t=1s
+XDONE 402/667 X: 292 472 | MSIZE=37 items=321 tasks=2 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 403/667 X: 292 477 | MSIZE=37 items=321 tasks=13 leaves=12 unresolved=0 sols=0 t=1s
+XDONE 404/667 X: 292 488 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 405/667 X: 292 508 | MSIZE=37 items=321 tasks=9 leaves=3 unresolved=0 sols=0 t=1s
+XDONE 406/667 X: 292 524 | MSIZE=37 items=321 tasks=9 leaves=3 unresolved=0 sols=0 t=1s
+XDONE 407/667 X: 292 531 | MSIZE=37 items=321 tasks=9 leaves=9 unresolved=0 sols=0 t=1s
+XDONE 408/667 X: 292 536 | MSIZE=37 items=321 tasks=7 leaves=3 unresolved=0 sols=0 t=1s
+XDONE 409/667 X: 292 548 | MSIZE=37 items=321 tasks=7 leaves=3 unresolved=0 sols=0 t=1s
+XDONE 410/667 X: 292 549 | MSIZE=37 items=321 tasks=7 leaves=7 unresolved=0 sols=0 t=1s
+XDONE 411/667 X: 292 556 | MSIZE=37 items=321 tasks=6 leaves=2 unresolved=0 sols=0 t=1s
+XDONE 412/667 X: 292 568 | MSIZE=37 items=321 tasks=4 leaves=2 unresolved=0 sols=0 t=1s
+XDONE 413/667 X: 292 596 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 414/667 X: 292 603 | MSIZE=37 items=321 tasks=3 leaves=3 unresolved=0 sols=0 t=1s
+XDONE 415/667 X: 292 604 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 416/667 X: 292 628 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 417/667 X: 292 632 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 418/667 X: 292 639 | MSIZE=37 items=321 tasks=2 leaves=2 unresolved=0 sols=0 t=1s
+XDONE 419/667 X: 292 652 | MSIZE=37 items=321 tasks=2 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 420/667 X: 292 657 | MSIZE=37 items=321 tasks=2 leaves=2 unresolved=0 sols=0 t=1s
+XDONE 421/667 X: 292 664 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 422/667 X: 292 668 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 423/667 X: 292 692 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 424/667 X: 292 711 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 425/667 X: 292 712 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 426/667 X: 292 716 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 427/667 X: 292 724 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 428/667 X: 292 725 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 429/667 X: 292 747 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=1s
+XDONE 430/667 X: 292 764 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 431/667 X: 292 772 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=1s
+XDONE 432/667 X: 292 775 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 433/667 X: 292 776 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 434/667 X: 292 788 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 435/667 X: 292 796 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 436/667 X: 292 801 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 437/667 X: 292 808 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 438/667 X: 292 824 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 439/667 X: 292 844 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 440/667 X: 292 856 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 441/667 X: 292 872 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 442/667 X: 292 873 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 443/667 X: 296 | MSIZE=38 items=322 tasks=6 leaves=2 unresolved=0 sols=0 t=2s
+XDONE 444/667 X: 316 | MSIZE=38 items=322 tasks=39466 leaves=11277 unresolved=0 sols=0 t=2s
+XDONE 445/667 X: 316 332 | MSIZE=37 items=321 tasks=59 leaves=20 unresolved=0 sols=0 t=2s
+XDONE 446/667 X: 316 333 | MSIZE=37 items=321 tasks=3 leaves=3 unresolved=0 sols=0 t=2s
+XDONE 447/667 X: 316 356 | MSIZE=37 items=321 tasks=41 leaves=15 unresolved=0 sols=0 t=2s
+XDONE 448/667 X: 316 369 | MSIZE=37 items=321 tasks=12 leaves=11 unresolved=0 sols=0 t=2s
+XDONE 449/667 X: 316 387 | MSIZE=37 items=321 tasks=15 leaves=15 unresolved=0 sols=0 t=2s
+XDONE 450/667 X: 316 388 | MSIZE=37 items=321 tasks=22 leaves=7 unresolved=0 sols=0 t=2s
+XDONE 451/667 X: 316 404 | MSIZE=37 items=321 tasks=16 leaves=5 unresolved=0 sols=0 t=2s
+XDONE 452/667 X: 316 412 | MSIZE=37 items=321 tasks=14 leaves=4 unresolved=0 sols=0 t=2s
+XDONE 453/667 X: 316 423 | MSIZE=37 items=321 tasks=13 leaves=12 unresolved=0 sols=0 t=2s
+XDONE 454/667 X: 316 428 | MSIZE=37 items=321 tasks=12 leaves=3 unresolved=0 sols=0 t=2s
+XDONE 455/667 X: 316 436 | MSIZE=37 items=321 tasks=10 leaves=3 unresolved=0 sols=0 t=2s
+XDONE 456/667 X: 316 452 | MSIZE=37 items=321 tasks=9 leaves=3 unresolved=0 sols=0 t=2s
+XDONE 457/667 X: 316 472 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 458/667 X: 316 477 | MSIZE=37 items=321 tasks=7 leaves=7 unresolved=0 sols=0 t=2s
+XDONE 459/667 X: 316 488 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 460/667 X: 316 508 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 461/667 X: 316 524 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 462/667 X: 316 531 | MSIZE=37 items=321 tasks=3 leaves=3 unresolved=0 sols=0 t=2s
+XDONE 463/667 X: 316 536 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 464/667 X: 316 548 | MSIZE=37 items=321 tasks=2 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 465/667 X: 316 549 | MSIZE=37 items=321 tasks=2 leaves=2 unresolved=0 sols=0 t=2s
+XDONE 466/667 X: 316 556 | MSIZE=37 items=321 tasks=2 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 467/667 X: 316 568 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 468/667 X: 316 584 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 469/667 X: 316 596 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 470/667 X: 316 603 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 471/667 X: 316 604 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 472/667 X: 316 628 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 473/667 X: 316 639 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 474/667 X: 316 652 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 475/667 X: 316 657 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 476/667 X: 316 664 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 477/667 X: 316 668 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 478/667 X: 316 692 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 479/667 X: 316 711 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 480/667 X: 316 712 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 481/667 X: 316 716 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 482/667 X: 328 | MSIZE=38 items=322 tasks=90 leaves=38 unresolved=0 sols=0 t=2s
+XDONE 483/667 X: 332 | MSIZE=38 items=322 tasks=35571 leaves=9965 unresolved=0 sols=0 t=2s
+XDONE 484/667 X: 332 333 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 485/667 X: 332 356 | MSIZE=37 items=321 tasks=27 leaves=8 unresolved=0 sols=0 t=2s
+XDONE 486/667 X: 332 369 | MSIZE=37 items=321 tasks=8 leaves=8 unresolved=0 sols=0 t=2s
+XDONE 487/667 X: 332 387 | MSIZE=37 items=321 tasks=10 leaves=10 unresolved=0 sols=0 t=2s
+XDONE 488/667 X: 332 388 | MSIZE=37 items=321 tasks=14 leaves=4 unresolved=0 sols=0 t=2s
+XDONE 489/667 X: 332 404 | MSIZE=37 items=321 tasks=10 leaves=3 unresolved=0 sols=0 t=2s
+XDONE 490/667 X: 332 412 | MSIZE=37 items=321 tasks=10 leaves=3 unresolved=0 sols=0 t=2s
+XDONE 491/667 X: 332 423 | MSIZE=37 items=321 tasks=9 leaves=9 unresolved=0 sols=0 t=2s
+XDONE 492/667 X: 332 428 | MSIZE=37 items=321 tasks=9 leaves=3 unresolved=0 sols=0 t=2s
+XDONE 493/667 X: 332 436 | MSIZE=37 items=321 tasks=9 leaves=3 unresolved=0 sols=0 t=2s
+XDONE 494/667 X: 332 452 | MSIZE=37 items=321 tasks=6 leaves=2 unresolved=0 sols=0 t=2s
+XDONE 495/667 X: 332 477 | MSIZE=37 items=321 tasks=3 leaves=3 unresolved=0 sols=0 t=2s
+XDONE 496/667 X: 332 488 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 497/667 X: 332 508 | MSIZE=37 items=321 tasks=2 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 498/667 X: 332 524 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 499/667 X: 332 531 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 500/667 X: 332 536 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 501/667 X: 332 548 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 502/667 X: 332 549 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 503/667 X: 332 556 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 504/667 X: 332 568 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 505/667 X: 332 584 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 506/667 X: 332 596 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 507/667 X: 332 603 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 508/667 X: 332 604 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 509/667 X: 332 628 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 510/667 X: 332 632 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 511/667 X: 332 639 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 512/667 X: 333 | MSIZE=38 items=322 tasks=9780 leaves=3899 unresolved=0 sols=0 t=2s
+XDONE 513/667 X: 344 | MSIZE=38 items=322 tasks=208 leaves=81 unresolved=0 sols=0 t=2s
+XDONE 514/667 X: 356 | MSIZE=38 items=322 tasks=30271 leaves=8277 unresolved=0 sols=0 t=2s
+XDONE 515/667 X: 356 369 | MSIZE=37 items=321 tasks=3 leaves=3 unresolved=0 sols=0 t=2s
+XDONE 516/667 X: 356 387 | MSIZE=37 items=321 tasks=5 leaves=5 unresolved=0 sols=0 t=2s
+XDONE 517/667 X: 356 388 | MSIZE=37 items=321 tasks=9 leaves=3 unresolved=0 sols=0 t=2s
+XDONE 518/667 X: 356 404 | MSIZE=37 items=321 tasks=8 leaves=3 unresolved=0 sols=0 t=2s
+XDONE 519/667 X: 356 412 | MSIZE=37 items=321 tasks=7 leaves=3 unresolved=0 sols=0 t=2s
+XDONE 520/667 X: 356 423 | MSIZE=37 items=321 tasks=4 leaves=4 unresolved=0 sols=0 t=2s
+XDONE 521/667 X: 356 428 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 522/667 X: 356 436 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 523/667 X: 356 452 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 524/667 X: 356 477 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 525/667 X: 356 508 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 526/667 X: 356 524 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 527/667 X: 356 531 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 528/667 X: 356 536 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 529/667 X: 356 548 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 530/667 X: 356 549 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 531/667 X: 356 556 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 532/667 X: 356 568 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 533/667 X: 369 | MSIZE=38 items=322 tasks=13540 leaves=5438 unresolved=0 sols=0 t=2s
+XDONE 534/667 X: 369 387 | MSIZE=37 items=321 tasks=2 leaves=2 unresolved=0 sols=0 t=2s
+XDONE 535/667 X: 369 388 | MSIZE=37 items=321 tasks=3 leaves=3 unresolved=0 sols=0 t=2s
+XDONE 536/667 X: 369 404 | MSIZE=37 items=321 tasks=2 leaves=2 unresolved=0 sols=0 t=2s
+XDONE 537/667 X: 369 412 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 538/667 X: 369 423 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 539/667 X: 369 428 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 540/667 X: 369 436 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 541/667 X: 376 | MSIZE=38 items=322 tasks=759 leaves=261 unresolved=0 sols=0 t=2s
+XDONE 542/667 X: 387 | MSIZE=38 items=322 tasks=14515 leaves=5757 unresolved=0 sols=0 t=2s
+XDONE 543/667 X: 387 388 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 544/667 X: 387 404 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 545/667 X: 387 412 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 546/667 X: 387 423 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 547/667 X: 387 428 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 548/667 X: 387 436 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 549/667 X: 387 452 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 550/667 X: 387 477 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 551/667 X: 388 | MSIZE=38 items=322 tasks=24655 leaves=6610 unresolved=0 sols=0 t=2s
+XDONE 552/667 X: 388 404 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 553/667 X: 388 412 | MSIZE=37 items=321 tasks=3 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 554/667 X: 388 423 | MSIZE=37 items=321 tasks=2 leaves=2 unresolved=0 sols=0 t=2s
+XDONE 555/667 X: 388 428 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 556/667 X: 388 436 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 557/667 X: 388 452 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 558/667 X: 388 477 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 559/667 X: 404 | MSIZE=38 items=322 tasks=22405 leaves=5969 unresolved=0 sols=0 t=2s
+XDONE 560/667 X: 404 412 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 561/667 X: 404 423 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 562/667 X: 404 428 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 563/667 X: 404 436 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 564/667 X: 404 452 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 565/667 X: 404 477 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 566/667 X: 412 | MSIZE=38 items=322 tasks=21389 leaves=5669 unresolved=0 sols=0 t=2s
+XDONE 567/667 X: 412 423 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 568/667 X: 412 428 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 569/667 X: 412 436 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 570/667 X: 412 452 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 571/667 X: 423 | MSIZE=38 items=322 tasks=14905 leaves=5769 unresolved=0 sols=0 t=2s
+XDONE 572/667 X: 423 428 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 573/667 X: 423 436 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 574/667 X: 423 452 | MSIZE=37 items=321 tasks=1 leaves=1 unresolved=0 sols=0 t=2s
+XDONE 575/667 X: 424 | MSIZE=38 items=322 tasks=2786 leaves=868 unresolved=0 sols=0 t=2s
+XDONE 576/667 X: 425 | MSIZE=38 items=322 tasks=47 leaves=17 unresolved=0 sols=0 t=2s
+XDONE 577/667 X: 428 | MSIZE=38 items=322 tasks=19468 leaves=5190 unresolved=0 sols=0 t=2s
+XDONE 578/667 X: 428 436 | MSIZE=37 items=321 tasks=1 leaves=0 unresolved=0 sols=0 t=2s
+XDONE 579/667 X: 436 | MSIZE=38 items=322 tasks=18597 leaves=4938 unresolved=0 sols=0 t=2s
+XDONE 580/667 X: 452 | MSIZE=38 items=322 tasks=17036 leaves=4502 unresolved=0 sols=0 t=2s
+XDONE 581/667 X: 472 | MSIZE=38 items=322 tasks=5494 leaves=1569 unresolved=0 sols=0 t=2s
+XDONE 582/667 X: 475 | MSIZE=38 items=322 tasks=358 leaves=109 unresolved=0 sols=0 t=2s
+XDONE 583/667 X: 477 | MSIZE=38 items=322 tasks=13412 leaves=5042 unresolved=0 sols=0 t=2s
+XDONE 584/667 X: 488 | MSIZE=38 items=322 tasks=6239 leaves=1773 unresolved=0 sols=0 t=2s
+XDONE 585/667 X: 508 | MSIZE=38 items=322 tasks=13062 leaves=3451 unresolved=0 sols=0 t=2s
+XDONE 586/667 X: 524 | MSIZE=38 items=322 tasks=12232 leaves=3230 unresolved=0 sols=0 t=2s
+XDONE 587/667 X: 531 | MSIZE=38 items=322 tasks=11464 leaves=4237 unresolved=0 sols=0 t=2s
+XDONE 588/667 X: 536 | MSIZE=38 items=322 tasks=7568 leaves=2071 unresolved=0 sols=0 t=2s
+XDONE 589/667 X: 548 | MSIZE=38 items=322 tasks=11169 leaves=2938 unresolved=0 sols=0 t=2s
+XDONE 590/667 X: 549 | MSIZE=38 items=322 tasks=10860 leaves=4000 unresolved=0 sols=0 t=2s
+XDONE 591/667 X: 556 | MSIZE=38 items=322 tasks=10860 leaves=2863 unresolved=0 sols=0 t=2s
+XDONE 592/667 X: 568 | MSIZE=38 items=322 tasks=7876 leaves=2128 unresolved=0 sols=0 t=2s
+XDONE 593/667 X: 575 | MSIZE=38 items=322 tasks=2826 leaves=807 unresolved=0 sols=0 t=2s
+XDONE 594/667 X: 584 | MSIZE=38 items=322 tasks=7889 leaves=2099 unresolved=0 sols=0 t=2s
+XDONE 595/667 X: 596 | MSIZE=38 items=322 tasks=9470 leaves=2488 unresolved=0 sols=0 t=2s
+XDONE 596/667 X: 603 | MSIZE=38 items=322 tasks=9214 leaves=3380 unresolved=0 sols=0 t=3s
+XDONE 597/667 X: 604 | MSIZE=38 items=322 tasks=9222 leaves=2417 unresolved=0 sols=0 t=3s
+XDONE 598/667 X: 628 | MSIZE=38 items=322 tasks=8573 leaves=2265 unresolved=0 sols=0 t=3s
+XDONE 599/667 X: 632 | MSIZE=38 items=322 tasks=7570 leaves=2001 unresolved=0 sols=0 t=3s
+XDONE 600/667 X: 637 | MSIZE=38 items=322 tasks=45 leaves=25 unresolved=0 sols=0 t=3s
+XDONE 601/667 X: 639 | MSIZE=38 items=322 tasks=8283 leaves=3064 unresolved=0 sols=0 t=3s
+XDONE 602/667 X: 652 | MSIZE=38 items=322 tasks=8003 leaves=2122 unresolved=0 sols=0 t=3s
+XDONE 603/667 X: 656 | MSIZE=38 items=322 tasks=1 leaves=1 unresolved=0 sols=0 t=3s
+XDONE 604/667 X: 657 | MSIZE=38 items=322 tasks=7885 leaves=2915 unresolved=0 sols=0 t=3s
+XDONE 605/667 X: 664 | MSIZE=38 items=322 tasks=7223 leaves=1891 unresolved=0 sols=0 t=3s
+XDONE 606/667 X: 668 | MSIZE=38 items=322 tasks=7640 leaves=2034 unresolved=0 sols=0 t=3s
+XDONE 607/667 X: 688 | MSIZE=38 items=322 tasks=6 leaves=2 unresolved=0 sols=0 t=3s
+XDONE 608/667 X: 692 | MSIZE=38 items=322 tasks=7172 leaves=1907 unresolved=0 sols=0 t=3s
+XDONE 609/667 X: 711 | MSIZE=38 items=322 tasks=6866 leaves=2560 unresolved=0 sols=0 t=3s
+XDONE 610/667 X: 712 | MSIZE=38 items=322 tasks=6645 leaves=1740 unresolved=0 sols=0 t=3s
+XDONE 611/667 X: 716 | MSIZE=38 items=322 tasks=6783 leaves=1798 unresolved=0 sols=0 t=3s
+XDONE 612/667 X: 724 | MSIZE=38 items=322 tasks=6656 leaves=1762 unresolved=0 sols=0 t=3s
+XDONE 613/667 X: 725 | MSIZE=38 items=322 tasks=5277 leaves=1418 unresolved=0 sols=0 t=3s
+XDONE 614/667 X: 747 | MSIZE=38 items=322 tasks=6342 leaves=2373 unresolved=0 sols=0 t=3s
+XDONE 615/667 X: 752 | MSIZE=38 items=322 tasks=64 leaves=29 unresolved=0 sols=0 t=3s
+XDONE 616/667 X: 764 | MSIZE=38 items=322 tasks=6134 leaves=1649 unresolved=0 sols=0 t=3s
+XDONE 617/667 X: 772 | MSIZE=38 items=322 tasks=6027 leaves=1624 unresolved=0 sols=0 t=3s
+XDONE 618/667 X: 775 | MSIZE=38 items=322 tasks=5278 leaves=1406 unresolved=0 sols=0 t=3s
+XDONE 619/667 X: 776 | MSIZE=38 items=322 tasks=5935 leaves=1579 unresolved=0 sols=0 t=3s
+XDONE 620/667 X: 783 | MSIZE=38 items=322 tasks=5 leaves=4 unresolved=0 sols=0 t=3s
+XDONE 621/667 X: 788 | MSIZE=38 items=322 tasks=5844 leaves=1567 unresolved=0 sols=0 t=3s
+XDONE 622/667 X: 796 | MSIZE=38 items=322 tasks=5756 leaves=1544 unresolved=0 sols=0 t=3s
+XDONE 623/667 X: 801 | MSIZE=38 items=322 tasks=5696 leaves=2146 unresolved=0 sols=0 t=3s
+XDONE 624/667 X: 808 | MSIZE=38 items=322 tasks=5621 leaves=1492 unresolved=0 sols=0 t=3s
+XDONE 625/667 X: 824 | MSIZE=38 items=322 tasks=5477 leaves=1459 unresolved=0 sols=0 t=3s
+XDONE 626/667 X: 833 | MSIZE=38 items=322 tasks=1860 leaves=785 unresolved=0 sols=0 t=3s
+XDONE 627/667 X: 837 | MSIZE=38 items=322 tasks=31 leaves=22 unresolved=0 sols=0 t=3s
+XDONE 628/667 X: 844 | MSIZE=38 items=322 tasks=5292 leaves=1422 unresolved=0 sols=0 t=3s
+XDONE 629/667 X: 848 | MSIZE=38 items=322 tasks=459 leaves=164 unresolved=0 sols=0 t=3s
+XDONE 630/667 X: 856 | MSIZE=38 items=322 tasks=5185 leaves=1389 unresolved=0 sols=0 t=3s
+XDONE 631/667 X: 872 | MSIZE=38 items=322 tasks=5047 leaves=1358 unresolved=0 sols=0 t=3s
+XDONE 632/667 X: 873 | MSIZE=38 items=322 tasks=5040 leaves=1915 unresolved=0 sols=0 t=3s
+XDONE 633/667 X: 892 | MSIZE=38 items=322 tasks=4902 leaves=1328 unresolved=0 sols=0 t=3s
+XDONE 634/667 X: 904 | MSIZE=38 items=322 tasks=4817 leaves=1298 unresolved=0 sols=0 t=3s
+XDONE 635/667 X: 908 | MSIZE=38 items=322 tasks=4785 leaves=1293 unresolved=0 sols=0 t=3s
+XDONE 636/667 X: 909 | MSIZE=38 items=322 tasks=4778 leaves=1821 unresolved=0 sols=0 t=3s
+XDONE 637/667 X: 916 | MSIZE=38 items=322 tasks=4736 leaves=1271 unresolved=0 sols=0 t=3s
+XDONE 638/667 X: 925 | MSIZE=38 items=322 tasks=4596 leaves=1188 unresolved=0 sols=0 t=3s
+XDONE 639/667 X: 927 | MSIZE=38 items=322 tasks=4660 leaves=1775 unresolved=0 sols=0 t=3s
+XDONE 640/667 X: 931 | MSIZE=38 items=322 tasks=2915 leaves=1232 unresolved=0 sols=0 t=3s
+XDONE 641/667 X: 932 | MSIZE=38 items=322 tasks=4625 leaves=1240 unresolved=0 sols=0 t=3s
+XDONE 642/667 X: 944 | MSIZE=38 items=322 tasks=1433 leaves=442 unresolved=0 sols=0 t=3s
+XDONE 643/667 X: 956 | MSIZE=38 items=322 tasks=4470 leaves=1201 unresolved=0 sols=0 t=3s
+XDONE 644/667 X: 963 | MSIZE=38 items=322 tasks=4435 leaves=1692 unresolved=0 sols=0 t=3s
+XDONE 645/667 X: 964 | MSIZE=38 items=322 tasks=4430 leaves=1190 unresolved=0 sols=0 t=3s
+XDONE 646/667 X: 976 | MSIZE=38 items=322 tasks=1766 leaves=539 unresolved=0 sols=0 t=3s
+XDONE 647/667 X: 981 | MSIZE=38 items=322 tasks=4333 leaves=1651 unresolved=0 sols=0 t=3s
+XDONE 648/667 X: 999 | MSIZE=38 items=322 tasks=682 leaves=320 unresolved=0 sols=0 t=3s
+XDONE 649/667 X: 1004 | MSIZE=38 items=322 tasks=4205 leaves=1123 unresolved=0 sols=0 t=3s
+XDONE 650/667 X: 1016 | MSIZE=38 items=322 tasks=4142 leaves=1103 unresolved=0 sols=0 t=3s
+XDONE 651/667 X: 1017 | MSIZE=38 items=322 tasks=4136 leaves=1580 unresolved=0 sols=0 t=3s
+XDONE 652/667 X: 1025 | MSIZE=38 items=322 tasks=4089 leaves=1042 unresolved=0 sols=0 t=3s
+XDONE 653/667 X: 1028 | MSIZE=38 items=322 tasks=4077 leaves=1088 unresolved=0 sols=0 t=3s
+XDONE 654/667 X: 1048 | MSIZE=38 items=322 tasks=3981 leaves=1064 unresolved=0 sols=0 t=3s
+XDONE 655/667 X: 1052 | MSIZE=38 items=322 tasks=3960 leaves=1058 unresolved=0 sols=0 t=3s
+XDONE 656/667 X: 1072 | MSIZE=38 items=322 tasks=2511 leaves=699 unresolved=0 sols=0 t=3s
+XDONE 657/667 X: 1075 | MSIZE=38 items=322 tasks=3862 leaves=979 unresolved=0 sols=0 t=3s
+XDONE 658/667 X: 1076 | MSIZE=38 items=322 tasks=3857 leaves=1023 unresolved=0 sols=0 t=3s
+XDONE 659/667 X: 1084 | MSIZE=38 items=322 tasks=3826 leaves=1010 unresolved=0 sols=0 t=3s
+XDONE 660/667 X: 1096 | MSIZE=38 items=322 tasks=3783 leaves=1001 unresolved=0 sols=0 t=3s
+XDONE 661/667 X: 1107 | MSIZE=38 items=322 tasks=1574 leaves=641 unresolved=0 sols=0 t=3s
+XDONE 662/667 X: 1108 | MSIZE=38 items=322 tasks=3718 leaves=992 unresolved=0 sols=0 t=3s
+XDONE 663/667 X: 1112 | MSIZE=38 items=322 tasks=3707 leaves=990 unresolved=0 sols=0 t=3s
+XDONE 664/667 X: 1124 | MSIZE=38 items=322 tasks=3662 leaves=972 unresolved=0 sols=0 t=3s
+XDONE 665/667 X: 1127 | MSIZE=38 items=322 tasks=3366 leaves=1374 unresolved=0 sols=0 t=3s
+XDONE 666/667 X: 1132 | MSIZE=38 items=322 tasks=3627 leaves=968 unresolved=0 sols=0 t=3s
+XDONE 667/667 X: 1136 | MSIZE=38 items=322 tasks=2761 leaves=753 unresolved=0 sols=0 t=3s
+DONE 3s leaves(in window)=330660 windowOut=0 nonpos=0 overflow=0 cliqueBig(>J)=293379 solved=37281 cand1=0 cand2=0 slowTwo=37281 unresolved=0 sols=0 cliqueCut=0 typedCalls=0 part2=2 scan2=2 smallCut=937216 wide=0 coverCut=0 innerSmallCut=5179

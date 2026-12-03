@@ -1,0 +1,3 @@
+# 2026-12-03T11:54:43Z command: XFILE=runs/xsets_41_3.txt ./ac 1140 41 3 4
+L=1140 K=41 J=3 MSIZE=37 items=322 tasks=1
+DONE 0s leaves(in window)=1 windowOut=0 nonpos=0 overflow=0 cliqueBig(>J)=1 solved=0 cand1=0 cand2=0 slowTwo=0 unresolved=0 sols=0 cliqueCut=0 typedCalls=0 part2=0 scan2=0 smallCut=0 wide=0 coverCut=0 innerSmallCut=0

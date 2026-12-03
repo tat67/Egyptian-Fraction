@@ -1,0 +1,7 @@
+=== 2026-12-03T11:53:02Z chunk: ./padic_search 1140 38 0 --threads 4 --budget 10 --quiet --ckpt runs/k38_J0 --time 500
+universe: 924 elements <= 1140; upper bound for 38-antichain sum minus lower target = 1665551493527616 / 2^60
+root pruning: 924 -> 47 elements (2 rounds)
+loss tables: LIDX=4 (prime 11) LAM=8937376004704241/2^60
+exponent caps: 2^1 3^1 5^1 7^1 11^1 13^1 17^1 19^1 23^1 29^1 31^1 37^1
+search: L=1140 K=38 J=0 target=1/1 elements=47 primes=104; tasks pending=1 done=0 split=0 progress=0 ppm
+RESULT tasks_done=1 split=0 pending=0 (this run: done=1 split=0) progress_ppm=1000000 solutions_this_run=0 nodes=1 leaves=0 mats=0 matcand=0 parts=0 ms=386 complete=1

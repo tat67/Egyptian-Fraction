@@ -1,0 +1,15 @@
+#!/bin/bash
+# Gate suite for padic_search (run from the antichain/ directory).  Appends to runs/gates.log.
+# usage: tests/run_gates.sh [quick]
+LOG=runs/gates.log
+say() { echo "$@" | tee -a $LOG; }
+say "=== gates $(date -u +%FT%TZ)  binary: $(md5sum padic_search | cut -c1-12)  source: $(md5sum padic_search.cpp | cut -c1-12)"
+say "[brute, full universe]  $(python3 tests/brute_gate.py 60 1001 | tail -1)"
+say "[brute, semiprimes]     $(python3 tests/brute_gate.py 30 1002 --semi | tail -1)"
+say "[48-term list]          $(python3 tests/gate48.py 4 | tr '\n' ';')"
+say "[planted 42+0]          $(python3 tests/plant_gate.py 1140 42 0 4 11 --threads 4 | tail -1)"
+say "[planted 41+1 shift 1/100] $(PLANT_SHIFT=1/100 python3 tests/plant_gate.py 1140 42 1 4 31 --threads 4 --budget 10 | tail -1)"
+if [ "$1" != "quick" ]; then
+say "[planted 41+1 shift 1/200] $(PLANT_SHIFT=1/200 python3 tests/plant_gate.py 1140 42 1 3 41 --threads 4 --budget 10 | tail -1)"
+fi
+say "=== end"

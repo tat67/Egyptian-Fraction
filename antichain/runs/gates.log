@@ -1,0 +1,14 @@
+=== gates 2026-12-03T11:49:25Z  binary: c2e96ebdfcb9  source: a903f0851f48
+[brute, full universe]  DONE runs=540 mismatches=0
+[brute, semiprimes]     DONE runs=270 mismatches=0
+[48-term list]          known 48-term semiprime solutions read: 620;shape 48+0: expected 28 sets, engine found 28, identical=True, complete=True;shape 47+1: expected 72 sets, engine found 72, identical=True, complete=True;GATE48 PASS;
+[planted 42+0]          DONE cases=4 failures=0
+[planted 41+1 shift 1/100] DONE cases=4 failures=0
+=== end
+=== gates 2026-12-03T12:01:41Z  binary: e35a3b3831ab  source: aa734bff3bdc
+[brute, full universe]  DONE runs=540 mismatches=0
+[brute, semiprimes]     DONE runs=270 mismatches=0
+[48-term list]          known 48-term semiprime solutions read: 620;shape 48+0: expected 28 sets, engine found 28, identical=True, complete=True;shape 47+1: expected 72 sets, engine found 72, identical=True, complete=True;GATE48 PASS;
+[planted 42+0]          DONE cases=4 failures=0
+[planted 41+1 shift 1/100] DONE cases=4 failures=0
+=== end

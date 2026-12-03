@@ -1,0 +1,252 @@
+# NOTES — autonomous job (started 2026-12-03 08:15 UTC)
+
+Working log + design notes + proofs. Newest decisions are appended; nothing is deleted.
+
+## 0. Reading of the task (ambiguities resolved)
+
+* "Elements >= 2", antichain under divisibility, sum of reciprocals exactly 1. `T = {1}` is excluded by the statement.
+* "n" below = |T|. `K` = the size being tested, `L = 1140` the split point between *main* elements (<= L) and
+  *large* elements (> L); `J` = number of large elements.
+* Order of work: Phase 1 (fast exact engine + gates + benchmarks), then close K = 42, then the lower bound (K <= 41),
+  then the complete enumeration at the minimum size.
+
+## 1. Basic lemmas (re-audit; each is used by the programs)
+
+**L1 (no prime powers).** If `p^k in T` (k >= 1) then no other element is divisible by `p^k` (antichain), so every other
+term `1/t` has `v_p(1/t) > -k` and `v_p(sum) = -k < 0`; the sum is not an integer. Hence every element has >= 2 distinct
+prime factors.
+
+**L2 (local criterion).** `sum_{t in T} 1/t` is an integer iff for every prime p the p-adic valuation of
+`sum_{t in T, p | t} 1/t` is >= 0. (Terms not divisible by p are p-integral.) If moreover `0 < sum < 2`, the sum is 1.
+
+**L3 (polar state).** For a prime q let `E_q = max v_q(t)` over the universe. For `t = q^v m` (q not dividing m),
+`1/t = (m^{-1} mod q^v)/q^v (mod Z_(q))`. The program keeps `s_q = sum (m^{-1} mod q^v) q^{E_q - v} (mod q^{E_q})`
+over the chosen elements divisible by q; `v_q(sum) >= 0` iff `s_q = 0`.
+
+**L4 (order of decisions).** Elements are grouped by their largest prime factor P(t) ("block p"). After all blocks
+with prime >= p are decided, every element divisible by p is decided, so `s_p` is final.
+
+
+## 2. The new engine `padic_search.cpp` (design notes; why every rule is exact)
+
+Problem solved by the program: given `L, K, J in {0,1}`, a target `a/b` (default 1) and the universe
+`E = {t <= L : omega(t) >= 2}` (`--semi`: squarefree semiprimes only), list **all** pairs `(M, n)`:
+
+    M subset of E, antichain, |M| = k := K - J;
+    J = 0:  sum_M 1/t = a/b;
+    J = 1:  n > L integer, no element of M divides n,  sum_M 1/t + 1/n = a/b.
+
+(For J = 1 nothing is assumed about `n`; its shape is *derived*, 2.3.) Integer arithmetic only: values are kept in
+fixed point with unit `2^-60`, `up(t) = ceil(2^60/t)`, `dn(t) = floor(2^60/t)`; every comparison used for pruning
+rounds in the safe direction. A reported set is accepted only if all local conditions hold (then the sum differs from
+the target by an integer) and the fixed-point window shows that this integer is 0 (2.3). For target 1 every reported
+solution is additionally re-verified by `verify_antichain.py` and `verify_antichain.cpp`.
+
+Expected complexity: no closed formula; the measured tree sizes are in section 3/4 and `runs/benchmarks.md`.
+
+### 2.1 Order of decisions (generalises L4)
+
+The primes `<= L/2` get a *rank* (any bijection onto `0..np-1`; default: rank = index, i.e. increasing; `--first LO HI`
+puts the primes of `[LO, HI]` on top). The *block* of an element is its highest-ranked prime, its *fiber* is the pair
+(highest, second-highest ranked prime). Elements are sorted by (block descending, fiber, value) and the DFS chooses the
+elements of `M` in this order ("next chosen element" loop, conflict bitsets `comp` for the antichain condition).
+Every element divisible by a prime `q` lies in a block of rank `>= rank(q)`. Hence, when the DFS position has passed
+all blocks of rank `>= r`, the state `s_q` (L3; initialised with the polar part of `-a/b`) is **final** for every
+`q` with `rank(q) >= r`. Any rank order is valid; it only changes the shape of the tree.
+
+### 2.2 J = 0
+
+A final state must be 0 (L2). A node is cut as soon as a finalised prime has `s_q != 0`.
+
+### 2.3 J = 1: the shape of `n` is forced
+
+Let `(M, n)` be a solution, `s_q` the final state of `M` (target included), `q` a prime, `q^e || n`.
+`1/n = (m'^{-1} mod q^e)/q^e (mod Z_(q))` with `m' = n/q^e`. The q-adic polar parts must cancel, so
+
+* `q` does not divide `n`  <=>  `s_q = 0`;
+* if `e >= 1`: `s_q = u q^{E_q - e}` with `u` a unit, so **`e = E_q - v_q(s_q)`** (in particular `e <= E_q` and `q` is
+  a prime of the table: some element of `M` is divisible by `q^e`), and **`u * (n/q^e) = -1 (mod q^e)`**.
+
+Conversely, if these conditions hold for all primes, `sum_M 1/t + 1/n - a/b` is an integer. So `n` is determined by
+`M`: `n = prod_{s_q != 0} q^{E_q - v_q(s_q)}`, and `(M, n)` is a solution iff every congruence holds, `n > L`, no
+element of `M` divides `n`, and the integer is 0. (`n` is then not a prime power: `q^e <= L` for `e <= E_q`.)
+
+*Integer = 0.* Let `cu = sum up(t)`, `cdn = sum dn(t)` over `M` (`cu - cdn <= k <= 62`), `T_dn <= 2^60 a/b <= T_up`.
+The program accepts only if `cu + ceil(2^60/n) + 128 >= T_dn` and `cdn <= T_up + 128`; then
+`|sum_M 1/t + 1/n - a/b| < 1/n + 2^-52 < 1`, so the integer is 0. During the search a branch is cut by value only if
+`cu + (upper bound of the rest) < T_dn - ceil(2^60/n_min)` (`n_min` = a lower bound for `n` valid in the branch) or
+`cdn + (lower bound of the rest) > T_up`; a solution violates neither.
+
+### 2.4 "U-mode" (no candidate list yet)
+
+When a prime `q` becomes final with `s_q != 0`, it joins `U` with the exponent `e_q` of 2.3 and `n_cur *= q^{e_q}`
+(`n_cur | n`). Cuts: (a) a chosen element all of whose prime powers divide `n_cur` would divide `n`;
+(b) value with `n_min = max(n_cur, L+1)`.
+
+### 2.5 Candidate lists ("materialisation"), meet in the middle, sorted lists
+
+At a block boundary, let all primes of rank `>= b0` be final. Every solution below the node has `n = n_cur * m`,
+`m = prod q^{f_q}` over primes of rank `< b0`, `0 <= f_q <= mx_q`, where `mx_q = E_q` reduced to `v_q(t) - 1` whenever
+a chosen element `t` has `q` as its only non-final prime and all other prime powers of `t` divide `n_cur` (else `t | n`).
+For `q in U` the congruence of 2.3 reads `m = rho_q := -(u_q n_cur/q^{e_q})^{-1} (mod q^{e_q})`.
+The program lists **all** such `m` (*candidates*): the non-final primes are split into two sides, each side enumerates
+its products with their residues modulo the first (at most 4) moduli of `U`, the two sides are joined on
+`r_A r_B = rho`, and the remaining moduli, `n > L`, independence against all chosen elements and the loss test 2.7 are
+checked per joined candidate. Enumeration is pruned only by 2.7 (per-prime lower bounds of the loss). If a side or the
+list exceeds its cap, or the estimated list is long (`> CMAX * n_cur`), **nothing is pruned** and the node stays in
+U-mode; the attempt is repeated when `n_cur` has changed or three more blocks are final. At a leaf all primes are
+final, the list is `{n_cur}` or empty, and materialisation is forced.
+
+After that ("list mode") a prime `q` that becomes final filters the list: `s_q = 0` keeps the candidates not divisible
+by `q`; `s_q != 0` keeps those with `v_q(n) = E_q - v_q(s_q)` satisfying the congruence, independence (for the elements
+chosen since the last check) and 2.7. An empty list cuts the node; `n_min` = smallest candidate.
+*Sorted lists:* a candidate carries the key (exponents in processing order, most significant first) and lists are
+sorted by key, descending. All candidates of a list agree on every final prime, hence their exponents at the next prime
+are non-increasing along the list and each filter step starts with a binary search (range cut); only the candidates
+with the right exponent are examined individually.
+*Residue need tables:* for lists of at most 8 candidates, `needTab[pos][r]` = least number of elements of the current
+block at positions `>= pos` whose deltas add up to `r` (antichain ignored: a lower bound); if for every candidate the
+residue still missing at the block prime needs more than the remaining number of elements, the node is cut.
+
+### 2.6 Value bounds
+
+*Fiber tables.* The fibers partition the universe, and the restriction of an antichain to a fiber is an antichain.
+`g_f(i, c)` = max of `sum up` over `c`-element antichains of fiber `f` using positions `>= i` (exact enumeration; if a
+fiber had more than 62 elements or 2*10^7 enumeration steps, the sum of the `c` largest values is used instead, still an
+upper bound). `ubSuf[pos][c]` = knapsack maximum over the fibers behind `pos`: an upper bound for the sum of any
+`c`-antichain inside positions `>= pos`. `minSuf[pos][c]` = sum of the `c` smallest `dn` behind `pos`.
+*Root pruning.* `t` is removed from the universe if `up(t) + ub_{k-1}({x : x, t incomparable}) < T_dn - J ceil(2^60/(L+1))`,
+iterated to a fixed point. No element of a solution is ever removed (induction on the removal steps: while all of `M`
+is present, `M \ {t}` is a `(k-1)`-antichain inside the elements incomparable with `t`).
+*Shapes with J >= 2* are only bounded: the program prints `ub_{K-J}(E) + J ceil(2^60/(L+1)) - T_dn`; if negative, the
+shape is impossible ("VALUE BOUND: impossible").
+
+### 2.7 Residue-aware loss bound (Lagrangian relaxation of the cardinality constraint)
+
+Fix `lambda > 0` (the program takes `lambda = ubSuf[0][k] - ubSuf[0][k-1]`; the proof needs nothing about it).
+`sur(t) = max(up(t) - lambda, 0)` ("surplus"), `def(t) = max(lambda - up(t), 0)` ("deficit"); for every finite set
+`sum_S up = lambda |S| + sum_S sur - sum_S def`.
+
+Let `i0 = LIDX` be the least prime index with (A1) `p_i p_{i+1} p_{i+2} > L`, (A2) `ceil(2^60/(p_i p_{i+1})) < lambda`,
+(A3) every prime of index `< i` has smaller rank than every prime of index `>= i` (if there is none, the bound is
+switched off). Call the primes of index `>= i0` *big*. By (A1) no element has three big primes; by (A2) an element with
+two big primes is a deficit element; so a surplus element has at most one big prime `q`, and by (A3) it lies in block
+`q` (the program re-checks this and aborts otherwise).
+
+For a big prime `q` let `P_q` = surplus elements divisible by `q` (all in block `q`), `D_q` = deficit elements
+divisible by `q`, `SURmax_q` = sum over the fibers of block `q` of the largest surplus of an antichain inside the fiber,
+`w_t = 1/2` if `t` has two big primes, else 1. For a residue `R mod q^{E_q}`
+
+    L_q[R] = min { SURmax_q - sum_A sur + sum_D w_t def(t) :  A subset P_q antichain, D subset D_q,
+                                                             sum_{A u D} delta_q(t) = R }        (infinity if none)
+
+(all antichain subsets of `P_q` are enumerated, then a 0/1 knapsack over `D_q`; halves are rounded down).
+
+**Claim.** Let `idx` be a position, `rc` the rank of its block, `F` an antichain inside the positions `>= idx`, and for
+every big prime `q` of rank `< rc` let `R_q = sum_{t in F} delta_q(t)`. Then
+
+    sum_F up  <=  lambda |F| + surSuf[idx] - sum_{q big, rank(q) < rc} L_q[R_q],
+
+where `surSuf[idx]` = sum over all fibers of the largest surplus of an antichain inside the fiber and behind `idx`.
+If `idx` is the first position of its block, the same holds with `rank(q) <= rc`.
+
+*Proof.* `sum_F up = lambda|F| + SUR(F) - DEF(F)`. For a big `q` of rank `< rc` put `A_q = F cap P_q`,
+`D'_q = F cap D_q`. Block `q` lies entirely behind `idx`, so per fiber of block `q` the surplus of `F` is at most the
+fiber maximum, and `SUR(F cap block q) = SUR(A_q) = SURmax_q - (SURmax_q - SUR(A_q))` with a non-negative bracket; in
+all other fibers the surplus of `F` is at most the fiber maximum behind `idx`. So
+`SUR(F) <= surSuf[idx] - sum_q (SURmax_q - SUR(A_q))`. Every deficit element is counted in at most two `D'_q`, with
+weight 1/2 each if in two: `DEF(F) >= sum_q sum_{D'_q} w_t def(t)`. Finally the elements of `F` divisible by `q` are
+exactly `A_q u D'_q`, so `(A_q, D'_q)` is admissible for `L_q[R_q]` and
+`SURmax_q - SUR(A_q) + sum_{D'_q} w def >= L_q[R_q]`. The variant: if `idx` starts block `rc`, that block is entirely
+behind `idx` as well. []
+
+**Use.** At a node (chosen sum `cu`, `kleft` elements missing, next position `idx`) a solution below it has
+`cu + sum_F up >= T_dn - ceil(2^60/n)`. If the final state of `q` has to be `req_q(n)` (2.3; 0 if `q` does not divide
+`n`), then `R_q = req_q(n) - s_q`. Hence a candidate `n` is impossible below the node if
+
+    sum_{q big, not final} L_q[req_q(n) - s_q]  >  cu + lambda kleft + surSuf[idx] - T_dn + ceil(2^60/n).
+
+This test is applied to every candidate at materialisation, at every filter step and at node entry for short lists.
+Inside the enumeration of the sides the exact residue is not known yet; there the per-prime lower bounds
+"`q` not in `n`: `L_q[-s_q]`" and "`q^e || n`: `min_f L_q[f - s_q]` over the states `f` of valuation `E_q - e`" are
+used (a part is dropped when its partial sum already exceeds the budget). For `J = 0` the single candidate is
+"`n = 1`" (all primes out); with `K = 42`, `L = 1140` this test cuts the **root** (case (b), section 4).
+
+Both rules only remove candidates/nodes that provably contain no solution.
+
+### 2.8 Adaptive tasks, checkpoints
+
+A *task* is a prefix `p = (i_1 < ... < i_j)` of positions: "the first `j` chosen elements are exactly `p`". The children
+of `p` (`j < k`) are `p + (i)` for `i > i_j` not comparable with an element of `p` and with `i + (k - j) <= N`; the
+solutions of `p` are the disjoint union of the solutions of its children (the `(j+1)`-st element is unique). The run
+starts with the empty prefix; a task that exceeds its budget (`--budget` seconds, or `--budgetnodes`) is abandoned
+(its solutions are discarded) and replaced by its children. `PREFIX.done` records `D p` (done) and `S p` (split) lines,
+solutions go to `PREFIX.sol` before the `D` line is written; a restart rebuilds the task tree and continues.
+`--time` stops a run cleanly (unfinished tasks stay pending). `complete=1` in the `RESULT` line means that no task is
+pending, i.e. the whole search tree has been covered.
+
+### 2.9 What made case (a) fast (history of the design)
+
+1. Exact mode + U-mode with value bounds only: far too many nodes for 41+1.
+2. Candidate lists by meet in the middle: lists were consistent with the congruences but huge.
+3. Residue-aware loss bound 2.7: for the target 1 almost every `n` is impossible because its required residues are too
+   expensive (a sample of random `n`: only ~2*10^-4 of the `n` without a prime > 67 survive at the root, none of 10^6
+   sampled `n` with primes > 67).
+4. Balanced sides (cost-carrying primes on both sides, join sorted by loss) and finer estimates.
+5. Processing order: with the large primes first (default) a large prime in `U` immediately gives a list, and all lists
+   die. Total for K = 42, J = 1: 230,116 nodes, 211,896 materialisations, 2,010 candidates, 264 s on 4 threads.
+
+## 3. Gates (all passed with the final binary; logs in `runs/gates.log`)
+
+| gate | what | result |
+|---|---|---|
+| brute force | `tests/brute_gate.py`: random small cases (L in 30..120, k = 3..7, J in {0,1}, targets = sums of random antichains (+1/n) or simple fractions); engine output must equal plain enumeration; option variants: default, `--noprune`, `--forcesplit`, `--budgetnodes`, `--cmax 1`, `--cmax 1e8`, `--first lo hi`, `--noloss` | 0 mismatches in every run (540 + 270 runs with the final binary) |
+| 48+0 | all 48-term semiprime solutions with all elements <= 1140 (independent list `../solutions48.txt`, 620 sets) | exactly the 28 sets |
+| 47+1 | the same list, one element > 1140 (`--nprimes 2`) | exactly the 72 sets |
+| resume | 47+1 run interrupted every second with `--ckpt` | same 72 sets, no duplicates |
+| planted | `tests/plant_gate.py`: random M in the value window of the real problem (+ random n), target = its sum; the engine must find the planted set and every reported set must verify exactly | J = 0: 3/3; J = 1: all found (see gates.log) |
+| mutation | five deliberately wrong pruning rules (deficit weight 1 instead of 1/2; SURmax doubled; need table +1; value bound too tight; join budget halved) | every mutant is rejected by the 48-term gate; 3 by brute force, 4 by the planted gate |
+| old shapes | 38+4, 39+3, 40+2 ("no solution"), the 12 known 43-sets, `./plain_search 47 44 5 400 4` (60 sets) | these shapes have J >= 2 and belong to `complete_search.cpp`/`plain_search.cpp`; see section 5 |
+
+## 4. K = 42 (L = 1140): the two open cases
+
+* **(b) 42 + 0, any elements** (`./padic_search 1140 42 0`): the root is cut by 2.7 (the residue conditions "all states
+  0" cost more than the whole slack). Independent confirmations: `--noloss` (value bounds and exact states only):
+  17,985 nodes, no solution; `--noloss --noprune`: 68,772 nodes, no solution. Logs `runs/k42_J0*.log`.
+  This re-proves in particular the "semiprime theorem" used before (42 semiprimes) without assuming it.
+* **(a) 41 + 1** (`./padic_search 1140 42 1`): complete, no solution; 230,116 nodes, 211,896 materialisations,
+  2,010 candidates in total, 264 s on 4 threads. Log `runs/k42_J1.log`, checkpoint `runs/k42_J1.done`.
+
+## 5. Decisions taken where the task was ambiguous
+
+* **Gates for shapes with J >= 2.** The new engine treats J <= 1 (the two open cases have J <= 1). The gates
+  "38+4, 39+3, 40+2 give no solution", "the 12 known 43-sets are recovered" and "`plain_search 47 44 5 400 4` gives 60 sets"
+  concern shapes with 2..5 large elements; they stay the gates of `complete_search.cpp` / `plain_search.cpp` (README,
+  `runs/run42_J*.txt`). For the new engine the corresponding real-scale gates are: the independent 48-term list (48+0 and
+  47+1, set-for-set), planted solutions in the K = 42 value window, brute force on small analogues, and a mutation test.
+* **Fixed sample of chunks for benchmarks.** The successive versions of the new engine use different search trees, so a
+  common list of chunks does not exist; `runs/benchmarks.md` records, for each version, what was measured on case (a)
+  in a fixed time and the resulting ETA, and the complete time of the final version.
+* **Old-engine ETA for case (a).** Taken from the measured throughput of the same enumerator on 40+2 and the number of
+  main sets in the 41+1 window quoted in the README.
+* **Lower bound 42.** Not assumed any more: re-proved computationally (section 6).
+* **Checkpoints.** `--budget 10`: a task that runs longer than 10 s is split, so at most 10 s per thread are lost when a
+  run is interrupted; solutions are written before the task is marked done (duplicates after a crash are removed by
+  `sort -u`).
+
+## 6. Lower bound: no solution with K <= 41 elements (L = 1140)
+
+`ub_m` = upper bound of the reciprocal sum of an m-antichain of integers <= 1140 with >= 2 prime factors (2.6); a
+solution with J elements > 1140 needs `ub_{K-J} + J/1141 >= 1`. Output of `./padic_search 1140 K J` (value bound only
+for J >= 2):
+
+| K | shapes excluded by the value bound | shapes searched | result |
+|---|---|---|---|
+| <= 37 | all: `max_m (ub_m + (K-m)/1141) < 1` for every K = 2..37 (`runs/ubtable.log`, `UBTABLE=1 ./padic_search 1140 K 0`) | - | impossible |
+| 38 | J >= 1 | J = 0 (`runs/k38_J0.log`) | no solution |
+| 39 | J >= 2 | J = 0, 1 (`runs/k39_J0.log`, `k39_J1.log`) | no solution |
+| 40 | J >= 3 | J = 0, 1 (new engine), J = 2 (`complete_search`: 171 main sets, no admissible X; `runs/run40_J2_L1140.txt`) | no solution |
+| 41 | J >= 4 | J = 0, 1 (new engine; J = 1: 13,896 nodes, 48 s), J = 2 (961,585 main sets + 330,660 for the 667 sets X), J = 3 (2,007 main sets + 1 for X = {268}); `runs/run41_*.txt` | no solution |
+
+`xsets.py K J` lists the admissible non-semiprime sets X for `complete_search` (K = 41: J = 3: 1 set, J = 2: 667 sets;
+K = 40, J = 2: none). No run reported UNRESOLVED or OVERFLOW cases.

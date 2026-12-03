@@ -1,0 +1,3 @@
+# 2026-12-03T11:54:43Z command: ./ac 1140 41 2 4
+L=1140 K=41 J=2 MSIZE=39 items=323 tasks=2362737
+DONE 3s leaves(in window)=961585 windowOut=0 nonpos=0 overflow=0 cliqueBig(>J)=120089 solved=841496 cand1=0 cand2=0 slowTwo=841496 unresolved=0 sols=0 cliqueCut=0 typedCalls=0 part2=111 scan2=96 smallCut=4171409 wide=0 coverCut=0 innerSmallCut=178911
