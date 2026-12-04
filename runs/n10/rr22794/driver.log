@@ -1,2 +1,259 @@
 2026-12-04T08:40:51Z t0 split: 12 sub-tasks (t1..), 30 open nodes kept, moved weight 0.7656
 2026-12-04T08:40:57Z t10 closed (w=0.125 lvl=1 free=6961 cpu=4s): NONE (closed by the root Lagrangian bound) nodes=1 | open=12 closed=1 done=0.349486
+2026-12-04T08:43:07Z t9 continues in-tree (done 0.000 -> 0.465, open nodes 4)
+2026-12-04T08:43:15Z t12 split: 4 sub-tasks (t13..), 3 open nodes kept, moved weight 0.9375
+2026-12-04T08:43:19Z t9 closed (w=0.125 lvl=1 free=7090 cpu=112s): NONE (all nodes closed) nodes=425 branched=212 maxdepth=14 passes=47753 cpu=111.9 wall=147 | open=15 closed=2 done=0.480147
+2026-12-04T08:43:19Z t11 split: 5 sub-tasks (t17..), 8 open nodes kept, moved weight 0.9688
+2026-12-04T08:43:27Z t8 split: 5 sub-tasks (t22..), 5 open nodes kept, moved weight 0.9688
+2026-12-04T08:45:30Z t15 continues in-tree (done 0.000 -> 0.250, open nodes 7)
+2026-12-04T08:45:33Z t21: split postponed (another dump pending)
+2026-12-04T08:45:33Z t16 split: 5 sub-tasks (t27..), 6 open nodes kept, moved weight 0.9688
+2026-12-04T08:45:48Z t26 split: 5 sub-tasks (t32..), 18 open nodes kept, moved weight 0.9688
+2026-12-04T08:47:36Z t25 continues in-tree (done 0.000 -> 0.328, open nodes 4)
+2026-12-04T08:47:43Z t31: split postponed (another dump pending)
+2026-12-04T08:47:43Z t24 split: 3 sub-tasks (t37..), 2 open nodes kept, moved weight 0.8125
+2026-12-04T08:47:55Z t36 split: 2 sub-tasks (t40..), 3 open nodes kept, moved weight 0.75
+2026-12-04T08:48:47Z t41 closed (w=0.00781 lvl=4 free=3406 cpu=40s): NONE (all nodes closed) nodes=30 branched=17 maxdepth=7 passes=53978 cpu=39.5 wall=51.9 | open=39 closed=3 done=0.509048
+2026-12-04T08:49:38Z t35 split: 3 sub-tasks (t42..), 5 open nodes kept, moved weight 0.875
+2026-12-04T08:49:47Z t39 continues in-tree (done 0.000 -> 0.500, open nodes 2)
+2026-12-04T08:49:54Z t40 closed (w=0.00391 lvl=4 free=3437 cpu=45s): NONE (all nodes closed) nodes=43 branched=22 maxdepth=9 passes=59616 cpu=45.3 wall=66.4 | open=41 closed=4 done=0.515655
+2026-12-04T08:49:59Z t34 split: 3 sub-tasks (t45..), 6 open nodes kept, moved weight 0.8125
+2026-12-04T08:50:27Z t44 closed (w=0.00391 lvl=4 free=2831 cpu=36s): NONE (all nodes closed) nodes=20 branched=13 maxdepth=6 passes=32499 cpu=36.1 wall=48.8 | open=43 closed=5 done=0.520211
+2026-12-04T08:50:34Z t42 closed (w=0.000977 lvl=4 free=2777 cpu=32s): NONE (closed during root tightening, round 4) nodes=1 cpu=32.3 wall=40.6 | open=42 closed=6 done=0.521187
+2026-12-04T08:51:19Z t43 closed (w=0.00195 lvl=4 free=2967 cpu=70s): NONE (all nodes closed) nodes=333 branched=170 maxdepth=13 passes=275462 cpu=70.4 wall=92. | open=41 closed=7 done=0.523141
+2026-12-04T08:51:33Z t45 closed (w=0.000244 lvl=4 free=4041 cpu=45s): NONE (all nodes closed) nodes=35 branched=19 maxdepth=6 passes=58947 cpu=45.4 wall=58.3 | open=40 closed=8 done=0.523385
+2026-12-04T08:51:35Z t39 closed (w=0.00391 lvl=3 free=4428 cpu=107s): NONE (all nodes closed) nodes=549 branched=274 maxdepth=13 passes=85985 cpu=106.6 wall=140 | open=39 closed=9 done=0.525338
+2026-12-04T08:51:49Z t46 closed (w=0.000977 lvl=4 free=4153 cpu=61s): NONE (all nodes closed) nodes=218 branched=115 maxdepth=17 passes=186866 cpu=60.7 wall=82. | open=38 closed=10 done=0.526314
+2026-12-04T08:51:52Z t36 closed (w=0.0156 lvl=3 free=5611 cpu=110s): NONE (all nodes closed) nodes=545 branched=274 maxdepth=8 passes=1805 cpu=107.5 wall=128.1 | open=37 closed=11 done=0.526559
+2026-12-04T08:51:56Z t35 closed (w=0.00781 lvl=3 free=5614 cpu=98s): NONE (all nodes closed) nodes=544 branched=274 maxdepth=10 passes=10383 cpu=96.0 wall=121. | open=36 closed=12 done=0.526787
+2026-12-04T08:52:06Z t34 closed (w=0.00391 lvl=3 free=5647 cpu=110s): NONE (all nodes closed) nodes=356 branched=179 maxdepth=14 passes=35028 cpu=107.4 wall=143 | open=35 closed=13 done=0.526870
+2026-12-04T08:52:09Z t47 split: 5 sub-tasks (t48..), 4 open nodes kept, moved weight 0.9688
+2026-12-04T08:52:23Z t37 closed (w=0.000488 lvl=3 free=3620 cpu=36s): NONE (all nodes closed) nodes=14 branched=9 maxdepth=6 passes=39736 cpu=35.8 wall=47.6 | open=39 closed=14 done=0.527396
+2026-12-04T08:53:21Z t38 closed (w=0.00195 lvl=3 free=4256 cpu=76s): NONE (all nodes closed) nodes=383 branched=194 maxdepth=16 passes=303816 cpu=76.0 wall=108 | open=38 closed=15 done=0.529349
+2026-12-04T08:54:22Z t52 continues in-tree (done 0.000 -> 0.469, open nodes 3)
+2026-12-04T08:54:39Z t33 split: 4 sub-tasks (t53..), 5 open nodes kept, moved weight 0.9375
+2026-12-04T08:54:52Z t51 split: 4 sub-tasks (t57..), 4 open nodes kept, moved weight 0.9062
+2026-12-04T08:55:25Z t52 closed (w=0.000977 lvl=5 free=4227 cpu=114s): NONE (all nodes closed) nodes=572 branched=286 maxdepth=13 passes=215889 cpu=113.8 wall=19 | open=45 closed=16 done=0.530471
+2026-12-04T08:56:13Z t50 split: 4 sub-tasks (t61..), 9 open nodes kept, moved weight 0.9375
+2026-12-04T08:57:03Z t56 closed (w=0.000977 lvl=4 free=4520 cpu=73s): NONE (all nodes closed) nodes=144 branched=72 maxdepth=9 passes=146391 cpu=73.2 wall=143.8 | open=48 closed=17 done=0.531458
+2026-12-04T08:57:07Z t59 closed (w=0.000122 lvl=6 free=3268 cpu=51s): NONE (all nodes closed) nodes=99 branched=58 maxdepth=10 passes=108553 cpu=51.2 wall=101.3 | open=47 closed=18 done=0.531580
+2026-12-04T08:57:29Z t60 closed (w=0.000244 lvl=6 free=3289 cpu=78s): NONE (all nodes closed) nodes=304 branched=155 maxdepth=15 passes=258631 cpu=78.1 wall=156 | open=46 closed=19 done=0.531824
+2026-12-04T08:57:31Z t64 closed (w=0.000122 lvl=6 free=3647 cpu=40s): NONE (all nodes closed) nodes=31 branched=19 maxdepth=6 passes=51194 cpu=39.7 wall=77.8 | open=45 closed=20 done=0.531946
+2026-12-04T08:58:34Z t58 closed (w=6.1e-05 lvl=6 free=3269 cpu=47s): NONE (all nodes closed) nodes=69 branched=38 maxdepth=10 passes=83317 cpu=47.0 wall=62.8 | open=44 closed=21 done=0.532007
+2026-12-04T08:58:34Z t61 closed (w=1.53e-05 lvl=6 free=3305 cpu=49s): NONE (all nodes closed) nodes=91 branched=52 maxdepth=10 passes=99045 cpu=48.5 wall=65.6 | open=43 closed=22 done=0.532022
+2026-12-04T08:59:12Z t62 closed (w=3.05e-05 lvl=6 free=3572 cpu=87s): NONE (all nodes closed) nodes=512 branched=272 maxdepth=17 passes=423793 cpu=86.8 wall=124 | open=42 closed=23 done=0.532053
+2026-12-04T08:59:15Z t63 continues in-tree (done 0.000 -> 0.255, open nodes 15)
+2026-12-04T08:59:34Z t57 closed (w=1.53e-05 lvl=6 free=3172 cpu=45s): NONE (all nodes closed) nodes=44 branched=23 maxdepth=11 passes=62468 cpu=45.5 wall=59.7 | open=41 closed=24 done=0.532084
+2026-12-04T09:00:22Z t63 split: 3 sub-tasks (t65..), 5 open nodes kept, moved weight 0.6875
+2026-12-04T09:00:38Z t53 closed (w=0.000122 lvl=4 free=4175 cpu=47s): NONE (all nodes closed) nodes=113 branched=76 maxdepth=9 passes=107532 cpu=46.9 wall=64.1 | open=43 closed=25 done=0.532208
+2026-12-04T09:00:45Z t55 split: 3 sub-tasks (t68..), 2 open nodes kept, moved weight 0.875
+2026-12-04T09:01:24Z t54 continues in-tree (done 0.000 -> 0.539, open nodes 5)
+2026-12-04T09:02:27Z t67 continues in-tree (done 0.000 -> 0.664, open nodes 9)
+2026-12-04T09:02:43Z t70 closed (w=0.000244 lvl=5 free=3925 cpu=88s): NONE (all nodes closed) nodes=530 branched=274 maxdepth=15 passes=408100 cpu=88.0 wall=117 | open=45 closed=26 done=0.532650
+2026-12-04T09:02:48Z t66 split: 3 sub-tasks (t71..), 5 open nodes kept, moved weight 0.875
+2026-12-04T09:03:06Z t67 closed (w=3.05e-05 lvl=7 free=3464 cpu=108s): NONE (all nodes closed) nodes=605 branched=303 maxdepth=13 passes=120744 cpu=108.2 wall=14 | open=47 closed=27 done=0.532661
+2026-12-04T09:03:34Z t69 continues in-tree (done 0.000 -> 0.641, open nodes 5)
+2026-12-04T09:04:04Z t72 closed (w=1.91e-06 lvl=8 free=3303 cpu=48s): NONE (all nodes closed) nodes=98 branched=55 maxdepth=14 passes=99510 cpu=48.3 wall=57.6 | open=46 closed=28 done=0.532741
+2026-12-04T09:04:18Z t71 closed (w=9.54e-07 lvl=8 free=3269 cpu=43s): NONE (all nodes closed) nodes=51 branched=29 maxdepth=9 passes=66177 cpu=43.0 wall=44.3 | open=45 closed=29 done=0.532742
+2026-12-04T09:04:21Z t68 closed (w=6.1e-05 lvl=5 free=3879 cpu=98s): NONE (all nodes closed) nodes=648 branched=344 maxdepth=18 passes=498107 cpu=98.1 wall=113 | open=44 closed=30 done=0.532803
+2026-12-04T09:04:24Z t66 closed (w=7.63e-06 lvl=7 free=3479 cpu=102s): NONE (all nodes closed) nodes=444 branched=223 maxdepth=14 passes=20322 cpu=99.8 wall=133. | open=43 closed=31 done=0.532803
+2026-12-04T09:04:30Z t63 closed (w=6.1e-05 lvl=6 free=3646 cpu=147s): NONE (all nodes closed) nodes=936 branched=469 maxdepth=14 passes=28715 cpu=144.5 wall=201 | open=42 closed=32 done=0.532804
+2026-12-04T09:04:39Z t69 closed (w=0.000122 lvl=5 free=3932 cpu=133s): NONE (all nodes closed) nodes=753 branched=377 maxdepth=14 passes=239298 cpu=132.9 wall=16 | open=41 closed=33 done=0.532848
+2026-12-04T09:04:46Z t73 continues in-tree (done 0.000 -> 0.380, open nodes 9)
+2026-12-04T09:04:54Z t55 closed (w=0.000488 lvl=4 free=4450 cpu=121s): NONE (all nodes closed) nodes=538 branched=270 maxdepth=17 passes=116903 cpu=119.0 wall=15 | open=40 closed=34 done=0.532865
+2026-12-04T09:05:01Z t51 closed (w=0.000488 lvl=5 free=4204 cpu=90s): NONE (all nodes closed) nodes=275 branched=139 maxdepth=13 passes=25802 cpu=87.7 wall=152. | open=39 closed=35 done=0.532872
+2026-12-04T09:05:19Z t50 closed (w=0.000244 lvl=5 free=4243 cpu=97s): NONE (all nodes closed) nodes=335 branched=169 maxdepth=16 passes=48339 cpu=95.3 wall=185. | open=38 closed=36 done=0.532878
+2026-12-04T09:05:31Z t54 closed (w=0.000244 lvl=4 free=4527 cpu=139s): NONE (all nodes closed) nodes=760 branched=381 maxdepth=14 passes=263613 cpu=139.1 wall=18 | open=37 closed=37 done=0.532990
+2026-12-04T09:05:48Z t73 continues in-tree (done 0.380 -> 0.682, open nodes 6)
+2026-12-04T09:05:51Z t65 closed (w=3.81e-06 lvl=7 free=3411 cpu=69s): NONE (all nodes closed) nodes=273 branched=149 maxdepth=14 passes=222148 cpu=69.1 wall=90. | open=36 closed=38 done=0.532995
+2026-12-04T09:05:56Z t73 closed (w=3.81e-06 lvl=8 free=3339 cpu=152s): NONE (all nodes closed) nodes=1137 branched=594 maxdepth=11 passes=28101 cpu=151.7 wall=18 | open=35 closed=39 done=0.532996
+2026-12-04T09:06:25Z t49 closed (w=0.000122 lvl=5 free=4033 cpu=52s): NONE (all nodes closed) nodes=92 branched=50 maxdepth=11 passes=98966 cpu=51.7 wall=65.4 | open=34 closed=40 done=0.533118
+2026-12-04T09:06:48Z t48 closed (w=6.1e-05 lvl=5 free=3974 cpu=67s): NONE (all nodes closed) nodes=239 branched=127 maxdepth=13 passes=207599 cpu=66.8 wall=77. | open=33 closed=41 done=0.533179
+2026-12-04T09:06:48Z invocation end: budget reached; tasks open=33 closed=41 total=74 done=0.533179 cpu(this invocation)=4471s wall=1559s calls=87 cpu(all tasks)=4471s
+2026-12-04T09:07:13Z t33 closed (w=0.00195 lvl=3 free=5610 cpu=99s): NONE (all nodes closed) nodes=257 branched=130 maxdepth=15 passes=26035 cpu=95.9 wall=160. | open=32 closed=42 done=0.533194
+2026-12-04T09:08:05Z t47 continues in-tree (done 0.988 -> 1.000, open nodes 1)
+2026-12-04T09:08:08Z t31 split: 5 sub-tasks (t74..), 8 open nodes kept, moved weight 0.9688
+2026-12-04T09:08:08Z t47 closed (w=0.00195 lvl=4 free=4337 cpu=142s): NONE (all nodes closed) nodes=712 branched=358 maxdepth=14 passes=267 cpu=140.0 wall=194.9 | open=36 closed=43 done=0.533288
+2026-12-04T09:09:13Z t32 continues in-tree (done 0.000 -> 0.896, open nodes 6)
+2026-12-04T09:09:37Z t30 continues in-tree (done 0.000 -> 0.383, open nodes 6)
+2026-12-04T09:10:29Z t78 split: 5 sub-tasks (t79..), 6 open nodes kept, moved weight 0.9688
+2026-12-04T09:10:32Z t77 split: 4 sub-tasks (t84..), 4 open nodes kept, moved weight 0.8438
+2026-12-04T09:11:28Z t76 split: 2 sub-tasks (t88..), 2 open nodes kept, moved weight 0.75
+2026-12-04T09:11:46Z t75 split: 3 sub-tasks (t90..), 3 open nodes kept, moved weight 0.875
+2026-12-04T09:12:45Z t83 split: 3 sub-tasks (t93..), 4 open nodes kept, moved weight 0.875
+2026-12-04T09:12:50Z t87 split: 3 sub-tasks (t96..), 2 open nodes kept, moved weight 0.8125
+2026-12-04T09:13:29Z t89 continues in-tree (done 0.000 -> 0.390, open nodes 6)
+2026-12-04T09:13:52Z t92 continues in-tree (done 0.000 -> 0.855, open nodes 6)
+2026-12-04T09:14:38Z t96 closed (w=0.000244 lvl=6 free=3598 cpu=36s): NONE (all nodes closed) nodes=9 branched=6 maxdepth=5 passes=35571 cpu=35.6 wall=45.8 | open=55 closed=44 done=0.545739
+2026-12-04T09:14:54Z t95 split: 3 sub-tasks (t99..), 6 open nodes kept, moved weight 0.8125
+2026-12-04T09:14:57Z t98 continues in-tree (done 0.000 -> 0.531, open nodes 5)
+2026-12-04T09:15:41Z t97 continues in-tree (done 0.000 -> 0.754, open nodes 12)
+2026-12-04T09:15:41Z invocation end: budget reached; tasks open=58 closed=44 total=102 done=0.548123 cpu(this invocation)=1406s wall=521s calls=26 cpu(all tasks)=5877s
+2026-12-04T09:18:49Z t98 continues in-tree (done 0.531 -> 0.875, open nodes 6)
+2026-12-04T09:18:53Z t99 closed (w=0.000244 lvl=7 free=3476 cpu=53s): NONE (all nodes closed) nodes=166 branched=92 maxdepth=12 passes=147799 cpu=52.8 wall=67.1 | open=57 closed=45 done=0.549039
+2026-12-04T09:19:10Z t98 closed (w=0.00195 lvl=6 free=4145 cpu=161s): NONE (all nodes closed) nodes=1251 branched=632 maxdepth=16 passes=122353 cpu=161.2 wall=2 | open=56 closed=46 done=0.549283
+2026-12-04T09:19:27Z t101 closed (w=0.00195 lvl=7 free=3707 cpu=80s): NONE (all nodes closed) nodes=316 branched=158 maxdepth=13 passes=270502 cpu=79.5 wall=101 | open=55 closed=47 done=0.551236
+2026-12-04T09:19:28Z t100 closed (w=0.000977 lvl=7 free=3713 cpu=81s): NONE (all nodes closed) nodes=490 branched=264 maxdepth=18 passes=378496 cpu=81.4 wall=102 | open=54 closed=48 done=0.552213
+2026-12-04T09:19:58Z t95 closed (w=0.00391 lvl=6 free=4096 cpu=131s): NONE (all nodes closed) nodes=738 branched=371 maxdepth=18 passes=227916 cpu=129.6 wall=17 | open=53 closed=49 done=0.552369
+2026-12-04T09:20:00Z t97 split: 3 sub-tasks (t102..), 7 open nodes kept, moved weight 0.2031
+2026-12-04T09:20:28Z t92 closed (w=0.000977 lvl=5 free=3343 cpu=114s): NONE (all nodes closed) nodes=674 branched=339 maxdepth=16 passes=138708 cpu=113.8 wall=15 | open=55 closed=50 done=0.552511
+2026-12-04T09:21:19Z t104 closed (w=0.000122 lvl=7 free=3347 cpu=61s): NONE (all nodes closed) nodes=203 branched=119 maxdepth=13 passes=179310 cpu=61.1 wall=78. | open=54 closed=51 done=0.552633
+2026-12-04T09:21:20Z t103 closed (w=6.1e-05 lvl=7 free=3372 cpu=40s): NONE (all nodes closed) nodes=34 branched=19 maxdepth=8 passes=51078 cpu=40.4 wall=52.1 | open=53 closed=52 done=0.552694
+2026-12-04T09:21:35Z t94 continues in-tree (done 0.000 -> 0.510, open nodes 8)
+2026-12-04T09:21:39Z t93 continues in-tree (done 0.000 -> 0.867, open nodes 3)
+2026-12-04T09:21:49Z t94 closed (w=0.00195 lvl=6 free=4065 cpu=107s): NONE (all nodes closed) nodes=514 branched=259 maxdepth=11 passes=66420 cpu=107.2 wall=141 | open=52 closed=53 done=0.555494
+2026-12-04T09:22:02Z t97 closed (w=0.000977 lvl=6 free=4158 cpu=194s): NONE (all nodes closed) nodes=1256 branched=636 maxdepth=20 passes=221424 cpu=190.9 wall=2 | open=51 closed=54 done=0.555501
+2026-12-04T09:22:10Z t102 closed (w=1.53e-05 lvl=7 free=3253 cpu=41s): NONE (all nodes closed) nodes=44 branched=29 maxdepth=10 passes=57238 cpu=40.8 wall=51.1 | open=50 closed=55 done=0.555517
+2026-12-04T09:22:12Z t93 closed (w=0.000977 lvl=6 free=4088 cpu=126s): NONE (all nodes closed) nodes=527 branched=263 maxdepth=15 passes=162077 cpu=125.6 wall=16 | open=49 closed=56 done=0.555646
+2026-12-04T09:22:37Z t91 closed (w=0.000488 lvl=5 free=3248 cpu=37s): NONE (all nodes closed) nodes=27 branched=16 maxdepth=8 passes=50466 cpu=36.9 wall=48.8 | open=48 closed=57 done=0.556135
+2026-12-04T09:22:42Z t87 closed (w=0.00391 lvl=5 free=4503 cpu=104s): NONE (all nodes closed) nodes=378 branched=190 maxdepth=9 passes=3655 cpu=101.6 wall=138.9 | open=47 closed=58 done=0.556196
+2026-12-04T09:22:57Z t90 closed (w=0.000244 lvl=5 free=3249 cpu=42s): NONE (all nodes closed) nodes=33 branched=20 maxdepth=7 passes=53652 cpu=41.6 wall=55.5 | open=46 closed=59 done=0.556440
+2026-12-04T09:23:15Z t89 split: 1 sub-tasks (t105..), 3 open nodes kept, moved weight 0.5
+2026-12-04T09:23:31Z t86 closed (w=0.00195 lvl=5 free=4438 cpu=35s): NONE (all nodes closed) nodes=7 branched=4 maxdepth=4 passes=33756 cpu=35.4 wall=49.5 | open=46 closed=60 done=0.558547
+2026-12-04T09:23:43Z t89 closed (w=0.00195 lvl=5 free=3790 cpu=149s): NONE (all nodes closed) nodes=943 branched=476 maxdepth=12 passes=38933 cpu=146.6 wall=195 | open=45 closed=61 done=0.558608
+2026-12-04T09:23:56Z t84 closed (w=0.000244 lvl=5 free=3897 cpu=9s): NONE (closed by the root Lagrangian bound) nodes=1 | open=44 closed=62 done=0.558853
+2026-12-04T09:24:02Z t83 closed (w=0.00781 lvl=5 free=4552 cpu=104s): NONE (all nodes closed) nodes=406 branched=204 maxdepth=12 passes=18589 cpu=102.3 wall=138 | open=43 closed=63 done=0.558975
+2026-12-04T09:24:03Z t88 closed (w=0.000977 lvl=5 free=3764 cpu=83s): NONE (all nodes closed) nodes=360 branched=180 maxdepth=15 passes=302647 cpu=83.3 wall=110 | open=42 closed=64 done=0.559951
+2026-12-04T09:24:29Z t105 closed (w=0.000977 lvl=6 free=3606 cpu=55s): NONE (all nodes closed) nodes=127 branched=72 maxdepth=10 passes=131828 cpu=55.1 wall=73.9 | open=41 closed=65 done=0.560928
+2026-12-04T09:25:04Z t85 continues in-tree (done 0.000 -> 0.780, open nodes 6)
+2026-12-04T09:25:17Z t85 closed (w=0.000488 lvl=5 free=4464 cpu=107s): NONE (all nodes closed) nodes=522 branched=264 maxdepth=15 passes=53598 cpu=107.5 wall=140 | open=40 closed=66 done=0.561416
+2026-12-04T09:25:45Z t80 closed (w=0.000977 lvl=5 free=4403 cpu=57s): NONE (all nodes closed) nodes=143 branched=76 maxdepth=13 passes=136825 cpu=57.1 wall=76.1 | open=39 closed=67 done=0.562393
+2026-12-04T09:26:14Z t81 continues in-tree (done 0.000 -> 0.658, open nodes 8)
+2026-12-04T09:26:15Z t79 closed (w=0.000488 lvl=5 free=4139 cpu=42s): NONE (all nodes closed) nodes=37 branched=21 maxdepth=9 passes=53944 cpu=41.7 wall=57.4 | open=38 closed=68 done=0.564166
+2026-12-04T09:26:16Z t82 continues in-tree (done 0.000 -> 0.508, open nodes 7)
+2026-12-04T09:26:49Z t78 continues in-tree (done 0.976 -> 0.983, open nodes 7)
+2026-12-04T09:26:49Z invocation end: budget reached; tasks open=38 closed=68 total=106 done=0.566254 cpu(this invocation)=1582s wall=543s calls=35 cpu(all tasks)=7459s
+2026-12-04T09:27:15Z t78 closed (w=0.0156 lvl=4 free=5027 cpu=169s): NONE (all nodes closed) nodes=866 branched=435 maxdepth=16 passes=28303 cpu=166.7 wall=212 | open=37 closed=69 done=0.566526
+2026-12-04T09:27:23Z t77 closed (w=0.00781 lvl=4 free=5013 cpu=120s): NONE (all nodes closed) nodes=449 branched=226 maxdepth=16 passes=67444 cpu=117.9 wall=157 | open=36 closed=70 done=0.566721
+2026-12-04T09:27:24Z t76 closed (w=0.00391 lvl=4 free=4916 cpu=111s): NONE (all nodes closed) nodes=496 branched=252 maxdepth=12 passes=37535 cpu=108.5 wall=141 | open=35 closed=71 done=0.566843
+2026-12-04T09:27:33Z t75 closed (w=0.00195 lvl=4 free=4760 cpu=107s): NONE (all nodes closed) nodes=539 branched=273 maxdepth=16 passes=40188 cpu=104.9 wall=134 | open=34 closed=72 done=0.566852
+2026-12-04T09:27:42Z t32 closed (w=0.000977 lvl=3 free=5419 cpu=93s): NONE (all nodes closed) nodes=551 branched=285 maxdepth=12 passes=45375 cpu=93.0 wall=141. | open=33 closed=73 done=0.566953
+2026-12-04T09:28:08Z t81 continues in-tree (done 0.658 -> 0.846, open nodes 8)
+2026-12-04T09:28:08Z t82 continues in-tree (done 0.508 -> 0.895, open nodes 7)
+2026-12-04T09:28:19Z t82 closed (w=0.00391 lvl=5 free=4475 cpu=153s): NONE (all nodes closed) nodes=916 branched=459 maxdepth=13 passes=33747 cpu=152.8 wall=207 | open=32 closed=74 done=0.569242
+2026-12-04T09:28:41Z t81 closed (w=0.00195 lvl=5 free=4517 cpu=167s): NONE (all nodes closed) nodes=1161 branched=587 maxdepth=18 passes=177563 cpu=166.9 wall=2 | open=31 closed=75 done=0.569543
+2026-12-04T09:28:45Z t31 continues in-tree (done 0.983 -> 0.990, open nodes 3)
+2026-12-04T09:28:50Z t74 closed (w=0.000977 lvl=4 free=4425 cpu=66s): NONE (all nodes closed) nodes=467 branched=237 maxdepth=18 passes=376940 cpu=65.7 wall=85. | open=30 closed=76 done=0.570746
+2026-12-04T09:29:22Z t30 continues in-tree (done 0.383 -> 0.570, open nodes 5)
+2026-12-04T09:29:48Z t31 continues in-tree (done 0.990 -> 0.995, open nodes 3)
+2026-12-04T09:29:49Z t29 closed (w=0.00781 lvl=3 free=4993 cpu=51s): NONE (all nodes closed) nodes=440 branched=226 maxdepth=17 passes=340217 cpu=51.3 wall=67. | open=29 closed=77 done=0.581641
+2026-12-04T09:29:53Z t31 closed (w=0.0312 lvl=3 free=5343 cpu=246s): NONE (all nodes closed) nodes=1232 branched=618 maxdepth=14 passes=11687 cpu=244.1 wall=32 | open=28 closed=78 done=0.581793
+2026-12-04T09:30:18Z t28 continues in-tree (done 0.000 -> 0.301, open nodes 7)
+2026-12-04T09:30:25Z t30 continues in-tree (done 0.570 -> 0.832, open nodes 6)
+2026-12-04T09:30:37Z t30 closed (w=0.0156 lvl=3 free=5205 cpu=201s): NONE (all nodes closed) nodes=1491 branched=755 maxdepth=11 passes=50977 cpu=200.6 wall=28 | open=27 closed=79 done=0.589684
+2026-12-04T09:31:00Z t26 split: 4 sub-tasks (t106..), 4 open nodes kept, moved weight 0.02832
+2026-12-04T09:31:03Z t27 closed (w=0.00195 lvl=3 free=4435 cpu=56s): NONE (all nodes closed) nodes=360 branched=180 maxdepth=16 passes=290808 cpu=55.6 wall=74. | open=30 closed=80 done=0.591661
+2026-12-04T09:31:22Z t28 continues in-tree (done 0.301 -> 0.533, open nodes 10)
+2026-12-04T09:31:33Z t25 closed (w=0.0156 lvl=2 free=6270 cpu=148s): NONE (all nodes closed) nodes=905 branched=452 maxdepth=15 passes=294743 cpu=148.4 wall=18 | open=29 closed=81 done=0.603065
+2026-12-04T09:31:55Z t106 closed (w=3.05e-05 lvl=3 free=2436 cpu=16s): NONE (all nodes closed) nodes=33 branched=18 maxdepth=6 passes=51578 cpu=15.6 wall=21.5 | open=28 closed=82 done=0.603095
+2026-12-04T09:32:30Z t109 continues in-tree (done 0.000 -> 0.391, open nodes 6)
+2026-12-04T09:32:31Z t108 continues in-tree (done 0.000 -> 0.376, open nodes 9)
+2026-12-04T09:32:31Z t107 closed (w=0.000122 lvl=3 free=4815 cpu=51s): NONE (all nodes closed) nodes=299 branched=150 maxdepth=13 passes=258868 cpu=50.8 wall=69. | open=27 closed=83 done=0.603500
+2026-12-04T09:32:40Z t26 closed (w=0.0312 lvl=2 free=6389 cpu=171s): NONE (all nodes closed) nodes=562 branched=285 maxdepth=17 passes=17300 cpu=167.1 wall=209 | open=26 closed=84 done=0.603518
+2026-12-04T09:32:45Z t24 closed (w=0.00781 lvl=2 free=6068 cpu=111s): NONE (all nodes closed) nodes=398 branched=200 maxdepth=10 passes=2147 cpu=109.6 wall=133. | open=25 closed=85 done=0.603548
+2026-12-04T09:32:55Z t108 closed (w=0.000244 lvl=3 free=4975 cpu=83s): NONE (all nodes closed) nodes=620 branched=310 maxdepth=14 passes=123458 cpu=82.8 wall=111 | open=24 closed=86 done=0.603701
+2026-12-04T09:32:58Z t28 continues in-tree (done 0.533 -> 0.949, open nodes 4)
+2026-12-04T09:33:07Z t28 closed (w=0.00391 lvl=3 free=4774 cpu=168s): NONE (all nodes closed) nodes=1448 branched=728 maxdepth=13 passes=20419 cpu=168.2 wall=22 | open=23 closed=87 done=0.605524
+2026-12-04T09:33:26Z t109 closed (w=0.000488 lvl=3 free=5144 cpu=108s): NONE (all nodes closed) nodes=897 branched=448 maxdepth=16 passes=340184 cpu=107.9 wall=14 | open=22 closed=88 done=0.605822
+2026-12-04T09:34:13Z t21 split: 4 sub-tasks (t110..), 11 open nodes kept, moved weight 0.9062
+2026-12-04T09:34:15Z t23 continues in-tree (done 0.000 -> 0.438, open nodes 3)
+2026-12-04T09:34:24Z t22 continues in-tree (done 0.000 -> 0.408, open nodes 7)
+2026-12-04T09:35:01Z t20 continues in-tree (done 0.000 -> 0.266, open nodes 11)
+2026-12-04T09:35:47Z t113 continues in-tree (done 0.000 -> 0.259, open nodes 11)
+2026-12-04T09:35:56Z t112 split: 3 sub-tasks (t114..), 5 open nodes kept, moved weight 0.875
+2026-12-04T09:36:00Z t111 split: 4 sub-tasks (t117..), 8 open nodes kept, moved weight 0.9062
+2026-12-04T09:36:32Z t110 continues in-tree (done 0.000 -> 0.984, open nodes 1)
+2026-12-04T09:36:55Z t113 split: 4 sub-tasks (t121..), 12 open nodes kept, moved weight 0.7188
+2026-12-04T09:37:16Z t119 closed (w=0.00195 lvl=4 free=3620 cpu=36s): NONE (all nodes closed) nodes=239 branched=124 maxdepth=14 passes=195908 cpu=35.7 wall=44. | open=36 closed=89 done=0.634091
+2026-12-04T09:37:26Z t120 continues in-tree (done 0.000 -> 0.256, open nodes 8)
+2026-12-04T09:37:28Z t116 continues in-tree (done 0.000 -> 0.386, open nodes 9)
+2026-12-04T09:38:08Z t121 closed (w=0.000977 lvl=4 free=4610 cpu=28s): NONE (all nodes closed) nodes=120 branched=62 maxdepth=11 passes=119226 cpu=27.9 wall=40.2 | open=35 closed=90 done=0.639081
+2026-12-04T09:38:22Z t124 continues in-tree (done 0.000 -> 0.312, open nodes 7)
+2026-12-04T09:38:48Z t123 split: 3 sub-tasks (t125..), 9 open nodes kept, moved weight 0.875
+2026-12-04T09:38:58Z t122 split: 3 sub-tasks (t128..), 4 open nodes kept, moved weight 0.7812
+2026-12-04T09:39:13Z t120 split: 2 sub-tasks (t131..), 6 open nodes kept, moved weight 0.625
+2026-12-04T09:39:30Z t124 split: 2 sub-tasks (t133..), 7 open nodes kept, moved weight 0.625
+2026-12-04T09:39:41Z t130 closed (w=0.000977 lvl=5 free=3477 cpu=31s): NONE (all nodes closed) nodes=196 branched=106 maxdepth=14 passes=161263 cpu=31.2 wall=43. | open=44 closed=91 done=0.646792
+2026-12-04T09:40:19Z t127 split: 4 sub-tasks (t135..), 4 open nodes kept, moved weight 0.9062
+2026-12-04T09:40:26Z t133 closed (w=0.00195 lvl=5 free=3580 cpu=33s): NONE (all nodes closed) nodes=179 branched=97 maxdepth=12 passes=162732 cpu=32.9 wall=45.2 | open=47 closed=92 done=0.648915
+2026-12-04T09:40:38Z t138 closed (w=0.000977 lvl=6 free=3847 cpu=13s): NONE (all nodes closed) nodes=13 branched=8 maxdepth=7 passes=31663 cpu=12.8 wall=19.1 | open=46 closed=93 done=0.649891
+2026-12-04T09:40:41Z t132 continues in-tree (done 0.000 -> 0.965, open nodes 3)
+2026-12-04T09:40:56Z t134 continues in-tree (done 0.000 -> 0.891, open nodes 3)
+2026-12-04T09:40:58Z t136 closed (w=0.000244 lvl=6 free=3662 cpu=15s): NONE (all nodes closed) nodes=12 branched=6 maxdepth=4 passes=39173 cpu=15.0 wall=19.3 | open=45 closed=94 done=0.658978
+2026-12-04T09:41:02Z t132 closed (w=0.00195 lvl=5 free=3138 cpu=70s): NONE (all nodes closed) nodes=578 branched=293 maxdepth=9 passes=7533 cpu=69.8 wall=91.7 | open=44 closed=95 done=0.659047
+2026-12-04T09:41:03Z t134 closed (w=0.00781 lvl=5 free=3610 cpu=71s): NONE (all nodes closed) nodes=520 branched=262 maxdepth=9 passes=20107 cpu=70.5 wall=93.9 | open=43 closed=96 done=0.659901
+2026-12-04T09:41:22Z t129 closed (w=0.000488 lvl=5 free=3456 cpu=14s): NONE (all nodes closed) nodes=6 branched=3 maxdepth=3 passes=34019 cpu=13.6 wall=18.4 | open=42 closed=97 done=0.660389
+2026-12-04T09:41:27Z t135 closed (w=6.1e-05 lvl=6 free=3581 cpu=33s): NONE (all nodes closed) nodes=205 branched=108 maxdepth=11 passes=168735 cpu=32.8 wall=46. | open=41 closed=98 done=0.660450
+2026-12-04T09:41:28Z t131 closed (w=0.000488 lvl=5 free=3122 cpu=20s): NONE (all nodes closed) nodes=48 branched=27 maxdepth=9 passes=63456 cpu=19.8 wall=26.0 | open=40 closed=99 done=0.660939
+2026-12-04T09:41:32Z t137 closed (w=0.000488 lvl=6 free=3874 cpu=49s): NONE (all nodes closed) nodes=285 branched=142 maxdepth=14 passes=247602 cpu=49.1 wall=65. | open=39 closed=100 done=0.661427
+2026-12-04T09:41:36Z t127 closed (w=0.00195 lvl=5 free=4040 cpu=74s): NONE (all nodes closed) nodes=411 branched=207 maxdepth=15 passes=23393 cpu=71.7 wall=97.5 | open=38 closed=101 done=0.661441
+2026-12-04T09:41:37Z t126 closed (w=0.000977 lvl=5 free=3777 cpu=7s): NONE (closed by the root Lagrangian bound) nodes=1 | open=37 closed=102 done=0.662417
+2026-12-04T09:41:43Z t128 closed (w=6.1e-05 lvl=5 free=2260 cpu=17s): NONE (all nodes closed) nodes=23 branched=15 maxdepth=7 passes=47533 cpu=16.5 wall=21.3 | open=36 closed=103 done=0.662478
+2026-12-04T09:41:50Z t122 closed (w=0.00195 lvl=4 free=4664 cpu=68s): NONE (all nodes closed) nodes=404 branched=204 maxdepth=14 passes=24276 cpu=66.0 wall=95.8 | open=35 closed=104 done=0.662525
+2026-12-04T09:42:07Z t124 closed (w=0.0156 lvl=4 free=4696 cpu=135s): NONE (all nodes closed) nodes=965 branched=486 maxdepth=18 passes=161981 cpu=132.2 wall=18 | open=34 closed=105 done=0.662764
+2026-12-04T09:42:07Z t120 closed (w=0.00391 lvl=4 free=3742 cpu=128s): NONE (all nodes closed) nodes=1106 branched=557 maxdepth=16 passes=79878 cpu=126.0 wall=16 | open=33 closed=106 done=0.662866
+2026-12-04T09:42:16Z t117 closed (w=0.000244 lvl=4 free=3588 cpu=7s): NONE (closed by the root Lagrangian bound) nodes=1 | open=32 closed=107 done=0.663110
+2026-12-04T09:42:20Z t125 closed (w=0.000488 lvl=5 free=3930 cpu=36s): NONE (all nodes closed) nodes=204 branched=112 maxdepth=12 passes=184394 cpu=36.2 wall=48. | open=31 closed=108 done=0.663599
+2026-12-04T09:42:42Z t123 continues in-tree (done 0.970 -> 0.984, open nodes 5)
+2026-12-04T09:42:50Z t123 closed (w=0.00391 lvl=4 free=4723 cpu=119s): NONE (all nodes closed) nodes=697 branched=350 maxdepth=12 passes=18111 cpu=116.1 wall=160 | open=30 closed=109 done=0.663717
+2026-12-04T09:43:10Z t118 closed (w=0.000977 lvl=4 free=3635 cpu=47s): NONE (all nodes closed) nodes=282 branched=143 maxdepth=14 passes=243960 cpu=47.2 wall=63. | open=29 closed=110 done=0.664693
+2026-12-04T09:43:22Z t116 split: 5 sub-tasks (t139..), 4 open nodes kept, moved weight 0.4844
+2026-12-04T09:43:53Z t115 continues in-tree (done 0.000 -> 0.503, open nodes 10)
+2026-12-04T09:43:53Z t114 closed (w=0.00195 lvl=4 free=3783 cpu=45s): NONE (all nodes closed) nodes=298 branched=153 maxdepth=18 passes=242868 cpu=44.9 wall=63. | open=33 closed=111 done=0.669582
+2026-12-04T09:44:07Z t141 closed (w=0.000488 lvl=5 free=3105 cpu=10s): NONE (closed during root tightening, round 8) nodes=1 cpu=10.3 wall=14.2 | open=32 closed=112 done=0.670070
+2026-12-04T09:44:09Z t142 closed (w=0.000977 lvl=5 free=3356 cpu=12s): NONE (all nodes closed) nodes=3 branched=2 maxdepth=2 passes=19245 cpu=11.5 wall=16.0 | open=31 closed=113 done=0.671047
+2026-12-04T09:44:16Z t113 split: 3 sub-tasks (t144..), 4 open nodes kept, moved weight 0.01367
+2026-12-04T09:44:32Z t140 closed (w=0.000244 lvl=5 free=2955 cpu=18s): NONE (all nodes closed) nodes=48 branched=27 maxdepth=10 passes=64371 cpu=18.5 wall=25.3 | open=33 closed=114 done=0.671324
+2026-12-04T09:44:33Z t139 closed (w=0.000122 lvl=5 free=2774 cpu=18s): NONE (all nodes closed) nodes=40 branched=26 maxdepth=8 passes=59580 cpu=18.0 wall=23.9 | open=32 closed=115 done=0.671447
+2026-12-04T09:44:38Z t146 closed (w=0.000244 lvl=4 free=4504 cpu=16s): NONE (all nodes closed) nodes=21 branched=15 maxdepth=7 passes=44588 cpu=15.9 wall=21.3 | open=31 closed=116 done=0.671691
+2026-12-04T09:44:45Z t143 closed (w=0.00195 lvl=5 free=3591 cpu=62s): NONE (all nodes closed) nodes=508 branched=259 maxdepth=17 passes=398177 cpu=62.1 wall=83. | open=30 closed=117 done=0.673644
+2026-12-04T09:44:46Z t145 closed (w=0.000122 lvl=4 free=4215 cpu=10s): NONE (closed during root tightening, round 4) nodes=1 cpu=10.1 wall=14.0 | open=29 closed=118 done=0.673766
+2026-12-04T09:44:52Z t113 closed (w=0.0312 lvl=3 free=5149 cpu=180s): NONE (all nodes closed) nodes=938 branched=472 maxdepth=17 passes=9247 cpu=174.6 wall=226. | open=28 closed=119 done=0.673778
+2026-12-04T09:44:59Z t116 closed (w=0.00781 lvl=4 free=3949 cpu=138s): NONE (all nodes closed) nodes=1151 branched=581 maxdepth=26 passes=114656 cpu=136.2 wall=1 | open=27 closed=120 done=0.673821
+2026-12-04T09:45:01Z t112 closed (w=0.0156 lvl=3 free=5145 cpu=81s): NONE (all nodes closed) nodes=375 branched=190 maxdepth=16 passes=25557 cpu=79.1 wall=106. | open=26 closed=121 done=0.673943
+2026-12-04T09:45:06Z t110 closed (w=0.00195 lvl=3 free=4845 cpu=72s): NONE (all nodes closed) nodes=495 branched=248 maxdepth=9 passes=8570 cpu=71.7 wall=95.8 | open=25 closed=122 done=0.673973
+2026-12-04T09:45:13Z t23 closed (w=0.00391 lvl=2 free=5850 cpu=72s): NONE (all nodes closed) nodes=441 branched=220 maxdepth=7 passes=21942 cpu=71.7 wall=97.3 | open=24 closed=123 done=0.676171
+2026-12-04T09:45:27Z t111 closed (w=0.00781 lvl=3 free=5098 cpu=96s): NONE (all nodes closed) nodes=579 branched=292 maxdepth=19 passes=129024 cpu=93.1 wall=120 | open=23 closed=124 done=0.676384
+2026-12-04T09:45:48Z t115 continues in-tree (done 0.503 -> 0.770, open nodes 7)
+2026-12-04T09:45:59Z t144 closed (w=6.1e-05 lvl=4 free=3941 cpu=65s): NONE (all nodes closed) nodes=529 branched=273 maxdepth=18 passes=407802 cpu=65.3 wall=86. | open=22 closed=125 done=0.677487
+2026-12-04T09:46:16Z t22 continues in-tree (done 0.408 -> 0.756, open nodes 7)
+2026-12-04T09:46:31Z t21 continues in-tree (done 0.969 -> 0.988, open nodes 4)
+2026-12-04T09:46:52Z t115 closed (w=0.00391 lvl=4 free=3928 cpu=162s): NONE (all nodes closed) nodes=1426 branched=720 maxdepth=18 passes=365448 cpu=162.1 wall=2 | open=21 closed=126 done=0.680277
+2026-12-04T09:47:07Z t20 split: 3 sub-tasks (t147..), 2 open nodes kept, moved weight 0.6875
+2026-12-04T09:47:19Z t22 continues in-tree (done 0.756 -> 0.844, open nodes 7)
+2026-12-04T09:47:34Z t21 closed (w=0.0625 lvl=2 free=5497 cpu=251s): NONE (all nodes closed) nodes=1159 branched=581 maxdepth=20 passes=234174 cpu=248.6 wall=3 | open=23 closed=127 done=0.682615
+2026-12-04T09:48:27Z t19 continues in-tree (done 0.000 -> 0.273, open nodes 10)
+2026-12-04T09:48:36Z t147 closed (w=0.00195 lvl=3 free=4169 cpu=47s): NONE (all nodes closed) nodes=299 branched=149 maxdepth=13 passes=262086 cpu=46.8 wall=62. | open=22 closed=128 done=0.688836
+2026-12-04T09:48:38Z t148 closed (w=0.00391 lvl=3 free=4284 cpu=59s): NONE (all nodes closed) nodes=367 branched=184 maxdepth=14 passes=321453 cpu=58.6 wall=78. | open=21 closed=129 done=0.692742
+2026-12-04T09:48:41Z t20 closed (w=0.0312 lvl=2 free=5428 cpu=125s): NONE (all nodes closed) nodes=678 branched=340 maxdepth=13 passes=4992 cpu=123.0 wall=163. | open=20 closed=130 done=0.692772
+2026-12-04T09:48:47Z t149 split: 4 sub-tasks (t150..), 8 open nodes kept, moved weight 0.9375
+2026-12-04T09:48:54Z t22 closed (w=0.00195 lvl=2 free=5554 cpu=183s): NONE (all nodes closed) nodes=1393 branched=697 maxdepth=17 passes=112309 cpu=182.6 wall=2 | open=23 closed=131 done=0.693566
+2026-12-04T09:49:18Z t152 closed (w=0.00391 lvl=4 free=3906 cpu=18s): NONE (all nodes closed) nodes=22 branched=12 maxdepth=6 passes=48406 cpu=18.1 wall=24.3 | open=22 closed=132 done=0.697472
+2026-12-04T09:49:37Z t151 closed (w=0.00195 lvl=4 free=3705 cpu=14s): NONE (all nodes closed) nodes=17 branched=9 maxdepth=6 passes=40339 cpu=14.1 wall=18.6 | open=21 closed=133 done=0.699425
+2026-12-04T09:49:45Z t19 split: 3 sub-tasks (t154..), 7 open nodes kept, moved weight 0.6562
+2026-12-04T09:49:56Z t150 closed (w=0.000977 lvl=4 free=3376 cpu=15s): NONE (all nodes closed) nodes=50 branched=25 maxdepth=8 passes=54649 cpu=14.7 wall=19.4 | open=23 closed=134 done=0.701030
+2026-12-04T09:50:18Z t18 split: 3 sub-tasks (t157..), 8 open nodes kept, moved weight 0.8125
+2026-12-04T09:50:18Z t153 continues in-tree (done 0.000 -> 0.555, open nodes 5)
+2026-12-04T09:50:46Z t155 closed (w=0.00195 lvl=3 free=4492 cpu=36s): NONE (all nodes closed) nodes=175 branched=87 maxdepth=12 passes=157957 cpu=36.3 wall=50.1 | open=25 closed=135 done=0.708539
+2026-12-04T09:51:04Z t157 closed (w=0.000488 lvl=3 free=2571 cpu=13s): NONE (all nodes closed) nodes=11 branched=6 maxdepth=5 passes=32639 cpu=12.5 wall=17.6 | open=24 closed=136 done=0.709027
+2026-12-04T09:51:15Z t158 closed (w=0.00195 lvl=3 free=4286 cpu=42s): NONE (all nodes closed) nodes=235 branched=118 maxdepth=12 passes=203026 cpu=41.9 wall=57. | open=23 closed=137 done=0.711713
+2026-12-04T09:51:17Z t156 split: 3 sub-tasks (t160..), 3 open nodes kept, moved weight 0.875
+2026-12-04T09:51:50Z t159 split: 3 sub-tasks (t163..), 5 open nodes kept, moved weight 0.7812
+2026-12-04T09:51:53Z t153 closed (w=0.00781 lvl=4 free=4030 cpu=95s): NONE (all nodes closed) nodes=761 branched=380 maxdepth=14 passes=194778 cpu=95.2 wall=128 | open=28 closed=138 done=0.715947
+2026-12-04T09:52:05Z t164 closed (w=0.000977 lvl=4 free=3380 cpu=9s): NONE (closed during root tightening, round 2) nodes=1 cpu=9.3 wall=11.8 | open=27 closed=139 done=0.716923
+2026-12-04T09:52:33Z t154 split: 2 sub-tasks (t166..), 3 open nodes kept, moved weight 0.75
+2026-12-04T09:52:41Z t163 closed (w=0.000122 lvl=4 free=2966 cpu=28s): NONE (all nodes closed) nodes=177 branched=102 maxdepth=14 passes=153856 cpu=27.6 wall=36. | open=28 closed=140 done=0.717162
+2026-12-04T09:52:50Z t167 closed (w=0.000244 lvl=4 free=2898 cpu=11s): NONE (all nodes closed) nodes=4 branched=2 maxdepth=2 passes=27643 cpu=11.5 wall=16.5 | open=27 closed=141 done=0.717910
+2026-12-04T09:52:50Z t162 split: 4 sub-tasks (t168..), 7 open nodes kept, moved weight 0.8438
+2026-12-04T09:52:57Z t166 closed (w=0.000122 lvl=4 free=2902 cpu=11s): NONE (all nodes closed) nodes=3 branched=1 maxdepth=1 passes=22305 cpu=10.8 wall=15.5 | open=30 closed=142 done=0.718032
+2026-12-04T09:53:09Z t161 closed (w=0.00195 lvl=4 free=4171 cpu=14s): NONE (all nodes closed) nodes=16 branched=9 maxdepth=7 passes=39094 cpu=14.5 wall=19.8 | open=29 closed=143 done=0.719985
+2026-12-04T09:53:21Z t165 continues in-tree (done 0.000 -> 0.547, open nodes 5)
+2026-12-04T09:53:40Z t168 closed (w=0.000122 lvl=5 free=3809 cpu=14s): NONE (all nodes closed) nodes=20 branched=11 maxdepth=5 passes=43298 cpu=13.7 wall=18.9 | open=28 closed=144 done=0.721175
+2026-12-04T09:53:50Z t170 closed (w=0.000977 lvl=5 free=4105 cpu=41s): NONE (all nodes closed) nodes=243 branched=121 maxdepth=13 passes=209926 cpu=40.7 wall=53. | open=27 closed=145 done=0.722152
+2026-12-04T09:54:04Z t162 closed (w=0.00391 lvl=4 free=4272 cpu=81s): NONE (all nodes closed) nodes=467 branched=235 maxdepth=17 passes=48124 cpu=78.9 wall=104. | open=26 closed=146 done=0.722259
+2026-12-04T09:54:06Z t169 closed (w=0.000244 lvl=5 free=3931 cpu=41s): NONE (all nodes closed) nodes=264 branched=137 maxdepth=14 passes=223488 cpu=41.4 wall=56. | open=25 closed=147 done=0.722503
+2026-12-04T09:54:13Z t165 closed (w=0.00195 lvl=4 free=3589 cpu=94s): NONE (all nodes closed) nodes=778 branched=394 maxdepth=18 passes=204714 cpu=93.6 wall=124 | open=24 closed=148 done=0.723388
+2026-12-04T09:54:23Z t171 continues in-tree (done 0.000 -> 0.984, open nodes 3)
+2026-12-04T09:54:24Z t160 closed (w=0.000977 lvl=4 free=4206 cpu=20s): NONE (all nodes closed) nodes=32 branched=17 maxdepth=6 passes=52324 cpu=19.6 wall=20.2 | open=23 closed=149 done=0.726287
+2026-12-04T09:54:24Z invocation end: budget reached; tasks open=23 closed=149 total=172 done=0.726287 cpu(this invocation)=4869s wall=1639s calls=152 cpu(all tasks)=12328s
+2026-12-04T09:54:46Z t171 closed (w=0.00195 lvl=5 free=4089 cpu=77s): NONE (all nodes closed) nodes=527 branched=265 maxdepth=12 passes=18666 cpu=76.6 wall=98.6 | open=22 closed=150 done=0.726318

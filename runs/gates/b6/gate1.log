@@ -1,0 +1,27 @@
+target=1 K=1 mode=witness FOUND |S|=1 nodes=0 passes=1 cpu=0.2 wall=0.7 S=1
+PASS: |S|=1 max=1 sum 1/s == 1 exactly (Fraction and lcm identity; lcm has 1 digits)
+target=2 K=5 mode=prove NONE (sum of all candidates is below the target) nodes=0
+target=2 K=6 mode=witness FOUND |S|=4 nodes=0 passes=1 cpu=0.3 wall=0.6 S=1,2,3,6
+PASS: |S|=4 max=6 sum 1/s == 2 exactly (Fraction and lcm identity; lcm has 1 digits)
+target=3 K=23 mode=prove NONE (sum of all candidates is below the target) nodes=0
+target=3 K=24 mode=witness FOUND |S|=13 nodes=0 passes=1 cpu=0.3 wall=0.6 S=1,2,3,4,5,6,8,9,10,15,18
+PASS: |S|=13 max=24 sum 1/s == 3 exactly (Fraction and lcm identity; lcm has 3 digits)
+target=4 K=64 mode=prove NONE (closed by the root Lagrangian bound) nodes=1
+target=4 K=65 mode=witness FOUND |S|=37 nodes=0 passes=1 cpu=0.2 wall=0.6 S=1,2,3,4,5,6,7,8,9,10,11,
+PASS: |S|=37 max=65 sum 1/s == 4 exactly (Fraction and lcm identity; lcm has 7 digits)
+target=5 K=183 mode=prove NONE (closed by the root Lagrangian bound) nodes=1
+target=5 K=184 mode=witness FOUND |S|=106 nodes=0 passes=136 cpu=0.3 wall=0.3 S=1,2,3,4,5,6,7,8,9,10
+PASS: |S|=106 max=184 sum 1/s == 5 exactly (Fraction and lcm identity; lcm has 15 digits)
+target=6 K=468 mode=prove NONE (closed by the root Lagrangian bound) nodes=1
+target=6 K=469 mode=witness FOUND |S|=293 nodes=12 passes=8701 cpu=0.4 wall=0.6 S=1,2,3,4,5,6,7,8,9,
+PASS: |S|=293 max=469 sum 1/s == 6 exactly (Fraction and lcm identity; lcm has 32 digits)
+target=7 K=1242 mode=prove NONE (closed by the root Lagrangian bound) nodes=1
+target=7 K=1243 mode=witness FOUND |S|=806 nodes=27 passes=15199 cpu=1.1 wall=1.5 S=1,2,3,4,5,6,7,8,
+PASS: |S|=806 max=1243 sum 1/s == 7 exactly (Fraction and lcm identity; lcm has 68 digits)
+target=8 K=3227 mode=prove NONE (closed by the root Lagrangian bound) nodes=1
+target=8 K=3228 mode=witness FOUND |S|=2188 nodes=87 passes=42700 cpu=4.1 wall=4.8 S=1,2,3,4,5,6,7,8
+PASS: |S|=2188 max=3228 sum 1/s == 8 exactly (Fraction and lcm identity; lcm has 161 digits)
+target=9 K=8497 mode=prove NONE (closed by the root Lagrangian bound) nodes=1
+target=9 K=8498 mode=witness FOUND |S|=5962 nodes=102 passes=40030 cpu=25.9 wall=33.1 S=1,2,3,4,5,6,
+PASS: |S|=5962 max=8498 sum 1/s == 9 exactly (Fraction and lcm identity; lcm has 384 digits)
+GATE 1 PASSED: a(1..9) = 1 6 24 65 184 469 1243 3228 8498 reproduced (a(n)-1 infeasible, witness at a(n) verified)

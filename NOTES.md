@@ -395,3 +395,29 @@ dumped (all of them or only the heavy ones, then the parent is continued), every
 solved with a random configuration or split again (recursion depth ≤ 2).  FOUND/NONE must agree
 with the direct run; a lost node, a wrong sign or an invalid fixing turns a feasible instance into
 NONE and is detected.  Logs: `runs/gates/b5/split_seed*.log`.
+
+### 7.5 Relation cache (`relcache=FILE`, build "b6")
+The dominance clauses (R9) come from the exchange relations 1/a = 1/c + 1/d, 1/a = 1/b + 1/c + 1/d and
+1/a + 1/b = 1/c + 1/d (c + d < a + b) between candidates.  Without a cache they are searched among
+the elements "possibly in E" (left side) and "possibly outside E" (right side) of the current
+fixings, which costs 12–43 s per sub-problem for n = 10 (and minutes for n = 11).  With `relcache=`
+the relations over **all** candidates (K excluded in mode witness) are computed once, stored, and each
+sub-problem filters them by exactly the old condition (left side not fixed out, right side not fixed
+in).  The set of relations, hence the clause set, is identical; every relation is still verified in
+exact integer arithmetic when it is generated; the file carries K and a hash of the candidate set.
+Check: sub-problems t44 and t11 give identical counts with and without the cache
+(4/0/259 relations → 215 clauses, 552 literals; 78/3/25817 → 25679 clauses, 96014 literals).
+Gate logs: `runs/gates/b6/` (gate 1; split test and differential test run through
+`tests/ef_relcache.sh`, i.e. with the cache path).  Timeline, stated plainly: b6 went into the
+driver at 09:27Z after gate 1 had passed and the split test had reached 735 sub-problems without a
+mismatch; the remainder of the b6 gates was still running at that moment (result below in §7.6).
+
+### 7.6 Gate results for builds b5 and b6 (the builds used by the driver)
+* b5 (`fixfile`/`dumpfix`/`dumprel`/`slimit`/`nodelimit`; used for driver invocations 1–3):
+  gate 1 PASSED; split test seed 11: 224 instances, 512 splits, 2031 sub-problems, 0 mismatches;
+  differential seed 71: 152 instances × 3 configurations, 0 mismatches (`runs/gates/b5/`).
+* b6 (= b5 + relation cache; used from invocation 4 on, 09:27Z):
+  gate 1 PASSED (09:07Z); split test seed 21 through the cache path: 160 instances, 401 splits,
+  1590 sub-problems, 0 mismatches (finished 09:37Z); differential seed 81 through the cache path:
+  992 instances × 3 configurations, 0 mismatches (finished 09:48Z) (`runs/gates/b6/`).
+  So the part of the b6 gates that was still running when b6 went into use also passed.

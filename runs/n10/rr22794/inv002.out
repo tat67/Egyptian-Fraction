@@ -1,0 +1,19 @@
+2026-12-04T09:07:13Z t33 closed (w=0.00195 lvl=3 free=5610 cpu=99s): NONE (all nodes closed) nodes=257 branched=130 maxdepth=15 passes=26035 cpu=95.9 wall=160. | open=32 closed=42 done=0.533194
+2026-12-04T09:08:05Z t47 continues in-tree (done 0.988 -> 1.000, open nodes 1)
+2026-12-04T09:08:08Z t31 split: 5 sub-tasks (t74..), 8 open nodes kept, moved weight 0.9688
+2026-12-04T09:08:08Z t47 closed (w=0.00195 lvl=4 free=4337 cpu=142s): NONE (all nodes closed) nodes=712 branched=358 maxdepth=14 passes=267 cpu=140.0 wall=194.9 | open=36 closed=43 done=0.533288
+2026-12-04T09:09:13Z t32 continues in-tree (done 0.000 -> 0.896, open nodes 6)
+2026-12-04T09:09:37Z t30 continues in-tree (done 0.000 -> 0.383, open nodes 6)
+2026-12-04T09:10:29Z t78 split: 5 sub-tasks (t79..), 6 open nodes kept, moved weight 0.9688
+2026-12-04T09:10:32Z t77 split: 4 sub-tasks (t84..), 4 open nodes kept, moved weight 0.8438
+2026-12-04T09:11:28Z t76 split: 2 sub-tasks (t88..), 2 open nodes kept, moved weight 0.75
+2026-12-04T09:11:46Z t75 split: 3 sub-tasks (t90..), 3 open nodes kept, moved weight 0.875
+2026-12-04T09:12:45Z t83 split: 3 sub-tasks (t93..), 4 open nodes kept, moved weight 0.875
+2026-12-04T09:12:50Z t87 split: 3 sub-tasks (t96..), 2 open nodes kept, moved weight 0.8125
+2026-12-04T09:13:29Z t89 continues in-tree (done 0.000 -> 0.390, open nodes 6)
+2026-12-04T09:13:52Z t92 continues in-tree (done 0.000 -> 0.855, open nodes 6)
+2026-12-04T09:14:38Z t96 closed (w=0.000244 lvl=6 free=3598 cpu=36s): NONE (all nodes closed) nodes=9 branched=6 maxdepth=5 passes=35571 cpu=35.6 wall=45.8 | open=55 closed=44 done=0.545739
+2026-12-04T09:14:54Z t95 split: 3 sub-tasks (t99..), 6 open nodes kept, moved weight 0.8125
+2026-12-04T09:14:57Z t98 continues in-tree (done 0.000 -> 0.531, open nodes 5)
+2026-12-04T09:15:41Z t97 continues in-tree (done 0.000 -> 0.754, open nodes 12)
+2026-12-04T09:15:41Z invocation end: budget reached; tasks open=58 closed=44 total=102 done=0.548123 cpu(this invocation)=1406s wall=521s calls=26 cpu(all tasks)=5877s

@@ -25,27 +25,27 @@
 
 ## Token usage (refreshed at every milestone)
 
-Token usage as of 2026-12-04T08:40:57Z (source: 1 transcript file(s) under ~/.claude/projects/, models: claude-fable-5-2)
+Token usage as of 2026-12-04T09:54:49Z (source: 1 transcript file(s) under ~/.claude/projects/, models: claude-fable-5-2)
 
 | scope | API calls | input | output | cache write 5m | cache write 1h | cache read | estimated credit usage (USD) |
 |---|---|---|---|---|---|---|---|
-| TOTAL | 249 | 481 | 633,214 | 0 | 1,137,799 | 52,885,706 | 54.11 |
+| TOTAL | 283 | 546 | 672,403 | 0 | 1,201,426 | 61,736,111 | 58.47 |
 | Phase 1 (algorithms, gates, benchmarks) [2026-12-04T03:04:00Z .. 2026-12-04T05:34:46Z] | 127 | 245 | 418,935 | 0 | 780,436 | 25,490,405 | 34.34 |
-| Phase 2, n = 10 [2026-12-04T05:34:46Z .. now] | 122 | 236 | 214,279 | 0 | 357,363 | 27,395,301 | 19.77 |
+| Phase 2, n = 10 [2026-12-04T05:34:46Z .. now] | 156 | 301 | 253,468 | 0 | 420,990 | 36,245,706 | 24.13 |
 
 Prices used (claude-fable-5-2, USD per MTok): input 8.0, output 40.0, cache write 5m 10.0, cache write 1h 16.0, cache read 0.2; source https://platform.claude.com/docs/en/about-claude/pricing (retrieved 2026-12-04T05:10Z).
 The cost column is an **estimate** (estimated credit usage); the authoritative figure is the account's usage/billing page.
 
 ## CPU time of the heavy computations (from runs/cpu_time.csv, getrusage of each run)
 
-As of 2026-12-04T08:40:57Z; 27 recorded runs.
+As of 2026-12-04T09:54:49Z; 36 recorded runs.
 
 | phase label | runs | wall seconds | cpu seconds (user+sys) | cpu hours |
 |---|---|---|---|---|
 | 1 | 4 | 524 | 893 | 0.25 |
-| 2 | 20 | 8406 | 26622 | 7.40 |
+| 2 | 29 | 15928 | 42007 | 11.67 |
 | 2-n11 | 3 | 1026 | 2151 | 0.60 |
-| TOTAL | 27 | 9956 | 29667 | 8.24 |
+| TOTAL | 36 | 17478 | 45052 | 12.51 |
 
 Phase labels: 1 = Phase 1 (gates, benchmarks), 2 = Phase 2 n = 10, 2-n11 = Phase 2 n = 11.  Short development
 experiments (a few seconds to minutes each, run directly from the shell) are not all in the csv; see RESULT.md.

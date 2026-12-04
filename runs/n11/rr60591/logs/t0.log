@@ -1,0 +1,5 @@
+# 2026-12-04T09:37:45Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 11 60591 out=runs/n11/rr60591/work/t0 threads=1 slimit=90.0 relcache=/home/user/Egyptian-Fraction/runs/n11/rr60591/relations.bin
+target=11 K=60591 mode=witness |U|=46602 blocks=636 slots=135265 Dhi=17729275529508 (3816.448/K)
+phase A rep 0: LB-Dhi=-5627942801 newly fixed=28739 t=133.3s
+phase A rep 1: LB-Dhi=-5605357032 newly fixed=75 t=163.2s
+phase A rep 2: LB-Dhi=-5583987318 newly fixed=53 t=192.7s

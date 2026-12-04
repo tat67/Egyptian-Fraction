@@ -1,0 +1,11 @@
+r=7: first K with a representation = 1243  (so far: 16 instances, 124 splits, 536 sub-problems)
+r=31/5: first K with a representation = 568  (so far: 32 instances, 167 splits, 715 sub-problems)
+r=3: first K with a representation = 24  (so far: 48 instances, 167 splits, 715 sub-problems)
+r=5: first K with a representation = 184  (so far: 64 instances, 174 splits, 735 sub-problems)
+r=7: first K with a representation = 1243  (so far: 80 instances, 313 splits, 1291 sub-problems)
+r=22/3: first K with a representation = 1694  (so far: 96 instances, 378 splits, 1532 sub-problems)
+r=3: first K with a representation = 24  (so far: 112 instances, 378 splits, 1532 sub-problems)
+r=9/2: first K with a representation = 100  (so far: 128 instances, 378 splits, 1532 sub-problems)
+r=4: first K with a representation = 65  (so far: 144 instances, 379 splits, 1535 sub-problems)
+r=6: first K with a representation = 469  (so far: 160 instances, 401 splits, 1590 sub-problems)
+split test seed=21: 160 instances agree with the reference (61 feasible, 99 infeasible), 401 splits into 1590 sub-problems (max recursion depth 2, 193 continuations of a parent after a partial split), 0 unsupported, 0 mismatches

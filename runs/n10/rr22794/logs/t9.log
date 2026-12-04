@@ -9,3 +9,16 @@ root round 0: gap=1.0132 el  free=5008  blocks=185 (list 157, options 14736, opt
 root round 1: gap=0.9928 el  free=4058  blocks=185 (list 158, options 5166, option cells 19278)  newly fixed=950 converted=1 joined=0 canon-removed=637 t=60.3s
 root round 2: gap=0.9761 el  free=3962  blocks=185 (list 158, options 2417, option cells 7852)  newly fixed=96 converted=0 joined=0 canon-removed=637 t=61.9s
 root round 3: gap=0.9602 el  free=3870  blocks=185 (list 158, options 2321, option cells 7506)  newly fixed=92 converted=0 joined=0 canon-removed=637 t=63.5s
+root round 4: gap=0.9484 el  free=3803  blocks=184 (list 158, options 4848, option cells 18512)  newly fixed=67 converted=1 joined=1 canon-removed=755 t=65.2s
+root round 5: gap=0.9378 el  free=3751  blocks=184 (list 158, options 2476, option cells 8168)  newly fixed=52 converted=0 joined=0 canon-removed=755 t=66.6s
+root round 6: gap=0.9279 el  free=3701  blocks=184 (list 158, options 2399, option cells 7880)  newly fixed=50 converted=0 joined=0 canon-removed=755 t=67.7s
+root round 7: gap=0.9188 el  free=3671  blocks=184 (list 158, options 2351, option cells 7702)  newly fixed=30 converted=0 joined=0 canon-removed=755 t=69.6s
+root round 8: gap=0.9100 el  free=3638  blocks=184 (list 158, options 2301, option cells 7514)  newly fixed=33 converted=0 joined=0 canon-removed=755 t=71.1s
+root round 9: gap=0.9015 el  free=3610  blocks=184 (list 158, options 2267, option cells 7394)  newly fixed=28 converted=0 joined=0 canon-removed=755 t=72.9s
+root round 10: gap=0.8937 el  free=3588  blocks=184 (list 158, options 2234, option cells 7272)  newly fixed=22 converted=0 joined=0 canon-removed=755 t=74.3s
+root round 11: gap=0.8860 el  free=3552  blocks=184 (list 158, options 2195, option cells 7135)  newly fixed=36 converted=0 joined=0 canon-removed=755 t=75.6s
+  [96s] nodes=114 closed=53 branched=60 maxdepth=13 passes=125468 done=1.875e-01
+  [116s] nodes=235 closed=115 branched=119 maxdepth=13 passes=216262 done=3.750e-01
+  [136s] nodes=363 closed=180 branched=183 maxdepth=17 passes=323520 done=4.648e-01
+# 2026-12-04T08:43:07Z /home/user/Egyptian-Fraction/a101877/fast/ef_b5 witness 10 22794 out=runs/n10/rr22794/work/t9 threads=1 slimit=60.0 rootiters=1500 fixfile=runs/n10/rr22794/fix/t9.fix
+resumed from runs/n10/rr22794/work/t9.ckpt: 4 open nodes, 363 nodes done, done fraction 0.464844

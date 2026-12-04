@@ -26,3 +26,12 @@ n10_N22794_run015,2,2026-12-04T08:08:23Z,2026-12-04T08:17:18Z,535.4,1840.3,0.3,0
 n10_N22794_run016,2,2026-12-04T08:22:42Z,2026-12-04T08:31:37Z,535.3,1586.0,0.6,0,./ef witness 10 22794 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22794
 gate_b5_gate1,2,2026-12-04T08:38:26Z,2026-12-04T08:39:04Z,38.1,29.6,2.6,0,tests/gates.sh ./ef_b5 ../../runs/gates/b5 1
 n10_N22794_run017,2,2026-12-04T08:31:38Z,2026-12-04T08:40:33Z,535.4,1336.5,0.5,0,./ef witness 10 22794 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22794
+gate_b5_split11,2,2026-12-04T08:38:26Z,2026-12-04T08:57:39Z,1153.2,828.4,138.9,0,python3 tests/split_test.py ./ef_b5 14 11 7
+gate_b5_diff71,2,2026-12-04T08:57:39Z,2026-12-04T08:58:03Z,23.8,1.7,5.8,0,python3 tests/differential.py ./ef_b5 3 71 6
+gate_b6_gate1,2,2026-12-04T09:04:58Z,2026-12-04T09:05:43Z,44.7,31.3,2.7,0,tests/gates.sh ./ef_b6 ../../runs/gates/b6 1
+n10_N22794_rr001,2,2026-12-04T08:40:49Z,2026-12-04T09:06:48Z,1559.4,4269.1,201.8,0,"runs/rr_driver.py run runs/n10/rr22794 (87 solver calls, see runs.csv there)"
+n10_N22794_rr002,2,2026-12-04T09:07:00Z,2026-12-04T09:15:41Z,520.7,1344.1,62.2,0,"runs/rr_driver.py run runs/n10/rr22794 (26 solver calls, see runs.csv there)"
+n10_N22794_rr003,2,2026-12-04T09:17:46Z,2026-12-04T09:26:49Z,543.3,1517.8,63.7,0,"runs/rr_driver.py run runs/n10/rr22794 (35 solver calls, see runs.csv there)"
+gate_b6_split21_relcache,2,2026-12-04T09:04:58Z,2026-12-04T09:37:39Z,1961.0,1980.1,29.0,0,python3 tests/split_test.py tests/ef_relcache.sh 10 21 7
+gate_b6_diff81_relcache,2,2026-12-04T09:37:39Z,2026-12-04T09:38:56Z,76.8,31.0,8.3,0,python3 tests/differential.py tests/ef_relcache.sh 3 81 6
+n10_N22794_rr004,2,2026-12-04T09:27:05Z,2026-12-04T09:54:24Z,1639.2,4685.5,183.5,0,"runs/rr_driver.py run runs/n10/rr22794 (152 solver calls, see runs.csv there)"

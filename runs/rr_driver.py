@@ -15,8 +15,8 @@ its result line and its CPU time; runs.csv has one row per solver call.  Every s
 and all state is written after each call, so the driver can be killed and restarted at any time.
 
 usage:
-  rr_driver.py init  DIR n K MAINPREFIX      (MAINPREFIX.model / .ckpt of the ordinary search are copied)
-  rr_driver.py run   DIR [budget=SEC] [workers=4] [slice=60] [rel=4] [cont=3] [ef=PATH] [rootiters=1500] [runid=ID] [phase=2]
+  rr_driver.py init  DIR n K MAINPREFIX      (MAINPREFIX.model / .ckpt of the ordinary search are copied; "-" = start from scratch)
+  rr_driver.py run   DIR [budget=SEC] [workers=4] [slice=60] [rel=4] [cont=3] [ef=PATH] [rootiters=1500] [relcache=FILE] [runid=ID] [phase=2]
   rr_driver.py status DIR
 """
 import sys, os, json, time, subprocess, threading, shutil, glob, datetime, csv, gzip
@@ -57,18 +57,21 @@ def cmd_init(d, n, K, mainprefix):
     os.makedirs(os.path.join(d, "logs"), exist_ok=True)
     if os.path.exists(os.path.join(d, "state.json")):
         sys.exit("state.json exists already -- refusing to re-initialise")
-    for ext in ("model", "ckpt"):
-        shutil.copyfile(f"{mainprefix}.{ext}", os.path.join(d, "work", f"t0.{ext}"))
-    import struct
-    with open(f"{mainprefix}.ckpt", "rb") as f:
-        hdr = f.read(64 + 24)
-    done0 = struct.unpack("<3d", hdr[64:88])[0]          # done fraction of the ordinary search (checkpoint header)
+    fresh = (mainprefix == "-")          # "-": no earlier search; task t0 is the whole instance, built by the first solver call
+    done0 = None
+    if not fresh:
+        for ext in ("model", "ckpt"):
+            shutil.copyfile(f"{mainprefix}.{ext}", os.path.join(d, "work", f"t0.{ext}"))
+        import struct
+        with open(f"{mainprefix}.ckpt", "rb") as f:
+            hdr = f.read(64 + 24)
+        done0 = struct.unpack("<3d", hdr[64:88])[0]          # done fraction of the ordinary search (checkpoint header)
     with open(os.path.join(d, "runs.csv"), "w", newline="") as f:
         csv.writer(f).writerow(["task", "end_utc", "wall_seconds", "user_cpu_seconds", "sys_cpu_seconds", "exit_status", "solver_args", "result"])
-    st = {"n": n, "K": K, "created": utc(), "main_prefix": os.path.relpath(mainprefix, d), "next_id": 1, "found": None,
+    st = {"n": n, "K": K, "created": utc(), "main_prefix": (None if fresh else os.path.relpath(mainprefix, d)), "next_id": 1, "found": None,
           "pending_dump": None, "invocations": 0,
           "tasks": {"t0": {"id": "t0", "parent": None, "fix": None, "absw": 1.0, "relw": 1.0, "level": 0, "depth": 0, "free": None,
-                           "status": "open", "runs": 0, "done": done0, "done_prev": done0, "moved": 0.0, "split_first": True,
+                           "status": "open", "runs": 0, "done": done0, "done_prev": done0, "moved": 0.0, "split_first": not fresh,
                            "result": "", "cpu": 0.0, "wall": 0.0, "children": []}}}
     save_state(d, st)
     print("initialised", d)
@@ -78,6 +81,7 @@ class Driver:
         self.d = d
         self.st = load_state(d)
         self.lock = threading.Lock()
+        self.dump_lock = threading.Lock()      # one dump at a time (keeps the crash-recovery protocol simple)
         self.stop = False
         self.reason = ""
         self.budget = float(opts.get("budget", 480))
@@ -87,6 +91,7 @@ class Driver:
         self.cont = float(opts.get("cont", 3))
         self.rootiters = int(opts.get("rootiters", 1500))
         self.ef = opts.get("ef", os.path.join(ROOT, "a101877", "fast", "ef"))
+        self.relcache = opts.get("relcache", "")       # relation cache of the instance (solver option relcache=)
         self.t0 = time.time()
         self.cpu_user = 0.0
         self.cpu_sys = 0.0
@@ -135,7 +140,7 @@ class Driver:
             self.cpu_user += ru.ru_utime; self.cpu_sys += ru.ru_stime; self.calls += 1
             with open(os.path.join(self.d, "runs.csv"), "a", newline="") as f:
                 csv.writer(f).writerow([tid, utc(), f"{wall:.1f}", f"{ru.ru_utime:.1f}", f"{ru.ru_stime:.1f}", p.returncode,
-                                        " ".join(a for a in args if not a.startswith("out=")), out.strip()[:200].split(" S=")[0]])
+                                        os.path.basename(self.ef) + " " + " ".join(a for a in args if not a.startswith("out=")), out.strip()[:200].split(" S=")[0]])
         return out, p.returncode, ru.ru_utime, ru.ru_stime, wall
 
     def pick(self):
@@ -158,6 +163,10 @@ class Driver:
     # ---------------------------------------------------------------- one task step
     def split(self, tid):
         """hand the heavy open nodes of task tid to new tasks; returns (number of children, remaining open nodes)"""
+        with self.dump_lock:
+            return self._split(tid)
+
+    def _split(self, tid):
         st = self.st; t = st["tasks"][tid]
         pre = self.prefix(tid); tmpd = os.path.join(self.d, "fix", "tmp_" + tid)
         with self.lock:
@@ -206,7 +215,7 @@ class Driver:
         self.say(f"{tid} split: {len(kids)} sub-tasks ({kids[0] if kids else '-'}..), {remaining} open nodes kept, moved weight {moved:.4g}")
         return len(kids), remaining
 
-    def step(self, tid):
+    def step(self, tid, threads=1):
         st = self.st; t = st["tasks"][tid]; pre = self.prefix(tid)
         if t.get("split_first"):
             with self.lock:
@@ -217,9 +226,13 @@ class Driver:
             if r is None and not self.stop:
                 with self.lock: t["split_first"] = True
             return
-        args = [f"out={pre}", "threads=1", f"slimit={self.slice}", f"rootiters={self.rootiters}"]
+        args = [f"out={pre}", f"threads={threads}", f"slimit={self.slice}"]
+        if t["fix"]:
+            args.append(f"rootiters={self.rootiters}")      # sub-problems; the whole instance (t0 from scratch) keeps the solver default
         if t["fix"]:
             args.append("fixfile=" + os.path.join(self.d, t["fix"]))
+        if self.relcache:
+            args.append("relcache=" + self.relcache)
         out, rc, u, s, w = self.call(tid, args, tid + ".log")
         res = out.strip().splitlines()[-1] if out.strip() else ""
         with self.lock:
@@ -292,6 +305,25 @@ class Driver:
     def run(self, runid, phase):
         s0 = utc()
         self.st["invocations"] += 1
+        if self.relcache and not os.path.exists(self.relcache):
+            # the relation cache is written by the first solver call that builds a model: do that call alone, with all threads
+            first = None
+            for t in sorted(self.st["tasks"].values(), key=lambda t: -int(t["id"][1:])):
+                if t["status"] == "open" and not t.get("split_first") and not os.path.exists(self.prefix(t["id"]) + ".model"):
+                    first = t; break
+            if first is None:      # only t0 (or tasks with a model) are open: split t0 first, then retry
+                for t in self.st["tasks"].values():
+                    if t["status"] == "open" and t.get("split_first"):
+                        t["status"] = "running"; self.step(t["id"]); t["status"] = "open" if t["status"] == "running" else t["status"]
+                for t in sorted(self.st["tasks"].values(), key=lambda t: -int(t["id"][1:])):
+                    if t["status"] == "open" and not os.path.exists(self.prefix(t["id"]) + ".model"):
+                        first = t; break
+            if first is not None:
+                self.say(f"building the relation cache {self.relcache} with task {first['id']} ({self.workers} threads)")
+                first["status"] = "running"; save_state(self.d, self.st)
+                self.step(first["id"], threads=self.workers)
+                if first["status"] == "running": first["status"] = "open"
+                save_state(self.d, self.st)
         th = [threading.Thread(target=self.worker) for _ in range(self.workers)]
         for x in th: x.start()
         for x in th: x.join()

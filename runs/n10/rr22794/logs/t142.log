@@ -1,0 +1,16 @@
+# 2026-12-04T09:43:53Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22794 out=runs/n10/rr22794/work/t142 threads=1 slimit=60.0 rootiters=1500 fixfile=runs/n10/rr22794/fix/t142.fix relcache=/home/user/Egyptian-Fraction/runs/n10/rr22794/relations.bin
+fixfile runs/n10/rr22794/fix/t142.fix: 13862 fixings
+target=10 K=22794 mode=witness |U|=17219 blocks=299 slots=48272 Dhi=18145471773315 (1469.430/K)
+phase A rep 0: LB-Dhi=-2441008011 newly fixed=2395 t=9.9s
+phase A rep 1: LB-Dhi=-2313864487 newly fixed=27 t=12.0s
+phase A rep 2: LB-Dhi=-2275353011 newly fixed=28 t=14.2s
+dominance: relations 1->2: 3, 1->3: 0, 2->2: 63; clauses over free elements: 64 (152 literals) t=0.1s
+root round 0: gap=0.1758 el  free=876  blocks=107 (list 98, options 1170, option cells 8085)  newly fixed=30 converted=116 joined=18 canon-removed=5 t=14.5s
+root round 1: gap=0.1671 el  free=740  blocks=90 (list 81, options 761, option cells 5427)  newly fixed=136 converted=0 joined=17 canon-removed=5 t=14.7s
+root round 2: gap=0.1629 el  free=724  blocks=82 (list 73, options 685, option cells 5464)  newly fixed=16 converted=0 joined=8 canon-removed=5 t=14.9s
+root round 3: gap=0.1545 el  free=690  blocks=76 (list 67, options 657, option cells 5773)  newly fixed=34 converted=0 joined=6 canon-removed=5 t=15.1s
+root round 4: gap=0.1416 el  free=636  blocks=70 (list 61, options 607, option cells 5973)  newly fixed=54 converted=0 joined=6 canon-removed=5 t=15.2s
+root round 5: gap=0.1323 el  free=599  blocks=68 (list 59, options 537, option cells 5301)  newly fixed=37 converted=0 joined=2 canon-removed=5 t=15.4s
+root round 6: gap=0.1300 el  free=585  blocks=67 (list 58, options 525, option cells 5392)  newly fixed=14 converted=0 joined=1 canon-removed=5 t=15.5s
+root round 7: gap=0.1238 el  free=562  blocks=67 (list 58, options 501, option cells 5098)  newly fixed=23 converted=0 joined=0 canon-removed=5 t=15.7s
+root round 8: gap=0.1231 el  free=562  blocks=67 (list 58, options 501, option cells 5098)  newly fixed=0 converted=0 joined=0 canon-removed=5 t=15.8s

@@ -27,6 +27,7 @@
 #include <condition_variable>
 #include <sys/resource.h>
 #include <sys/time.h>
+#include <unistd.h>
 
 static int THREADS=4;
 static double TLIMIT=1e18;
@@ -571,11 +572,25 @@ static int maxExactDiff(){ double lk=std::log2((double)K); int sd=1; while((sd+1
 // P may only use elements that are free or fixed into E, Q elements that are free or fixed out of E (and not K
 // in witness mode).  Every relation is verified with exact integer arithmetic before it is used.
 static bool clauseEmpty=false; static size_t relCount[3]={0,0,0};
-static void genClauses(const std::vector<signed char>& fixA){
-    std::vector<int> PI, QO;
-    for(int x=2;x<=K;++x){ if(!adm[x]||slots[x].empty()) continue; if(fixA[x]>=0) PI.push_back(x); if(fixA[x]<=0 && !(needK && x==K)) QO.push_back(x); }
+struct Rel { int np; int x[4]; };
+static std::string RELCACHE="";   // relcache=FILE: the exchange relations of the instance (independent of any fixings) are computed once and re-used
+static u64 admHash(){ u64 h=1469598103934665603ULL; for(int x=1;x<=K;++x){ h^=(u64)(adm[x]? x:0)+(needK? 0x9e3779b97f4a7c15ULL:0); h*=1099511628211ULL; } return h; }
+static bool loadRels(const std::string& fn,std::vector<Rel>& rels){
+    FILE* f=fopen(fn.c_str(),"rb"); if(!f) return false;
+    u64 h[4]; if(fread(h,8,4,f)!=4 || h[0]!=0x4546524CULL || h[1]!=(u64)K || h[2]!=admHash()){ fprintf(stderr,"relation cache %s does not match this instance -- refusing\n",fn.c_str()); exit(3); }
+    rels.resize(h[3]); bool ok= h[3]==0 || fread(rels.data(),sizeof(Rel),h[3],f)==h[3]; fclose(f);
+    if(!ok){ fprintf(stderr,"relation cache %s is truncated -- refusing\n",fn.c_str()); exit(3); }
+    return true;
+}
+static void saveRels(const std::string& fn,const std::vector<Rel>& rels){
+    char tmp[600]; snprintf(tmp,sizeof tmp,"%s.tmp%d",fn.c_str(),(int)getpid()); FILE* f=fopen(tmp,"wb"); if(!f){ fprintf(stderr,"cannot write %s\n",tmp); exit(3); }
+    u64 h[4]={0x4546524CULL,(u64)K,admHash(),(u64)rels.size()}; fwrite(h,8,4,f); if(!rels.empty()) fwrite(rels.data(),sizeof(Rel),rels.size(),f);
+    if(fclose(f)!=0){ fprintf(stderr,"write error on %s\n",tmp); exit(3); } rename(tmp,fn.c_str());
+}
+// All exchange relations 1/a = 1/c+1/d, 1/a = 1/b+1/c+1/d, 1/a+1/b = 1/c+1/d (c+d < a+b) with the left side in PI and the
+// right side in QO; every relation is verified in exact integer arithmetic (the hash is only a prefilter).
+static void findRelations(const std::vector<int>& PI,const std::vector<int>& QO,std::vector<Rel>& rels){
     const int NBK=16; const u64 p=HP[0]; const std::vector<u64>& iv=hinv[0];
-    struct Rel { int np; int x[4]; };
     std::vector<std::vector<Rel>> found(NBK);
     #pragma omp parallel for schedule(dynamic,1) num_threads(THREADS)
     for(int bk=0;bk<NBK;++bk){
@@ -601,6 +616,28 @@ static void genClauses(const std::vector<signed char>& fixA){
             if(range(s,lo,hi)) for(size_t t=lo;t<hi;++t){ int c=SQ[t].c,d=SQ[t].d; if(c==a||c==b||d==a||d==b) continue; if(c+d>=a+b) continue;
                 if((u128)(a+b)*c*d==(u128)(c+d)*a*b) out.push_back({2,{a,b,c,d}}); } } }
     }
+    rels.clear(); for(auto& v: found) rels.insert(rels.end(),v.begin(),v.end());
+}
+static void genClauses(const std::vector<signed char>& fixA){
+    // Without a cache: relations with left side among the elements that may be in E (fixA >= 0) and right side among those that
+    // may be outside (fixA <= 0).  With relcache=: the relations over all candidates are computed once (or loaded) and then
+    // filtered by exactly the same condition, which gives the same set of relations.  K is never put into E in mode witness.
+    std::vector<Rel> rels;
+    if(RELCACHE.empty()){
+        std::vector<int> PI, QO;
+        for(int x=2;x<=K;++x){ if(!adm[x]||slots[x].empty()) continue; if(fixA[x]>=0) PI.push_back(x); if(fixA[x]<=0 && !(needK && x==K)) QO.push_back(x); }
+        findRelations(PI,QO,rels);
+    } else {
+        std::vector<Rel> all;
+        if(!loadRels(RELCACHE,all)){
+            std::vector<int> PI, QO;
+            for(int x=2;x<=K;++x){ if(!adm[x]||slots[x].empty()) continue; if(!(needK && x==K)) PI.push_back(x); if(!(needK && x==K)) QO.push_back(x); }
+            findRelations(PI,QO,all); saveRels(RELCACHE,all);
+            if(VERBOSE) fprintf(stderr,"relation cache %s written: %zu relations over %zu candidates\n",RELCACHE.c_str(),all.size(),PI.size());
+        }
+        for(auto& r: all){ bool ok=true; for(int i=0;i<4 && ok;++i){ int x=r.x[i]; if(!x) continue; if(i<r.np){ if(fixA[x]<0) ok=false; } else { if(fixA[x]>0) ok=false; } } if(ok) rels.push_back(r); }
+    }
+    std::vector<std::vector<Rel>> found(1); found[0].swap(rels);
     std::vector<std::vector<int>> cls;
     for(auto& v: found) for(auto& r: v){
         relCount[ r.np==2? 2 : (r.x[3]? 1:0) ]++;
@@ -919,6 +956,7 @@ int main(int argc,char** argv){
         else if(a.rfind("nodelimit=",0)==0) NODELIMIT=strtoull(a.c_str()+10,0,10);
         else if(a.rfind("slimit=",0)==0) SLIMIT=atof(a.c_str()+7);
         else if(a.rfind("dumprel=",0)==0) DUMPREL=atoi(a.c_str()+8);
+        else if(a.rfind("relcache=",0)==0) RELCACHE=a.substr(9);
         else if(a.rfind("fixfile=",0)==0) FIXFILE=a.substr(8);
         else if(a.rfind("dumpfix=",0)==0) DUMPFIX=a.substr(8);
         else if(a.rfind("nocanon=",0)==0) NOCANON=atoi(a.c_str()+8);

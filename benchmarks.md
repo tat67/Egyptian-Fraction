@@ -70,3 +70,26 @@ Root gaps of the remaining candidates for n = 10 (after root tightening):
 Decision (recorded in NOTES.md): run Phase 2 in increasing order of N with time-boxed, checkpointed
 attempts; report every N as "infeasible (proof run)", "feasible (witness)" or "undecided", and
 report the resulting rigorous bounds if the exact value cannot be reached.
+
+## 4. Engine progress during Phase 2 (all changes exact and re-gated; NOTES.md §6, §7)
+
+Measured on N = 22794 (the hard instance), 4 cores.
+
+| step | measurement | effect |
+|---|---|---|
+| per-node effort 60/25/4 → 200/80/16 passes | one 9-min chunk: done fraction 5.7e-2 → 1.26e-1 instead of ≈ +1e-2 | ≥ 4× less total work |
+| incremental evaluation + level-profile DP cache (`incr=2`) | 8 fixed test subtrees, identical trees node for node | 2.25× faster passes |
+| deflected subgradient (`cfm=1`, γ = 1.5, target = budget) | same 8 subtrees: 100535 passes instead of 259274 | 2.6× less work |
+| all three together | N = 22793 (proof): 251 nodes → 22 nodes; a(9) = 8498 witness: 6133 → 102 nodes | – |
+| re-rooting of open nodes (`runs/rr_driver.py`) | a depth-3 open node of weight 1/8: in-tree ≈ 30 min extrapolated (3.5 % in 60 s) → closed in 111 cpu-s as a new root problem | ≥ 15× on that node |
+| relation cache (`relcache=`) | dominance relations per sub-problem: 12–43 s → < 0.1 s (computed once: 130 s) | sub-problem overhead 36–70 cpu-s → 13–45 cpu-s |
+
+Progress on N = 22794 ("done" = weight of the closed part of the search tree, root = 1):
+
+| time (UTC) | method | done | cpu-hours used on this N |
+|---|---|---|---|
+| 05:35–06:40 | in-tree search, original settings | 0.057 | ≈ 3.6 |
+| 06:40–08:40 | in-tree search, improved engine (chunks 009–017) | 0.2245 | 7.35 |
+| 08:41–09:07 | re-rooting driver (first 26 min, 74 tasks, 41 closed) | 0.533 | + 1.24 |
+
+(The weight measure is very uneven: the shallow siblings carry most of the weight but little of the work.)
