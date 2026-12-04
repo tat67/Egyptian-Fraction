@@ -1,1 +1,67 @@
 2026-12-04T11:38:42Z building the relation cache /home/user/Egyptian-Fraction/runs/n10/rr22795/relations.bin with task t0 (4 threads)
+2026-12-04T11:44:00Z t0 split: 20 sub-tasks (t1..), 73 open nodes kept, moved weight 0.9688
+2026-12-04T11:46:28Z t18 split: 5 sub-tasks (t21..), 20 open nodes kept, moved weight 0.9688
+2026-12-04T11:46:32Z t17 split: 5 sub-tasks (t26..), 7 open nodes kept, moved weight 0.9688
+2026-12-04T11:46:38Z t19 split: 5 sub-tasks (t31..), 9 open nodes kept, moved weight 0.9688
+2026-12-04T11:46:45Z t20 split: 5 sub-tasks (t36..), 18 open nodes kept, moved weight 0.9688
+2026-12-04T11:48:56Z t25 split: 5 sub-tasks (t41..), 5 open nodes kept, moved weight 0.9688
+2026-12-04T11:49:02Z t30 split: 5 sub-tasks (t46..), 10 open nodes kept, moved weight 0.9688
+2026-12-04T11:49:08Z t35 split: 5 sub-tasks (t51..), 9 open nodes kept, moved weight 0.9688
+2026-12-04T11:49:25Z t40 split: 5 sub-tasks (t56..), 21 open nodes kept, moved weight 0.9688
+2026-12-04T11:50:58Z t45 split: 5 sub-tasks (t61..), 9 open nodes kept, moved weight 0.9688
+2026-12-04T11:51:19Z t50 split: 5 sub-tasks (t66..), 9 open nodes kept, moved weight 0.9688
+2026-12-04T11:51:39Z t55 split: 5 sub-tasks (t71..), 18 open nodes kept, moved weight 0.9688
+2026-12-04T11:52:03Z t60 split: 5 sub-tasks (t76..), 17 open nodes kept, moved weight 0.9688
+2026-12-04T11:53:28Z t70 split: 4 sub-tasks (t81..), 3 open nodes kept, moved weight 0.8438
+2026-12-04T11:53:35Z t65 split: 5 sub-tasks (t85..), 4 open nodes kept, moved weight 0.9688
+2026-12-04T11:54:12Z t75 split: 5 sub-tasks (t90..), 15 open nodes kept, moved weight 0.9688
+2026-12-04T11:54:36Z t80 split: 5 sub-tasks (t95..), 9 open nodes kept, moved weight 0.9688
+2026-12-04T11:55:51Z t84 split: 5 sub-tasks (t100..), 4 open nodes kept, moved weight 0.9688
+2026-12-04T11:56:05Z t89 split: 5 sub-tasks (t105..), 12 open nodes kept, moved weight 0.9688
+2026-12-04T11:56:49Z t94 split: 5 sub-tasks (t110..), 16 open nodes kept, moved weight 0.9688
+2026-12-04T11:57:22Z t99 split: 5 sub-tasks (t115..), 18 open nodes kept, moved weight 0.9688
+2026-12-04T11:57:57Z t104 continues in-tree (done 0.000 -> 0.438, open nodes 2)
+2026-12-04T11:58:38Z t109 split: 5 sub-tasks (t120..), 8 open nodes kept, moved weight 0.9688
+2026-12-04T11:59:24Z t114 split: 5 sub-tasks (t125..), 6 open nodes kept, moved weight 0.9688
+2026-12-04T12:00:02Z t119 split: 5 sub-tasks (t130..), 14 open nodes kept, moved weight 0.9688
+2026-12-04T12:00:40Z t118 split: 5 sub-tasks (t135..), 17 open nodes kept, moved weight 0.9688
+2026-12-04T12:01:03Z t124 split: 4 sub-tasks (t140..), 7 open nodes kept, moved weight 0.9375
+2026-12-04T12:01:40Z t129 split: 5 sub-tasks (t144..), 3 open nodes kept, moved weight 0.9688
+2026-12-04T12:02:18Z t134 split: 4 sub-tasks (t149..), 8 open nodes kept, moved weight 0.9375
+2026-12-04T12:03:02Z t139 split: 5 sub-tasks (t153..), 15 open nodes kept, moved weight 0.9688
+2026-12-04T12:03:19Z t143 split: 3 sub-tasks (t158..), 4 open nodes kept, moved weight 0.875
+2026-12-04T12:03:58Z t148 split: 3 sub-tasks (t161..), 2 open nodes kept, moved weight 0.875
+2026-12-04T12:04:46Z t152 split: 4 sub-tasks (t164..), 3 open nodes kept, moved weight 0.9375
+2026-12-04T12:05:24Z t157 split: 5 sub-tasks (t168..), 15 open nodes kept, moved weight 0.9688
+2026-12-04T12:05:37Z t160 split: 4 sub-tasks (t173..), 8 open nodes kept, moved weight 0.9375
+2026-12-04T12:06:15Z t163 split: 5 sub-tasks (t177..), 8 open nodes kept, moved weight 0.9688
+2026-12-04T12:06:33Z t176 closed (w=0.000244 lvl=10 free=3524 cpu=19s): NONE (all nodes closed) nodes=24 branched=15 maxdepth=6 passes=48810 cpu=18.6 wall=56.1 | open=181 closed=1 done=0.005663
+2026-12-04T12:07:07Z t167 split: 5 sub-tasks (t182..), 7 open nodes kept, moved weight 0.9688
+2026-12-04T12:07:57Z t172 split: 5 sub-tasks (t187..), 10 open nodes kept, moved weight 0.9688
+2026-12-04T12:08:09Z t180 closed (w=0.000122 lvl=10 free=4357 cpu=32s): NONE (all nodes closed) nodes=128 branched=65 maxdepth=12 passes=118361 cpu=32.2 wall=96.6 | open=190 closed=2 done=0.005789
+2026-12-04T12:08:35Z t181 split: 5 sub-tasks (t192..), 4 open nodes kept, moved weight 0.9688
+2026-12-04T12:09:31Z t186 split: 5 sub-tasks (t197..), 13 open nodes kept, moved weight 0.9688
+2026-12-04T12:10:29Z t191 split: 5 sub-tasks (t202..), 12 open nodes kept, moved weight 0.9688
+2026-12-04T12:10:37Z t190 continues in-tree (done 0.000 -> 0.313, open nodes 12)
+2026-12-04T12:10:49Z t196 split: 4 sub-tasks (t207..), 2 open nodes kept, moved weight 0.9062
+2026-12-04T12:11:10Z t210 closed (w=6.1e-05 lvl=12 free=3010 cpu=8s): NONE (closed by the root Lagrangian bound) nodes=1 | open=208 closed=3 done=0.005880
+2026-12-04T12:11:53Z t209 closed (w=3.05e-05 lvl=12 free=3076 cpu=24s): NONE (all nodes closed) nodes=87 branched=49 maxdepth=12 passes=84644 cpu=23.6 wall=43.0 | open=207 closed=4 done=0.005914
+2026-12-04T12:11:54Z t201 split: 4 sub-tasks (t211..), 2 open nodes kept, moved weight 0.9375
+2026-12-04T12:12:35Z t206 split: 5 sub-tasks (t215..), 20 open nodes kept, moved weight 0.9688
+2026-12-04T12:12:39Z t205 split: 5 sub-tasks (t220..), 11 open nodes kept, moved weight 0.9688
+2026-12-04T12:12:50Z t214 closed (w=6.1e-05 lvl=12 free=3834 cpu=28s): NONE (all nodes closed) nodes=98 branched=54 maxdepth=12 passes=99144 cpu=27.8 wall=55.4 | open=220 closed=5 done=0.005975
+2026-12-04T12:13:18Z t208 closed (w=1.53e-05 lvl=12 free=3065 cpu=43s): NONE (all nodes closed) nodes=260 branched=139 maxdepth=14 passes=222902 cpu=43.2 wall=85. | open=219 closed=6 done=0.005990
+2026-12-04T12:14:28Z t219 split: 5 sub-tasks (t225..), 7 open nodes kept, moved weight 0.9688
+2026-12-04T12:14:36Z t224 split: 5 sub-tasks (t230..), 7 open nodes kept, moved weight 0.9688
+2026-12-04T12:14:50Z t223 split: 4 sub-tasks (t235..), 3 open nodes kept, moved weight 0.9062
+2026-12-04T12:15:04Z t222 continues in-tree (done 0.000 -> 0.254, open nodes 9)
+2026-12-04T12:15:47Z t237 closed (w=1.91e-06 lvl=13 free=3585 cpu=14s): NONE (all nodes closed) nodes=39 branched=23 maxdepth=7 passes=41107 cpu=14.2 wall=43.2 | open=232 closed=7 done=0.005994
+2026-12-04T12:16:40Z t234 continues in-tree (done 0.000 -> 0.455, open nodes 5)
+2026-12-04T12:16:51Z t229 split: 3 sub-tasks (t239..), 2 open nodes kept, moved weight 0.8125
+2026-12-04T12:17:06Z t238 split: 4 sub-tasks (t242..), 0 open nodes kept, moved weight 0.8125
+2026-12-04T12:17:31Z t235 closed (w=2.38e-07 lvl=13 free=2264 cpu=17s): NONE (all nodes closed) nodes=32 branched=17 maxdepth=6 passes=50303 cpu=16.7 wall=50.7 | open=237 closed=9 done=0.006001
+2026-12-04T12:17:45Z t236 continues in-tree (done 0.000 -> 0.352, open nodes 5)
+2026-12-04T12:18:24Z t243 closed (w=1.19e-07 lvl=14 free=1730 cpu=13s): NONE (all nodes closed) nodes=8 branched=6 maxdepth=4 passes=35288 cpu=12.8 wall=39.3 | open=236 closed=10 done=0.006002
+2026-12-04T12:18:49Z t242 closed (w=1.19e-07 lvl=14 free=1695 cpu=11s): NONE (all nodes closed) nodes=2 branched=1 maxdepth=1 passes=25446 cpu=10.9 wall=25.0 | open=235 closed=11 done=0.006002
+2026-12-04T12:19:05Z t241 split: 5 sub-tasks (t246..), 3 open nodes kept, moved weight 0.9688
+2026-12-04T12:19:07Z t245 continues in-tree (done 0.000 -> 0.453, open nodes 4)

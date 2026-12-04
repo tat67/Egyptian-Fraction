@@ -16,7 +16,7 @@ and all state is written after each call, so the driver can be killed and restar
 
 usage:
   rr_driver.py init  DIR n K MAINPREFIX      (MAINPREFIX.model / .ckpt of the ordinary search are copied; "-" = start from scratch)
-  rr_driver.py run   DIR [budget=SEC] [workers=4] [slice=60] [rel=4] [cont=3] [ef=PATH] [rootiters=1500] [relcache=FILE] [runid=ID] [phase=2]
+  rr_driver.py run   DIR [budget=SEC] [workers=4] [slice=60] [rel=4] [cont=3] [ef=PATH] [rootiters=1500] [relcache=FILE] [order=dive|newest] [runid=ID] [phase=2]
   rr_driver.py status DIR
 """
 import sys, os, json, time, subprocess, threading, shutil, glob, datetime, csv, gzip
@@ -93,6 +93,7 @@ class Driver:
         self.cont = float(opts.get("cont", 3))
         self.rootiters = int(opts.get("rootiters", 1500))
         self.ef = opts.get("ef", os.path.join(ROOT, "a101877", "fast", "ef"))
+        self.order = opts.get("order", "dive")          # task order: "dive" (global depth-first) or "newest"
         self.relcache = opts.get("relcache", "")       # relation cache of the instance (solver option relcache=)
         self.t0 = time.time()
         self.cpu_user = 0.0
@@ -145,14 +146,30 @@ class Driver:
                                         os.path.basename(self.ef) + " " + " ".join(a for a in args if not a.startswith("out=")), out.strip()[:200].split(" S=")[0]])
         return out, p.returncode, ru.ru_utime, ru.ru_stime, wall
 
+    def gdepth(self, t):
+        """depth of the task's root node in the global search tree (sum of the node depths along the ancestry)"""
+        T = self.st["tasks"]; g = 0
+        while t is not None:
+            g += t["depth"]; t = T[t["parent"]] if t["parent"] else None
+        return g
+
     def pick(self):
-        st = self.st
-        cand = [t for t in st["tasks"].values() if t["status"] == "open"]
+        st = self.st; T = st["tasks"]
+        cand = [t for t in T.values() if t["status"] == "open"]
         if not cand:
             return None
-        # most recently created first (depth-first over the task tree)
-        cand.sort(key=lambda t: int(t["id"][1:]))
-        return cand[-1]
+        if self.order == "newest":
+            # most recently created first (depth-first over the task tree)
+            cand.sort(key=lambda t: int(t["id"][1:]))
+            return cand[-1]
+        # "dive": global depth-first order.  A task that has handed over its shallow nodes continues below them, so its
+        # position is the depth of its deepest child + 1; a fresh task sits at the depth of its root node.  The deepest
+        # position is served first: the search follows the preferred dive and backs up gradually (best for finding
+        # a witness; for a proof the order is irrelevant).
+        def key(t):
+            below = max((T[c]["depth"] for c in t["children"]), default=-1) + 1
+            return (self.gdepth(t) + below, int(t["id"][1:]))
+        return max(cand, key=key)
 
     def fail(self, tid, msg):
         with self.lock:

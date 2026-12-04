@@ -39,3 +39,10 @@ n11_N60591_rr001,2-n11,2026-12-04T09:37:45Z,2026-12-04T10:19:05Z,2479.8,2412.8,4
 n10_N22794_rr005,2,2026-12-04T09:54:39Z,2026-12-04T10:50:30Z,3351.2,9260.5,365.9,0,"runs/rr_driver.py run runs/n10/rr22794 (301 solver calls, see runs.csv there)"
 n11_N60592_rr001,2-n11,2026-12-04T10:40:19Z,2026-12-04T11:36:49Z,3390.0,5350.8,171.3,0,"runs/rr_driver.py run runs/n11/rr60592 (37 solver calls, see runs.csv there)"
 n10_N22794_rr006,2,2026-12-04T10:50:32Z,2026-12-04T11:38:31Z,2879.1,4530.2,193.0,0,"runs/rr_driver.py run runs/n10/rr22794 (209 solver calls, see runs.csv there)"
+n11_N60639_run001,2-n11,2026-12-04T11:44:12Z,2026-12-04T11:53:10Z,537.2,682.1,8.9,0,./ef witness 11 60639 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n11/N60639 nodom=1
+n11_N60639_run002,2-n11,2026-12-04T11:53:10Z,2026-12-04T12:02:08Z,537.7,732.5,1.5,0,./ef witness 11 60639 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n11/N60639 nodom=1
+n11_N60639_run003,2-n11,2026-12-04T12:02:08Z,2026-12-04T12:11:05Z,536.9,706.2,1.8,0,./ef witness 11 60639 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n11/N60639 nodom=1
+rr22795_reconcile_2026-12-04T12:19:32Z,2,2026-12-04T11:43:57Z,2026-12-04T12:19:23Z,0.0,3145.5,200.4,0,runs/rr_driver.py run runs/n10/rr22795 (correction row: solver calls of invocations that were stopped before writing their row; see runs.csv there)
+rr60592_reconcile_2026-12-04T12:19:32Z,2-n11,2026-12-04T11:01:49Z,2026-12-04T11:41:12Z,0.0,164.2,4.5,0,runs/rr_driver.py run runs/n11/rr60592 (correction row: solver calls of invocations that were stopped before writing their row; see runs.csv there)
+n11_N60639_run004,2-n11,2026-12-04T12:11:06Z,2026-12-04T12:20:02Z,536.4,874.9,2.2,0,./ef witness 11 60639 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n11/N60639 nodom=1
+n11_N60639_run005,2-n11,2026-12-04T12:20:04Z,2026-12-04T12:29:00Z,536.4,1048.1,3.4,0,./ef witness 11 60639 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n11/N60639 nodom=1

@@ -1,0 +1,17 @@
+# 2026-12-04T11:48:56Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22795 out=runs/n10/rr22795/work/t45 threads=1 slimit=60.0 rootiters=1500 fixfile=runs/n10/rr22795/fix/t45.fix relcache=/home/user/Egyptian-Fraction/runs/n10/rr22795/relations.bin
+fixfile runs/n10/rr22795/fix/t45.fix: 9095 fixings
+target=10 K=22795 mode=witness |U|=17220 blocks=299 slots=48275 Dhi=18157819874948 (1470.495/K)
+phase A rep 0: LB-Dhi=-23998965066 newly fixed=21 t=20.5s
+phase A rep 1: LB-Dhi=-23711154588 newly fixed=19 t=24.3s
+phase A rep 2: LB-Dhi=-23650514126 newly fixed=10 t=28.8s
+dominance: relations 1->2: 440, 1->3: 13, 2->2: 65793; clauses over free elements: 66199 (258826 literals) t=0.2s
+root round 0: gap=1.8979 el  free=8053  blocks=197 (list 141, options 21619, option cells 99702)  newly fixed=21 converted=141 joined=0 canon-removed=1868 t=34.0s
+root round 1: gap=1.8856 el  free=7953  blocks=197 (list 142, options 6360, option cells 27480)  newly fixed=100 converted=1 joined=0 canon-removed=1868 t=38.2s
+root round 2: gap=1.8791 el  free=7902  blocks=197 (list 142, options 3340, option cells 12803)  newly fixed=51 converted=0 joined=0 canon-removed=1868 t=42.2s
+root round 3: gap=1.8742 el  free=7891  blocks=197 (list 142, options 3323, option cells 12728)  newly fixed=11 converted=0 joined=0 canon-removed=1868 t=45.8s
+root round 4: gap=1.8711 el  free=7886  blocks=197 (list 142, options 3312, option cells 12688)  newly fixed=5 converted=0 joined=0 canon-removed=1868 t=49.1s
+root round 5: gap=1.8685 el  free=7877  blocks=197 (list 142, options 3301, option cells 12641)  newly fixed=9 converted=0 joined=0 canon-removed=1868 t=52.3s
+root round 6: gap=1.8673 el  free=7877  blocks=197 (list 142, options 3299, option cells 12633)  newly fixed=0 converted=0 joined=0 canon-removed=1868 t=54.4s
+  [75s] nodes=20 closed=2 branched=17 maxdepth=17 passes=28973 done=1.526e-05
+  [95s] nodes=41 closed=13 branched=27 maxdepth=18 passes=47848 done=1.526e-04
+# 2026-12-04T11:50:51Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22795 out=runs/n10/rr22795/work/t45 dumpfix=runs/n10/rr22795/fix/tmp_t45 dumprel=4 threads=1 quiet=1

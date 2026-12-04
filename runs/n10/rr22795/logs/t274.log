@@ -1,0 +1,4 @@
+# 2026-12-04T12:29:50Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22795 out=runs/n10/rr22795/work/t274 threads=1 slimit=60.0 rootiters=1500 fixfile=runs/n10/rr22795/fix/t274.fix relcache=/home/user/Egyptian-Fraction/runs/n10/rr22795/relations.bin
+fixfile runs/n10/rr22795/fix/t274.fix: 14186 fixings
+target=10 K=22795 mode=witness |U|=17220 blocks=299 slots=48275 Dhi=18157819874948 (1470.495/K)
+phase A rep 0: LB-Dhi=-8812673205 newly fixed=278 t=13.5s

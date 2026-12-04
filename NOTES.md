@@ -442,3 +442,43 @@ mismatch; the remainder of the b6 gates was still running at that moment (result
 * **Driver policy benchmark** (recorded sub-problem t194 of the 22794 ledger, 2 workers):
   slice 60 s: 795 cpu-s (14 tasks); slice 20 s: 1186 cpu-s (41 tasks).  Short slices create too many
   sub-problems; 60 s is kept (results for other settings: benchmarks.md).
+* **What the gap scaling means for N = 22795 and N = 60592** (decision, 11:45Z–12:20Z).  Measured
+  cost of a complete proof: 22793 (root gap 0.54): seconds; 22794 (gap 1.68): 14.8 cpu-hours;
+  60591 (gap 0.89): 0.68 cpu-h.  The 22794 ledger shows about one order of magnitude of work per
+  +0.35–0.4 of gap.  N = 22795 has root gap 2.91 (sub-roots at re-rooting levels 1–4: ≈ 2.1, 1.9,
+  1.9, 1.7) and N = 60592 has gap 2.09 with 23630 free elements at ≈ 3× the cost per pass.  An
+  infeasibility proof for either one would take hundreds to thousands of cpu-hours on this
+  4-core machine; it cannot be finished inside this job.  Only a *witness* can settle these N
+  quickly.  Consequences:
+  1. The searches at 22795 and 60592 are **time-boxed**.  They are complete searches that are
+     stopped before the end, so their outcome is "undecided" unless a witness appears; nothing
+     is claimed from them.
+  2. After the time box, the remaining budget goes to **witness searches at the next candidates**
+     (22796, 22797, 22800, 22802 for n = 10; candidates below 60639 for n = 11).  This deviates
+     from "strictly increasing N" in the only way that still produces rigorous information: a
+     witness at N' lowers the upper bound to N' (it cannot determine a(n) while a smaller
+     candidate is undecided, and RESULT.md says so).  Reading of the task: the order rule exists
+     so that the first feasible N is a(n); when an N cannot be decided, rigorous bounds are the
+     deliverable ("or rigorous bounds if undetermined").
+* **Driver order `order=dive`** (12:20Z).  The first invocation on 22795 used "newest task first",
+  which spends the time in the least promising corner of the tree (deep sub-problems whose
+  bound is closest to the budget).  For a witness the natural order is a global depth-first
+  dive.  `order=dive` sorts open tasks by (re-rooting level + depth of the deepest open node +
+  1), deepest first.  The order of tasks has no influence on exactness (the ledger is the same
+  set of sub-problems, each solved exhaustively).
+* **N = 60592 paused** at 11:41Z (ledger `runs/n11/rr60592/`: 63 tasks, 14 closed, weight 0.0373
+  closed, 5691 cpu-s): undecided.  The cores go to the 22795 dive and to gate 2 for n = 11
+  (witness at the published upper bound 60639, which had not been reproduced before; run ids
+  `n11_N60639_run*`, option `nodom=1` as in the n = 10 witness dives: without dominance clauses
+  the dive is not restricted to the canonical solution; a found set is verified exactly anyway).
+* **Witness dive at N = 22803 with the current engine** (b6, 4 threads): found after 428 nodes
+  (the Phase 1 engine needed 8548 nodes), the set is identical in size class and passes the
+  verifier.  Rule of thumb from the dives at 22803/22816/22820: a dive succeeds almost without
+  backtracking when the root gap is ≥ 10; the smallest gap with a known witness is 10.2 (22803).
+  Whether witnesses exist at gaps 4.2–5.2 (22796, 22797, 22800, 22802) is exactly the open
+  question.
+* **Candidates for n = 11 in [60592, 60639]** (`dumpU 11 N`: N is a candidate iff it survives the
+  prime-power filter as the largest element): 60592, 60593, 60598, 60599, 60600, 60602, 60604,
+  60605, 60606, 60608, 60609, 60610, 60613, 60615, 60619, 60620, 60621, 60622, 60624, 60625,
+  60627, 60628, 60629, 60630, 60632, 60634, 60635, 60636, 60639 (29 values).  All other N in
+  the interval cannot be the largest element of a solution.

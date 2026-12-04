@@ -93,3 +93,32 @@ Progress on N = 22794 ("done" = weight of the closed part of the search tree, ro
 | 08:41–09:07 | re-rooting driver (first 26 min, 74 tasks, 41 closed) | 0.533 | + 1.24 |
 
 (The weight measure is very uneven: the shallow siblings carry most of the weight but little of the work.)
+
+## 5. Driver policy benchmark (recorded sub-problem t194 of the N = 22794 ledger, 2 workers, build b6)
+
+| slice (s) | split rule | tasks | total cpu-s |
+|---|---|---|---|
+| 60 | heavy nodes of depth ≤ dmin+4 (`rel=4`) | 14 | **795** |
+| 120 | `rel=4` | 10 | 861 |
+| 20 | `rel=4` | 41 | 1186 |
+| 20 | all open nodes (`rel=30`) | 77 | 1891 |
+
+Every run ends with the same answer (all tasks NONE).  Short slices create too many sub-problems
+(each pays 13–45 cpu-s of root work); the setting of the first line is used everywhere.
+
+## 6. Cost of the decided instances (final tools)
+
+| instance | root gap (elements) | result | work |
+|---|---|---|---|
+| n = 10, N = 22792 | 0.3 | infeasible | 17 s (closed during root tightening) |
+| n = 10, N = 22793 | 0.54 | infeasible | 24 s, 251 nodes (22 nodes with the final engine) |
+| n = 10, N = 22794 | 1.68 | infeasible | 7.35 cpu-h in-tree (160000 nodes, 22 % of the weight) + 7.41 cpu-h re-rooting (433 tasks) |
+| n = 11, N = 60590 | < 0 after round 2 | infeasible | 304 s |
+| n = 11, N = 60591 | 0.89 | infeasible | 0.68 cpu-h (of which 0.47 cpu-h for the one-time relation cache), 3 tasks, ≈ 430 nodes |
+
+Outlook measured on the next instances: N = 22795 has root gap 2.91 (10160 free elements); its
+sub-problems at re-rooting levels 1–4 still have gaps ≈ 2.1, 1.9, 1.9, 1.7, i.e. each of the ≈ 20
+level-1 sub-problems is a search of the size of the whole N = 22794 instance.  N = 60592 has root
+gap 2.09 with 23630 free elements.  With the measured growth (≈ ×1000 work per +1.1 in the gap
+between N = 22793 and N = 22794) a full proof for either instance is out of reach on 4 cores
+(hundreds to thousands of cpu-hours); only a witness can decide them in reasonable time.

@@ -15,3 +15,8 @@
 2026-12-04T08:17:18Z n=10 N=22794 chunk=n10_N22794_run015: target=10 K=22794 mode=witness UNDECIDED open=52 nodes=148180 closed=74064 branched=74116 maxdepth=33 done=2.152700e-01 passes=6497879 cpu=23539.8
 2026-12-04T08:31:37Z n=10 N=22794 chunk=n10_N22794_run016: target=10 K=22794 mode=witness UNDECIDED open=43 nodes=154501 closed=77229 branched=77272 maxdepth=33 done=2.192712e-01 passes=5309397 cpu=25126.4
 2026-12-04T08:40:33Z n=10 N=22794 chunk=n10_N22794_run017: target=10 K=22794 mode=witness UNDECIDED open=42 nodes=160000 closed=79979 branched=80021 maxdepth=33 done=2.244856e-01 passes=4635251 cpu=26463.5
+2026-12-04T11:53:10Z n=11 N=60639 run=n11_N60639_run001: target=11 K=60639 mode=witness UNDECIDED open=186 nodes=185 closed=0 branched=185 maxdepth=47 done=0.000000e+00 passes=58958 cpu=690.9 wall=537.1
+2026-12-04T12:02:08Z n=11 N=60639 run=n11_N60639_run002: target=11 K=60639 mode=witness UNDECIDED open=603 nodes=602 closed=0 branched=602 maxdepth=153 done=0.000000e+00 passes=117351 cpu=1424.8 wall=1074.6
+2026-12-04T12:11:05Z n=11 N=60639 run=n11_N60639_run003: target=11 K=60639 mode=witness UNDECIDED open=1010 nodes=1009 closed=0 branched=1009 maxdepth=259 done=0.000000e+00 passes=115827 cpu=2132.6 wall=1611.3
+2026-12-04T12:20:02Z n=11 N=60639 run=n11_N60639_run004: target=11 K=60639 mode=witness UNDECIDED open=1655 nodes=1654 closed=0 branched=1654 maxdepth=423 done=0.000000e+00 passes=173547 cpu=3009.5 wall=2147.5
+2026-12-04T12:29:00Z n=11 N=60639 run=n11_N60639_run005: target=11 K=60639 mode=witness UNDECIDED open=2565 nodes=2564 closed=0 branched=2564 maxdepth=661 done=0.000000e+00 passes=234427 cpu=4060.5 wall=2683.3

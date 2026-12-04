@@ -25,3 +25,7 @@
 2026-12-04T11:36:08Z t62 closed (w=0.000488 lvl=7 free=6633 cpu=67s): NONE (all nodes closed) nodes=24 branched=13 maxdepth=6 passes=45759 cpu=66.7 wall=98.0 | open=54 closed=9 done=0.036407
 2026-12-04T11:36:49Z t61 closed (w=0.000244 lvl=7 free=6586 cpu=94s): NONE (all nodes closed) nodes=80 branched=40 maxdepth=9 passes=87541 cpu=94.2 wall=120.2 | open=53 closed=10 done=0.036651
 2026-12-04T11:36:49Z invocation end: budget reached; tasks open=53 closed=10 total=63 done=0.036651 cpu(this invocation)=5522s wall=3390s calls=37 cpu(all tasks)=5522s
+2026-12-04T11:40:34Z t59 closed (w=3.05e-05 lvl=7 free=6573 cpu=63s): NONE (all nodes closed) nodes=22 branched=11 maxdepth=5 passes=44725 cpu=63.4 wall=94.7 | open=52 closed=11 done=0.036681
+2026-12-04T11:40:42Z t60 closed (w=0.000122 lvl=7 free=6569 cpu=68s): NONE (all nodes closed) nodes=32 branched=16 maxdepth=5 passes=54213 cpu=68.0 wall=102.5 | open=51 closed=12 done=0.036803
+2026-12-04T11:41:02Z t51 closed (w=0.000977 lvl=6 free=7407 cpu=175s): NONE (all nodes closed) nodes=153 branched=78 maxdepth=11 passes=9996 cpu=160.6 wall=237.4 | open=50 closed=13 done=0.036807
+2026-12-04T11:41:12Z t49 closed (w=0.0156 lvl=5 free=14668 cpu=176s): NONE (all nodes closed) nodes=147 branched=75 maxdepth=9 passes=13152 cpu=162.7 wall=241.2 | open=49 closed=14 done=0.037296
