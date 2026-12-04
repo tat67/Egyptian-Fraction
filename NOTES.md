@@ -482,3 +482,45 @@ mismatch; the remainder of the b6 gates was still running at that moment (result
   60605, 60606, 60608, 60609, 60610, 60613, 60615, 60619, 60620, 60621, 60622, 60624, 60625,
   60627, 60628, 60629, 60630, 60632, 60634, 60635, 60636, 60639 (29 values).  All other N in
   the interval cannot be the largest element of a solution.
+* **Driver order `order=probe nosplit=1`** (12:43Z).  After 35 minutes in dive order the 22795 search
+  sat at re-rooting levels 12–15 (≈ 3700 free elements), closing sub-problem after sub-problem in the
+  same deep corner, while about 20 open siblings per level at levels 1–9 had never been looked at.
+  For a witness this is the wrong use of time: chronological backtracking only revisits the deepest
+  decisions.  `order=probe` gives every open sub-problem one 60 s slice (a preferred dive into each
+  sibling of the search path, shallowest first: a limited-discrepancy order) before any gets a
+  second slice; `nosplit=1` keeps the tasks in-tree.  The ledger stays a complete cover of the
+  instance; only the order of work changes, so nothing about exactness changes.  The driver also
+  got a graceful stop (`touch DIR/STOP`).  Invocation 2 (dive order) was stopped by hand at 12:43Z;
+  its CPU time is booked by `runs/cpu_reconcile.py`.
+* **N = 22795: time box closed at 12:55:44Z, undecided.**  Ledger `runs/n10/rr22795/`: 301 sub-problems,
+  75 closed, closed weight 0.0073, 7352 cpu-s (three invocations: newest-first, dive, probe).  The
+  probes confirmed the low-gap picture: each sibling sub-problem at level 1 has root gap ≈ 2.0 and
+  its preferred dive is cut by the bound at depth ≈ 20.  Observation that guides the rest of the
+  job (from `tests/gap_calibration.py`, n = 7, 8, 9 and the n = 10 dives): **whenever a witness
+  exists, the plain dive has found it within a few hundred nodes** (n = 7: 1243, gap 3.8, 27 nodes;
+  n = 8: 3228, gap 1.5, 87 nodes; n = 9: 8498, gap 11.2, 102 nodes; n = 10: 22803, gap 10.2, 428
+  nodes), while 22795 has resisted ≈ 10⁵ nodes.  This is evidence, not proof, that 22795 is
+  infeasible; it stays "undecided".  The remaining candidates below 22803 get a plain dive each
+  (one 9-minute chunk); a candidate that does not give a witness quickly is also left undecided.
+* **Witness at N = 22800 (13:04Z) ⇒ a(10) ≤ 22800.**  The plain in-tree dive (default settings, 2
+  threads, run `n10_N22800_run001`) found a set after 714 nodes (291 dead ends on the way, maximal
+  depth 56).  `verify_witness_fractions.py 10 22800` → PASS (16332 elements).  The same chunk at
+  22802 (997 nodes), 22797 (825) and 22796 (817) ended undecided.  With 22798 and 22799 not
+  candidates, the possible values are now a(10) ∈ {22795, 22796, 22797, 22800}.
+* **Witness-hunting configuration `nodom=1 nocanon=1`** (13:29Z).  The dominance clauses (R9) and
+  the equal-sum canonicalisation (R3) remove every solution except the canonical one.  That is
+  what a proof wants and exactly what a witness hunt does not want: a dive that is heading for
+  a non-canonical solution is cut off although a solution lies ahead.  Calibration on N = 22800
+  (2 threads): default 714 nodes / 491 cpu-s; `nodom=1 nocanon=1` 214 nodes / 150 cpu-s with only
+  6 dead ends (the set found is a different one, 16362 elements, verifier PASS).  Both options
+  only *switch pruning rules off*, so the search stays exhaustive and exact (a NONE in this
+  configuration would also be a valid proof, just a much more expensive one); a FOUND is checked
+  by the solver's exact integer test and by the independent verifier in any case.  All witness
+  hunts from 13:30Z on use this configuration (files `runs/n10/N<N>w.*`, run ids `…_run101…`;
+  for n = 11 the hunts below 60639 use it from the start).
+* **Gate 2 for n = 11 (60639) paused at 13:37Z** after 12 chunks (8434 nodes, depth 2260, not a
+  single dead end, no witness yet; checkpoint `runs/n11/N60639.*`).  At root gap 36 almost nothing
+  is fixed by reduced costs, so the dive has to branch on thousands of elements one by one.  The
+  cores go to a witness dive at N = 60600 (smooth candidate: 2³·3·5²·101; expected gap ≈ 5–6),
+  which would be a *better* upper bound than the published one.  60639 is resumed when cores are
+  free.

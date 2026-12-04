@@ -1,0 +1,166 @@
+# run n11_N60600_run001 start 2026-12-04T13:37:22Z
+target=11 K=60600 mode=witness |U|=46607 blocks=636 slots=135281 Dhi=17752500917283 (3822.015/K)
+phase A rep 0: LB-Dhi=-26128622896 newly fixed=9678 t=98.5s
+phase A rep 1: LB-Dhi=-26078176208 newly fixed=12 t=130.4s
+phase A rep 2: LB-Dhi=-26009474530 newly fixed=22 t=162.5s
+root round 0: gap=5.5129 el  free=36774  blocks=607 (list 342, options 87168, option cells 647103)  newly fixed=119 converted=342 joined=0 canon-removed=0 t=174.0s
+root round 1: gap=5.4507 el  free=36210  blocks=607 (list 345, options 20374, option cells 135831)  newly fixed=564 converted=3 joined=0 canon-removed=0 t=180.2s
+root round 2: gap=5.4072 el  free=36144  blocks=607 (list 346, options 15150, option cells 97264)  newly fixed=66 converted=1 joined=0 canon-removed=0 t=186.4s
+root round 3: gap=5.3721 el  free=36088  blocks=607 (list 346, options 12041, option cells 72642)  newly fixed=56 converted=0 joined=0 canon-removed=0 t=192.3s
+root round 4: gap=5.3408 el  free=36033  blocks=607 (list 346, options 11831, option cells 71237)  newly fixed=55 converted=0 joined=0 canon-removed=0 t=199.0s
+root round 5: gap=5.3142 el  free=35994  blocks=607 (list 347, options 14629, option cells 90327)  newly fixed=39 converted=1 joined=0 canon-removed=0 t=205.4s
+root round 6: gap=5.2906 el  free=35963  blocks=607 (list 348, options 14713, option cells 91388)  newly fixed=31 converted=1 joined=0 canon-removed=0 t=211.7s
+root round 7: gap=5.2703 el  free=35936  blocks=607 (list 348, options 11973, option cells 71738)  newly fixed=27 converted=0 joined=0 canon-removed=0 t=217.9s
+root round 8: gap=5.2523 el  free=35907  blocks=607 (list 350, options 17856, option cells 117241)  newly fixed=29 converted=2 joined=0 canon-removed=0 t=224.0s
+root round 9: gap=5.2377 el  free=35878  blocks=607 (list 351, options 15031, option cells 93468)  newly fixed=29 converted=1 joined=0 canon-removed=0 t=230.2s
+root round 10: gap=5.2227 el  free=35846  blocks=607 (list 352, options 15101, option cells 93690)  newly fixed=32 converted=1 joined=0 canon-removed=0 t=236.5s
+root round 11: gap=5.2072 el  free=35826  blocks=607 (list 352, options 12275, option cells 73070)  newly fixed=20 converted=0 joined=0 canon-removed=0 t=242.2s
+  [262s] nodes=39 closed=0 branched=35 maxdepth=11 passes=42441 done=0.000e+00
+  [282s] nodes=105 closed=0 branched=101 maxdepth=28 passes=55816 done=0.000e+00
+  [302s] nodes=167 closed=0 branched=163 maxdepth=44 passes=68831 done=0.000e+00
+  [322s] nodes=229 closed=0 branched=225 maxdepth=59 passes=81254 done=0.000e+00
+  [342s] nodes=265 closed=0 branched=261 maxdepth=68 passes=91521 done=0.000e+00
+  [362s] nodes=302 closed=0 branched=298 maxdepth=77 passes=103105 done=0.000e+00
+  [382s] nodes=337 closed=0 branched=333 maxdepth=86 passes=113787 done=0.000e+00
+  [402s] nodes=368 closed=0 branched=364 maxdepth=94 passes=124189 done=0.000e+00
+  [422s] nodes=396 closed=0 branched=392 maxdepth=102 passes=135057 done=0.000e+00
+  [442s] nodes=422 closed=0 branched=418 maxdepth=111 passes=147191 done=0.000e+00
+  [462s] nodes=451 closed=0 branched=447 maxdepth=119 passes=160141 done=0.000e+00
+  [482s] nodes=474 closed=0 branched=470 maxdepth=126 passes=172844 done=0.000e+00
+  [502s] nodes=498 closed=4 branched=490 maxdepth=133 passes=189100 done=1.023e-34
+  [522s] nodes=522 closed=10 branched=508 maxdepth=140 passes=206078 done=2.167e-34
+# run n11_N60600_run002 start 2026-12-04T13:46:22Z
+resumed from /home/user/Egyptian-Fraction/runs/n11/N60600.ckpt: 507 open nodes, 536 nodes done, done fraction 0.000000
+  [34s] nodes=550 closed=15 branched=531 maxdepth=147 passes=12185 done=4.093e-34
+  [54s] nodes=569 closed=15 branched=550 maxdepth=154 passes=26297 done=4.093e-34
+  [74s] nodes=582 closed=16 branched=562 maxdepth=156 passes=44025 done=4.093e-34
+  [94s] nodes=602 closed=26 branched=572 maxdepth=157 passes=64295 done=4.093e-34
+  [114s] nodes=628 closed=38 branched=586 maxdepth=161 passes=83920 done=4.093e-34
+  [134s] nodes=650 closed=51 branched=595 maxdepth=162 passes=104658 done=4.093e-34
+  [154s] nodes=672 closed=62 branched=606 maxdepth=162 passes=124726 done=4.093e-34
+  [174s] nodes=692 closed=71 branched=617 maxdepth=162 passes=145552 done=4.093e-34
+  [194s] nodes=712 closed=82 branched=626 maxdepth=162 passes=165546 done=4.093e-34
+  [214s] nodes=737 closed=92 branched=641 maxdepth=164 passes=186154 done=4.093e-34
+  [234s] nodes=758 closed=101 branched=653 maxdepth=165 passes=206081 done=4.093e-34
+  [254s] nodes=778 closed=111 branched=663 maxdepth=166 passes=226391 done=4.093e-34
+  [275s] nodes=801 closed=122 branched=675 maxdepth=166 passes=247114 done=4.093e-34
+  [295s] nodes=824 closed=134 branched=686 maxdepth=166 passes=267313 done=4.093e-34
+  [315s] nodes=850 closed=144 branched=702 maxdepth=168 passes=287149 done=4.093e-34
+  [335s] nodes=870 closed=155 branched=711 maxdepth=168 passes=307463 done=4.093e-34
+  [355s] nodes=898 closed=172 branched=722 maxdepth=168 passes=328879 done=4.093e-34
+  [375s] nodes=925 closed=184 branched=737 maxdepth=168 passes=350306 done=4.093e-34
+  [395s] nodes=949 closed=195 branched=750 maxdepth=168 passes=370707 done=4.093e-34
+  [415s] nodes=978 closed=212 branched=762 maxdepth=168 passes=391378 done=4.093e-34
+  [435s] nodes=1004 closed=225 branched=775 maxdepth=169 passes=411510 done=4.093e-34
+  [455s] nodes=1032 closed=239 branched=789 maxdepth=169 passes=431464 done=4.093e-34
+  [475s] nodes=1056 closed=253 branched=799 maxdepth=169 passes=451281 done=4.093e-34
+  [495s] nodes=1081 closed=265 branched=812 maxdepth=169 passes=471584 done=4.093e-34
+  [515s] nodes=1102 closed=275 branched=823 maxdepth=169 passes=491593 done=4.093e-34
+  [535s] nodes=1126 closed=284 branched=838 maxdepth=169 passes=511260 done=4.093e-34
+# run n11_N60600_run003 start 2026-12-04T13:55:20Z
+resumed from /home/user/Egyptian-Fraction/runs/n11/N60600.ckpt: 555 open nodes, 1126 nodes done, done fraction 0.000000
+  [34s] nodes=1161 closed=300 branched=857 maxdepth=171 passes=23853 done=4.093e-34
+  [54s] nodes=1190 closed=314 branched=872 maxdepth=171 passes=47304 done=4.093e-34
+  [74s] nodes=1220 closed=330 branched=886 maxdepth=171 passes=71220 done=4.093e-34
+  [95s] nodes=1252 closed=346 branched=902 maxdepth=171 passes=95705 done=4.093e-34
+  [115s] nodes=1286 closed=364 branched=918 maxdepth=171 passes=119193 done=4.093e-34
+  [135s] nodes=1319 closed=379 branched=936 maxdepth=171 passes=143034 done=4.093e-34
+  [155s] nodes=1345 closed=390 branched=951 maxdepth=171 passes=166154 done=4.093e-34
+  [175s] nodes=1369 closed=406 branched=959 maxdepth=171 passes=190208 done=4.093e-34
+  [195s] nodes=1402 closed=418 branched=980 maxdepth=171 passes=213293 done=4.093e-34
+  [215s] nodes=1425 closed=431 branched=990 maxdepth=171 passes=236243 done=4.093e-34
+  [235s] nodes=1453 closed=444 branched=1005 maxdepth=171 passes=259906 done=4.093e-34
+  [255s] nodes=1482 closed=459 branched=1019 maxdepth=171 passes=283539 done=4.093e-34
+  [275s] nodes=1503 closed=473 branched=1026 maxdepth=171 passes=300270 done=4.093e-34
+  [296s] nodes=1524 closed=482 branched=1038 maxdepth=171 passes=315833 done=4.093e-34
+  [316s] nodes=1546 closed=491 branched=1051 maxdepth=171 passes=331327 done=4.093e-34
+  [336s] nodes=1560 closed=498 branched=1058 maxdepth=171 passes=346322 done=4.093e-34
+  [356s] nodes=1582 closed=512 branched=1066 maxdepth=171 passes=362019 done=4.093e-34
+  [376s] nodes=1602 closed=525 branched=1073 maxdepth=171 passes=378296 done=4.093e-34
+  [396s] nodes=1623 closed=535 branched=1084 maxdepth=171 passes=393982 done=4.093e-34
+  [416s] nodes=1642 closed=544 branched=1094 maxdepth=171 passes=408834 done=4.093e-34
+  [436s] nodes=1660 closed=552 branched=1104 maxdepth=171 passes=423848 done=4.093e-34
+  [457s] nodes=1679 closed=562 branched=1113 maxdepth=171 passes=437807 done=4.093e-34
+  [477s] nodes=1693 closed=569 branched=1120 maxdepth=171 passes=452085 done=4.093e-34
+  [497s] nodes=1710 closed=579 branched=1127 maxdepth=171 passes=466152 done=4.093e-34
+  [517s] nodes=1725 closed=585 branched=1136 maxdepth=171 passes=479563 done=4.093e-34
+  [537s] nodes=1739 closed=594 branched=1142 maxdepth=171 passes=492684 done=4.093e-34
+# run n11_N60600_run004 start 2026-12-04T14:04:21Z
+resumed from /home/user/Egyptian-Fraction/runs/n11/N60600.ckpt: 548 open nodes, 1739 nodes done, done fraction 0.000000
+  [35s] nodes=1765 closed=605 branched=1156 maxdepth=167 passes=15157 done=4.093e-34
+  [55s] nodes=1783 closed=616 branched=1163 maxdepth=167 passes=31275 done=4.093e-34
+  [75s] nodes=1803 closed=627 branched=1172 maxdepth=167 passes=47927 done=4.093e-34
+  [95s] nodes=1823 closed=635 branched=1184 maxdepth=167 passes=62489 done=4.093e-34
+  [115s] nodes=1844 closed=644 branched=1196 maxdepth=167 passes=77994 done=4.093e-34
+  [135s] nodes=1866 closed=654 branched=1208 maxdepth=167 passes=94188 done=4.093e-34
+  [155s] nodes=1885 closed=665 branched=1216 maxdepth=167 passes=110900 done=4.093e-34
+  [175s] nodes=1904 closed=675 branched=1225 maxdepth=167 passes=126655 done=4.093e-34
+  [195s] nodes=1920 closed=680 branched=1236 maxdepth=167 passes=141351 done=4.093e-34
+  [215s] nodes=1939 closed=694 branched=1241 maxdepth=167 passes=157384 done=4.093e-34
+  [236s] nodes=1956 closed=702 branched=1250 maxdepth=167 passes=172178 done=4.093e-34
+  [256s] nodes=1970 closed=708 branched=1258 maxdepth=167 passes=188257 done=4.093e-34
+  [276s] nodes=1988 closed=718 branched=1266 maxdepth=167 passes=203301 done=4.093e-34
+  [296s] nodes=2005 closed=726 branched=1275 maxdepth=167 passes=218722 done=4.093e-34
+  [316s] nodes=2020 closed=736 branched=1280 maxdepth=167 passes=234710 done=4.093e-34
+  [336s] nodes=2040 closed=742 branched=1294 maxdepth=167 passes=249869 done=4.093e-34
+  [356s] nodes=2060 closed=754 branched=1302 maxdepth=167 passes=265428 done=4.093e-34
+  [376s] nodes=2073 closed=760 branched=1309 maxdepth=167 passes=277571 done=4.093e-34
+  [396s] nodes=2086 closed=768 branched=1314 maxdepth=167 passes=288902 done=4.093e-34
+  [417s] nodes=2098 closed=772 branched=1322 maxdepth=167 passes=300225 done=4.093e-34
+  [437s] nodes=2112 closed=780 branched=1328 maxdepth=167 passes=310048 done=4.093e-34
+  [457s] nodes=2122 closed=783 branched=1335 maxdepth=167 passes=319619 done=4.093e-34
+  [477s] nodes=2134 closed=789 branched=1341 maxdepth=167 passes=329396 done=4.093e-34
+  [497s] nodes=2143 closed=794 branched=1345 maxdepth=167 passes=340073 done=4.093e-34
+  [517s] nodes=2163 closed=804 branched=1355 maxdepth=167 passes=351027 done=4.093e-34
+  [537s] nodes=2172 closed=808 branched=1362 maxdepth=167 passes=362325 done=4.093e-34
+# run n11_N60600_run005 start 2026-12-04T14:13:20Z
+resumed from /home/user/Egyptian-Fraction/runs/n11/N60600.ckpt: 555 open nodes, 2172 nodes done, done fraction 0.000000
+  [35s] nodes=2185 closed=814 branched=1367 maxdepth=166 passes=11125 done=4.093e-34
+  [56s] nodes=2202 closed=821 branched=1377 maxdepth=166 passes=21253 done=4.093e-34
+  [76s] nodes=2213 closed=824 branched=1385 maxdepth=168 passes=30972 done=4.093e-34
+  [96s] nodes=2225 closed=830 branched=1391 maxdepth=168 passes=41108 done=4.093e-34
+  [116s] nodes=2240 closed=839 branched=1397 maxdepth=168 passes=51770 done=4.093e-34
+  [136s] nodes=2256 closed=848 branched=1404 maxdepth=169 passes=63010 done=4.093e-34
+  [156s] nodes=2270 closed=856 branched=1410 maxdepth=169 passes=74116 done=4.093e-34
+  [176s] nodes=2289 closed=864 branched=1421 maxdepth=169 passes=84959 done=4.093e-34
+  [196s] nodes=2305 closed=874 branched=1427 maxdepth=169 passes=97104 done=4.093e-34
+  [216s] nodes=2322 closed=882 branched=1436 maxdepth=169 passes=108445 done=4.093e-34
+  [236s] nodes=2338 closed=890 branched=1444 maxdepth=169 passes=119290 done=4.093e-34
+  [257s] nodes=2350 closed=894 branched=1452 maxdepth=169 passes=130604 done=4.093e-34
+  [277s] nodes=2363 closed=902 branched=1457 maxdepth=169 passes=142087 done=4.093e-34
+  [297s] nodes=2374 closed=909 branched=1461 maxdepth=169 passes=153143 done=4.093e-34
+  [317s] nodes=2388 closed=913 branched=1471 maxdepth=169 passes=164366 done=4.093e-34
+  [337s] nodes=2399 closed=921 branched=1474 maxdepth=169 passes=175549 done=4.093e-34
+  [357s] nodes=2412 closed=927 branched=1481 maxdepth=169 passes=186034 done=4.093e-34
+  [377s] nodes=2420 closed=929 branched=1487 maxdepth=169 passes=196140 done=4.093e-34
+  [397s] nodes=2430 closed=936 branched=1490 maxdepth=169 passes=207180 done=4.093e-34
+  [417s] nodes=2447 closed=945 branched=1498 maxdepth=169 passes=217324 done=4.093e-34
+  [437s] nodes=2461 closed=951 branched=1506 maxdepth=169 passes=230553 done=4.093e-34
+  [457s] nodes=2476 closed=959 branched=1513 maxdepth=169 passes=245377 done=4.093e-34
+  [478s] nodes=2498 closed=970 branched=1524 maxdepth=169 passes=261212 done=4.093e-34
+  [498s] nodes=2514 closed=979 branched=1531 maxdepth=169 passes=276113 done=4.093e-34
+  [518s] nodes=2533 closed=989 branched=1540 maxdepth=169 passes=291491 done=4.093e-34
+  [538s] nodes=2552 closed=1000 branched=1548 maxdepth=169 passes=307058 done=4.093e-34
+# run n11_N60600_run006 start 2026-12-04T14:22:22Z
+resumed from /home/user/Egyptian-Fraction/runs/n11/N60600.ckpt: 551 open nodes, 2552 nodes done, done fraction 0.000000
+  [34s] nodes=2581 closed=1012 branched=1565 maxdepth=170 passes=17690 done=4.093e-34
+  [54s] nodes=2608 closed=1025 branched=1579 maxdepth=170 passes=34339 done=4.093e-34
+  [74s] nodes=2626 closed=1032 branched=1590 maxdepth=170 passes=49762 done=4.093e-34
+  [95s] nodes=2650 closed=1047 branched=1599 maxdepth=170 passes=66334 done=4.093e-34
+  [115s] nodes=2673 closed=1056 branched=1613 maxdepth=170 passes=82262 done=4.093e-34
+  [135s] nodes=2689 closed=1067 branched=1618 maxdepth=170 passes=99179 done=4.093e-34
+  [155s] nodes=2709 closed=1075 branched=1630 maxdepth=170 passes=115387 done=4.093e-34
+  [175s] nodes=2728 closed=1085 branched=1639 maxdepth=170 passes=131756 done=4.093e-34
+  [195s] nodes=2744 closed=1093 branched=1647 maxdepth=170 passes=145584 done=4.093e-34
+  [215s] nodes=2759 closed=1100 branched=1655 maxdepth=170 passes=160863 done=4.093e-34
+  [236s] nodes=2774 closed=1110 branched=1660 maxdepth=170 passes=177040 done=4.093e-34
+  [256s] nodes=2792 closed=1120 branched=1668 maxdepth=170 passes=192418 done=4.093e-34
+  [276s] nodes=2811 closed=1130 branched=1677 maxdepth=170 passes=206325 done=4.093e-34
+  [296s] nodes=2823 closed=1134 branched=1685 maxdepth=170 passes=219146 done=4.093e-34
+  [316s] nodes=2842 closed=1141 branched=1697 maxdepth=170 passes=233168 done=4.093e-34
+  [336s] nodes=2857 closed=1147 branched=1706 maxdepth=172 passes=246854 done=4.093e-34
+  [356s] nodes=2869 closed=1154 branched=1711 maxdepth=173 passes=260781 done=4.093e-34
+  [376s] nodes=2890 closed=1162 branched=1724 maxdepth=173 passes=275027 done=4.093e-34
+  [396s] nodes=2900 closed=1165 branched=1731 maxdepth=174 passes=288312 done=4.093e-34
+  [416s] nodes=2916 closed=1174 branched=1738 maxdepth=174 passes=302781 done=4.093e-34
+  [436s] nodes=2928 closed=1182 branched=1742 maxdepth=174 passes=315537 done=4.093e-34

@@ -17,3 +17,21 @@ root round 8: gap=0.9649 el  free=3911  blocks=174 (list 148, options 2128, opti
   [56s] nodes=105 closed=49 branched=55 maxdepth=15 passes=106801 done=4.492e-02
   [77s] nodes=187 closed=90 branched=96 maxdepth=15 passes=173045 done=1.582e-01
   [97s] nodes=268 closed=132 branched=136 maxdepth=15 passes=237452 done=2.812e-01
+# 2026-12-04T12:32:49Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22795 out=runs/n10/rr22795/work/t264 threads=1 slimit=60.0 rootiters=1500 fixfile=runs/n10/rr22795/fix/t264.fix relcache=/home/user/Egyptian-Fraction/runs/n10/rr22795/relations.bin
+resumed from runs/n10/rr22795/work/t264.ckpt: 5 open nodes, 268 nodes done, done fraction 0.281250
+  [26s] nodes=334 closed=163 branched=170 maxdepth=16 passes=49649 done=3.911e-01
+  [46s] nodes=422 closed=208 branched=213 maxdepth=18 passes=108088 done=4.116e-01
+  [66s] nodes=499 closed=248 branched=250 maxdepth=18 passes=162522 done=4.766e-01
+# 2026-12-04T12:33:58Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22795 out=runs/n10/rr22795/work/t264 threads=1 slimit=60.0 rootiters=1500 fixfile=runs/n10/rr22795/fix/t264.fix relcache=/home/user/Egyptian-Fraction/runs/n10/rr22795/relations.bin
+resumed from runs/n10/rr22795/work/t264.ckpt: 4 open nodes, 499 nodes done, done fraction 0.476562
+  [26s] nodes=575 closed=280 branched=294 maxdepth=21 passes=52774 done=5.002e-01
+  [46s] nodes=650 closed=318 branched=331 maxdepth=21 passes=106301 done=5.015e-01
+  [67s] nodes=717 closed=353 branched=363 maxdepth=21 passes=159281 done=5.021e-01
+# 2026-12-04T12:35:05Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22795 out=runs/n10/rr22795/work/t264 dumpfix=runs/n10/rr22795/fix/tmp_t264 dumprel=4 threads=1 quiet=1
+# 2026-12-04T12:35:11Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22795 out=runs/n10/rr22795/work/t264 threads=1 slimit=60.0 rootiters=1500 fixfile=runs/n10/rr22795/fix/t264.fix relcache=/home/user/Egyptian-Fraction/runs/n10/rr22795/relations.bin
+resumed from runs/n10/rr22795/work/t264.ckpt: 7 open nodes, 717 nodes done, done fraction 0.986511
+  [26s] nodes=771 closed=380 branched=390 maxdepth=18 passes=44485 done=9.878e-01
+  [47s] nodes=838 closed=411 branched=426 maxdepth=20 passes=94278 done=9.885e-01
+# 2026-12-04T12:36:17Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22795 out=runs/n10/rr22795/work/t264 dumpfix=runs/n10/rr22795/fix/tmp_t264 dumprel=4 threads=1 quiet=1
+# 2026-12-04T12:36:23Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22795 out=runs/n10/rr22795/work/t264 threads=1 slimit=60.0 rootiters=1500 fixfile=runs/n10/rr22795/fix/t264.fix relcache=/home/user/Egyptian-Fraction/runs/n10/rr22795/relations.bin
+resumed from runs/n10/rr22795/work/t264.ckpt: 4 open nodes, 903 nodes done, done fraction 0.999779

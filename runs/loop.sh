@@ -5,12 +5,13 @@
 set -u
 n=$1; N=$2; first=$3; count=$4; tl=${5:-535}; shift; shift; shift; shift; shift || true
 root="$(cd "$(dirname "$0")/.." && pwd)"
+tag=${TAG:-}
 mkdir -p "$root/runs/checkpoints"
 for ((i=first; i<first+count; ++i)); do
   id=$(printf "n%d_N%d_run%03d" "$n" "$N" "$i")
   if [ "$n" = 11 ]; then "$root/runs/chunk11.sh" "$N" "$id" "$tl" "$@"; else "$root/runs/chunk.sh" "$n" "$N" "$id" "$tl" "$@"; fi
   for ext in model ckpt; do
-    f="$root/runs/n$n/N$N.$ext"; [ -f "$f" ] && gzip -c "$f" > "$root/runs/checkpoints/n${n}_N$N.$ext.gz.tmp" && mv "$root/runs/checkpoints/n${n}_N$N.$ext.gz.tmp" "$root/runs/checkpoints/n${n}_N$N.$ext.gz"
+    f="$root/runs/n$n/N$N$tag.$ext"; [ -f "$f" ] && gzip -c "$f" > "$root/runs/checkpoints/n${n}_N$N$tag.$ext.gz.tmp" && mv "$root/runs/checkpoints/n${n}_N$N$tag.$ext.gz.tmp" "$root/runs/checkpoints/n${n}_N$N$tag.$ext.gz"
   done
-  if grep -qE " (FOUND|NONE) " "$root/runs/n$n/N$N.out" && ! grep -q "UNDECIDED" "$root/runs/n$n/N$N.out"; then echo "DECIDED in chunk $id"; break; fi
+  if grep -qE " (FOUND|NONE) " "$root/runs/n$n/N$N$tag.out" && ! grep -q "UNDECIDED" "$root/runs/n$n/N$N$tag.out"; then echo "DECIDED in chunk $id"; break; fi
 done

@@ -1,0 +1,54 @@
+# run n11_N60610_run001 start 2026-12-04T14:10:20Z
+target=11 K=60610 mode=witness |U|=46614 blocks=636 slots=135306 Dhi=17785011156408 (3829.646/K)
+phase A rep 0: LB-Dhi=-59414644917 newly fixed=4990 t=221.6s
+phase A rep 1: LB-Dhi=-59320652745 newly fixed=6 t=298.3s
+phase A rep 2: LB-Dhi=-59177965249 newly fixed=7 t=372.2s
+root round 0: gap=12.5939 el  free=41558  blocks=616 (list 276, options 78904, option cells 742712)  newly fixed=51 converted=276 joined=0 canon-removed=0 t=386.3s
+root round 1: gap=12.4998 el  free=41395  blocks=616 (list 277, options 23317, option cells 191146)  newly fixed=163 converted=1 joined=0 canon-removed=0 t=394.7s
+root round 2: gap=12.4229 el  free=41366  blocks=616 (list 278, options 23644, option cells 192885)  newly fixed=29 converted=1 joined=0 canon-removed=0 t=403.6s
+root round 3: gap=12.3635 el  free=41342  blocks=616 (list 278, options 20973, option cells 166727)  newly fixed=24 converted=0 joined=0 canon-removed=0 t=412.0s
+root round 4: gap=12.3197 el  free=41328  blocks=616 (list 278, options 20740, option cells 164607)  newly fixed=14 converted=0 joined=0 canon-removed=0 t=420.4s
+root round 5: gap=12.2842 el  free=41317  blocks=616 (list 279, options 23511, option cells 192520)  newly fixed=11 converted=1 joined=0 canon-removed=0 t=428.6s
+root round 6: gap=12.2532 el  free=41299  blocks=616 (list 279, options 21140, option cells 167871)  newly fixed=18 converted=0 joined=0 canon-removed=0 t=436.7s
+root round 7: gap=12.2258 el  free=41292  blocks=616 (list 280, options 24004, option cells 196700)  newly fixed=7 converted=1 joined=0 canon-removed=0 t=445.0s
+root round 8: gap=12.2060 el  free=41287  blocks=616 (list 280, options 21517, option cells 170869)  newly fixed=5 converted=0 joined=0 canon-removed=0 t=453.3s
+root round 9: gap=12.1839 el  free=41280  blocks=616 (list 280, options 21396, option cells 169761)  newly fixed=7 converted=0 joined=0 canon-removed=0 t=461.6s
+root round 10: gap=12.1670 el  free=41274  blocks=616 (list 280, options 21316, option cells 169036)  newly fixed=6 converted=0 joined=0 canon-removed=0 t=470.1s
+root round 11: gap=12.1536 el  free=41271  blocks=616 (list 280, options 21245, option cells 168398)  newly fixed=3 converted=0 joined=0 canon-removed=0 t=478.3s
+  [498s] nodes=10 closed=0 branched=6 maxdepth=3 passes=36621 done=0.000e+00
+  [518s] nodes=28 closed=0 branched=24 maxdepth=8 passes=40988 done=0.000e+00
+  [538s] nodes=44 closed=0 branched=40 maxdepth=13 passes=45215 done=0.000e+00
+# run n11_N60610_run002 start 2026-12-04T14:19:20Z
+resumed from /home/user/Egyptian-Fraction/runs/n11/N60610.ckpt: 45 open nodes, 44 nodes done, done fraction 0.000000
+  [34s] nodes=60 closed=0 branched=56 maxdepth=17 passes=3323 done=0.000e+00
+  [54s] nodes=73 closed=0 branched=69 maxdepth=20 passes=7152 done=0.000e+00
+  [75s] nodes=94 closed=0 branched=90 maxdepth=26 passes=13056 done=0.000e+00
+  [95s] nodes=114 closed=0 branched=110 maxdepth=31 passes=18952 done=0.000e+00
+  [115s] nodes=134 closed=0 branched=130 maxdepth=36 passes=24524 done=0.000e+00
+  [135s] nodes=153 closed=0 branched=149 maxdepth=40 passes=30031 done=0.000e+00
+  [155s] nodes=173 closed=0 branched=169 maxdepth=45 passes=35586 done=0.000e+00
+  [175s] nodes=193 closed=0 branched=189 maxdepth=51 passes=41110 done=0.000e+00
+  [195s] nodes=216 closed=0 branched=212 maxdepth=57 passes=47511 done=0.000e+00
+  [215s] nodes=236 closed=0 branched=232 maxdepth=62 passes=53253 done=0.000e+00
+  [235s] nodes=255 closed=0 branched=251 maxdepth=67 passes=58789 done=0.000e+00
+  [255s] nodes=276 closed=0 branched=272 maxdepth=72 passes=64636 done=0.000e+00
+  [275s] nodes=297 closed=0 branched=293 maxdepth=77 passes=70695 done=0.000e+00
+  [296s] nodes=316 closed=0 branched=312 maxdepth=83 passes=76348 done=0.000e+00
+  [316s] nodes=338 closed=0 branched=334 maxdepth=89 passes=82751 done=0.000e+00
+  [336s] nodes=359 closed=0 branched=355 maxdepth=94 passes=88654 done=0.000e+00
+  [356s] nodes=380 closed=0 branched=376 maxdepth=100 passes=94527 done=0.000e+00
+  [376s] nodes=398 closed=0 branched=394 maxdepth=104 passes=99970 done=0.000e+00
+  [396s] nodes=419 closed=0 branched=415 maxdepth=109 passes=105734 done=0.000e+00
+  [416s] nodes=438 closed=0 branched=434 maxdepth=115 passes=111490 done=0.000e+00
+  [436s] nodes=460 closed=0 branched=456 maxdepth=121 passes=117621 done=0.000e+00
+  [456s] nodes=483 closed=0 branched=479 maxdepth=127 passes=123868 done=0.000e+00
+  [476s] nodes=503 closed=0 branched=499 maxdepth=132 passes=130290 done=0.000e+00
+  [496s] nodes=525 closed=0 branched=521 maxdepth=138 passes=136562 done=0.000e+00
+  [517s] nodes=548 closed=0 branched=544 maxdepth=144 passes=143209 done=0.000e+00
+  [537s] nodes=567 closed=0 branched=565 maxdepth=149 passes=149404 done=0.000e+00
+# run n11_N60610_run003 start 2026-12-04T14:28:18Z
+resumed from /home/user/Egyptian-Fraction/runs/n11/N60610.ckpt: 568 open nodes, 567 nodes done, done fraction 0.000000
+  [34s] nodes=575 closed=0 branched=571 maxdepth=152 passes=4508 done=0.000e+00
+  [55s] nodes=596 closed=0 branched=592 maxdepth=158 passes=10233 done=0.000e+00
+  [75s] nodes=617 closed=0 branched=613 maxdepth=163 passes=16286 done=0.000e+00
+  [95s] nodes=638 closed=0 branched=634 maxdepth=169 passes=22265 done=0.000e+00

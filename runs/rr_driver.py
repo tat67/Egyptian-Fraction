@@ -16,7 +16,7 @@ and all state is written after each call, so the driver can be killed and restar
 
 usage:
   rr_driver.py init  DIR n K MAINPREFIX      (MAINPREFIX.model / .ckpt of the ordinary search are copied; "-" = start from scratch)
-  rr_driver.py run   DIR [budget=SEC] [workers=4] [slice=60] [rel=4] [cont=3] [ef=PATH] [rootiters=1500] [relcache=FILE] [order=dive|newest] [runid=ID] [phase=2]
+  rr_driver.py run   DIR [budget=SEC] [workers=4] [slice=60] [rel=4] [cont=3] [ef=PATH] [rootiters=1500] [relcache=FILE] [order=dive|newest|probe] [nosplit=0|1] [maxlevel=L] [extra=opt=v,opt=v] [runid=ID] [phase=2]
   rr_driver.py status DIR
 """
 import sys, os, json, time, subprocess, threading, shutil, glob, datetime, csv, gzip
@@ -93,7 +93,10 @@ class Driver:
         self.cont = float(opts.get("cont", 3))
         self.rootiters = int(opts.get("rootiters", 1500))
         self.ef = opts.get("ef", os.path.join(ROOT, "a101877", "fast", "ef"))
-        self.order = opts.get("order", "dive")          # task order: "dive" (global depth-first) or "newest"
+        self.order = opts.get("order", "dive")          # task order: "dive" (global depth-first), "newest" or "probe"
+        self.nosplit = opts.get("nosplit", "0") == "1"   # nosplit=1: never hand nodes to new sub-tasks (tasks continue in-tree)
+        self.maxlevel = int(opts.get("maxlevel", "1000000"))   # tasks at re-rooting level >= maxlevel are not split further
+        self.extra = [a for a in opts.get("extra", "").split(",") if a]   # extra solver options for every call (e.g. nodom=1,nocanon=1)
         self.relcache = opts.get("relcache", "")       # relation cache of the instance (solver option relcache=)
         self.t0 = time.time()
         self.cpu_user = 0.0
@@ -158,6 +161,10 @@ class Driver:
         cand = [t for t in T.values() if t["status"] == "open"]
         if not cand:
             return None
+        if self.order == "probe":
+            # witness hunting: every open task gets one slice before any task gets a second one (a preferred dive
+            # into every open sibling of the search path = limited-discrepancy order); shallow tasks first.
+            return min(cand, key=lambda t: (t["runs"], self.gdepth(t), int(t["id"][1:])))
         if self.order == "newest":
             # most recently created first (depth-first over the task tree)
             cand.sort(key=lambda t: int(t["id"][1:]))
@@ -197,7 +204,7 @@ class Driver:
                 os.remove(pre + ".ckpt.bak"); shutil.rmtree(tmpd, ignore_errors=True)
                 return None
             save_state(self.d, st)
-        out, rc, u, s, w = self.call(tid, [f"out={pre}", f"dumpfix={tmpd}", f"dumprel={self.rel}", "threads=1", "quiet=1"], tid + ".log")
+        out, rc, u, s, w = self.call(tid, [f"out={pre}", f"dumpfix={tmpd}", f"dumprel={self.rel}", "threads=1", "quiet=1"] + self.extra, tid + ".log")
         lines = [l for l in out.splitlines() if l.startswith("node ")]
         last = [l for l in out.splitlines() if l.startswith("dumped=")]
         if rc != 0 or len(last) != 1 or int(last[0].split("dumped=")[1].split()[0]) != len(lines):
@@ -252,6 +259,7 @@ class Driver:
             args.append("fixfile=" + os.path.join(self.d, t["fix"]))
         if self.relcache:
             args.append("relcache=" + self.relcache)
+        args += self.extra
         out, rc, u, s, w = self.call(tid, args, tid + ".log")
         res = out.strip().splitlines()[-1] if out.strip() else ""
         with self.lock:
@@ -286,7 +294,7 @@ class Driver:
                 t["done"] = done
                 save_state(self.d, st)
             prog = done - prev; rem = 1.0 - done
-            if nopen_nodes == 0 or (prog > 0 and rem <= self.cont * prog):
+            if nopen_nodes == 0 or self.nosplit or t["level"] >= self.maxlevel or (prog > 0 and rem <= self.cont * prog):
                 self.say(f"{tid} continues in-tree (done {prev:.3f} -> {done:.3f}, open nodes {nopen_nodes})")
                 return
             r = self.split(tid)
@@ -301,6 +309,8 @@ class Driver:
                 if self.stop:
                     return
                 if time.time() - self.t0 > self.budget:
+                    return
+                if os.path.exists(os.path.join(self.d, "STOP")):      # graceful stop: finish the running solver calls and end
                     return
                 t = self.pick()
                 if t is None:
@@ -348,6 +358,9 @@ class Driver:
         for x in th: x.join()
         tot, nopen, nclosed, cpu = summary(self.st)
         wall = time.time() - self.t0
+        stopf = os.path.join(self.d, "STOP")
+        if os.path.exists(stopf):
+            os.remove(stopf); self.reason = self.reason or "STOP file"
         state = "PROOF COMPLETE: every task closed (instance infeasible)" if (nopen == 0 and not self.st["found"] and not self.stop) else (self.reason or "budget reached")
         self.say(f"invocation end: {state}; tasks open={nopen} closed={nclosed} total={len(self.st['tasks'])} done={tot:.6f} "
                  f"cpu(this invocation)={self.cpu_user + self.cpu_sys:.0f}s wall={wall:.0f}s calls={self.calls} cpu(all tasks)={cpu:.0f}s")

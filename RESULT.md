@@ -2,14 +2,14 @@
 
 a(n) = least N such that some subset of {1, …, N} has reciprocal sum exactly n.
 
-**Status of this file: DRAFT written during the run (2026-12-04T12:30Z); the job is still running.
+**Status of this file: DRAFT written during the run (updated 2026-12-04T14:30Z); the job is still running.
 The final version replaces this line.**
 
 ## 1. Results
 
 | n | result of this job | published before | status |
 |---|---|---|---|
-| 10 | **22795 ≤ a(10) ≤ 22803** | 22792 ≤ a(10) ≤ 22820 | not determined exactly: N = 22795 is undecided |
+| 10 | **22795 ≤ a(10) ≤ 22800**, i.e. a(10) ∈ {22795, 22796, 22797, 22800} | 22792 ≤ a(10) ≤ 22820 | not determined exactly: N = 22795, 22796, 22797 are undecided |
 | 11 | **60592 ≤ a(11) ≤ 60639** | 60590 ≤ a(11) ≤ 60639 | not determined exactly: N = 60592 is undecided; the upper bound 60639 is the published one (see §1.2) |
 
 The exact values a(10) and a(11) were **not** reached.  What is proven here (exhaustive exact
@@ -18,8 +18,8 @@ searches, no heuristics):
 * n = 10: no subset of {1..N} with largest element N and reciprocal sum 10 exists for
   N = 22792, 22793, 22794.  Together with the published lower bound (no solution with largest
   element < 22792, taken as known) this gives a(10) ≥ 22795.
-* n = 10: explicit sets with sum exactly 10 and largest element 22803, 22816, 22820
-  (verified with Python fractions) give a(10) ≤ 22803.
+* n = 10: explicit sets with sum exactly 10 and largest element 22800, 22803, 22816, 22820
+  (verified with Python fractions) give a(10) ≤ 22800.
 * n = 11: no solution with largest element 60590 or 60591, hence a(11) ≥ 60592.
 
 ### 1.1 Per-N record, n = 10
@@ -37,9 +37,9 @@ searches, no heuristics):
 | 22796 | yes | ≈ 4.3 | undecided | – |
 | 22797 | yes | 4.23 | undecided | – |
 | 22798, 22799, 22801 | no | – | infeasible (cannot be the largest element) | arithmetic filter |
-| 22800 | yes | 5.24 | undecided | – |
-| 22802 | yes | 4.72 | undecided | – |
-| 22803 | yes | 10.2 | **feasible** | witness `witness_a10.txt` (= `a101877/fast/witnesses/n10_N22803.txt`), verified |
+| 22800 | yes | 5.24 | **feasible** | witness `witness_a10.txt` (= `a101877/fast/witnesses/n10_N22800.txt`), run `n10_N22800_run001`, verified |
+| 22802 | yes | 4.72 | undecided (irrelevant: > 22800) | – |
+| 22803 | yes | 10.2 | feasible | witness `a101877/fast/witnesses/n10_N22803.txt`, verified |
 | 22816, 22820 | yes | 13.8, ≈ 12 | feasible | witnesses in `a101877/fast/witnesses/`, verified |
 
 ### 1.2 Per-N record, n = 11
@@ -55,12 +55,12 @@ searches, no heuristics):
 
 ### 1.3 Witness files
 
-* `witness_a10.txt`: 16395 integers, ascending, one per line; largest element 22803; reciprocal sum
+* `witness_a10.txt`: 16332 integers, ascending, one per line; largest element 22800; reciprocal sum
   exactly 10.  It is the witness of the best **upper bound**, not a proven minimum.
 * `witness_a11.txt`: see the final version of this file.
 
 Verifier (independent of the solver, Python `fractions` and an lcm identity):
-`python3 a101877/fast/verify_witness_fractions.py 10 22803 witness_a10.txt` → PASS.
+`python3 a101877/fast/verify_witness_fractions.py 10 22800 witness_a10.txt` → PASS.
 
 ## 2. Algorithms and why they are exact (summary; full text in NOTES.md)
 

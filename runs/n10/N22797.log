@@ -1,0 +1,83 @@
+# chunk n10_N22797_run001 start 2026-12-04T13:05:12Z
+target=10 K=22797 mode=witness |U|=17222 blocks=299 slots=48281 Dhi=18182514453226 (1472.624/K)
+phase A rep 0: LB-Dhi=-55203672032 newly fixed=4385 t=18.2s
+phase A rep 1: LB-Dhi=-55120833979 newly fixed=4 t=25.8s
+phase A rep 2: LB-Dhi=-54991881639 newly fixed=6 t=35.5s
+dominance: relations 1->2: 11324, 1->3: 46498, 2->2: 355216; clauses over free elements: 413037 (1639058 literals) t=102.7s
+root round 0: gap=4.4075 el  free=12791  blocks=275 (list 168, options 21643, option cells 141720)  newly fixed=34 converted=168 joined=0 canon-removed=23740 t=141.2s
+root round 1: gap=4.3500 el  free=11999  blocks=275 (list 170, options 6791, option cells 40271)  newly fixed=792 converted=2 joined=0 canon-removed=26782 t=143.6s
+root round 2: gap=4.3095 el  free=11948  blocks=275 (list 170, options 4211, option cells 22519)  newly fixed=51 converted=0 joined=0 canon-removed=26782 t=145.7s
+root round 3: gap=4.2811 el  free=11926  blocks=275 (list 170, options 4128, option cells 22000)  newly fixed=22 converted=0 joined=0 canon-removed=26782 t=148.2s
+root round 4: gap=4.2629 el  free=11911  blocks=275 (list 171, options 5301, option cells 29412)  newly fixed=15 converted=1 joined=0 canon-removed=28518 t=150.8s
+root round 5: gap=4.2490 el  free=11894  blocks=275 (list 171, options 4136, option cells 21920)  newly fixed=17 converted=0 joined=0 canon-removed=28518 t=152.8s
+root round 6: gap=4.2394 el  free=11885  blocks=275 (list 171, options 4112, option cells 21777)  newly fixed=9 converted=0 joined=0 canon-removed=28518 t=154.9s
+root round 7: gap=4.2310 el  free=11881  blocks=275 (list 171, options 4079, option cells 21575)  newly fixed=4 converted=0 joined=0 canon-removed=28518 t=157.0s
+root round 8: gap=4.2279 el  free=11870  blocks=275 (list 172, options 5320, option cells 30066)  newly fixed=11 converted=1 joined=0 canon-removed=30264 t=158.8s
+root round 9: gap=4.2279 el  free=11865  blocks=275 (list 172, options 4166, option cells 22026)  newly fixed=5 converted=0 joined=0 canon-removed=30264 t=159.9s
+root round 10: gap=4.2279 el  free=11865  blocks=275 (list 172, options 4166, option cells 22026)  newly fixed=0 converted=0 joined=0 canon-removed=30264 t=160.7s
+  [181s] nodes=49 closed=0 branched=47 maxdepth=29 passes=45189 done=0.000e+00
+  [201s] nodes=87 closed=9 branched=76 maxdepth=42 passes=77890 done=1.864e-09
+  [221s] nodes=134 closed=34 branched=98 maxdepth=45 passes=118517 done=3.729e-09
+  [241s] nodes=176 closed=52 branched=122 maxdepth=46 passes=156246 done=5.593e-09
+  [261s] nodes=222 closed=78 branched=142 maxdepth=47 passes=195850 done=1.025e-08
+  [281s] nodes=264 closed=100 branched=162 maxdepth=47 passes=233828 done=5.961e-08
+  [301s] nodes=303 closed=118 branched=183 maxdepth=47 passes=268091 done=1.202e-07
+  [321s] nodes=346 closed=138 branched=206 maxdepth=49 passes=305129 done=1.304e-07
+  [341s] nodes=388 closed=160 branched=226 maxdepth=52 passes=343292 done=1.788e-07
+  [362s] nodes=435 closed=186 branched=247 maxdepth=52 passes=383352 done=2.086e-07
+  [382s] nodes=480 closed=209 branched=269 maxdepth=52 passes=423150 done=2.384e-07
+  [402s] nodes=521 closed=227 branched=292 maxdepth=52 passes=460608 done=2.999e-07
+  [422s] nodes=566 closed=250 branched=314 maxdepth=52 passes=499375 done=3.278e-07
+  [442s] nodes=612 closed=271 branched=339 maxdepth=53 passes=537778 done=3.504e-07
+  [462s] nodes=660 closed=297 branched=361 maxdepth=53 passes=576122 done=3.874e-07
+  [482s] nodes=700 closed=314 branched=384 maxdepth=53 passes=612231 done=4.773e-07
+  [502s] nodes=742 closed=339 branched=401 maxdepth=53 passes=651259 done=5.067e-07
+  [522s] nodes=793 closed=366 branched=425 maxdepth=53 passes=690626 done=5.961e-07
+# chunk n10_N22797_run002 start 2026-12-04T13:14:34Z
+resumed from /home/user/Egyptian-Fraction/runs/n10/N22797.ckpt: 64 open nodes, 825 nodes done, done fraction 0.000001
+  [23s] nodes=865 closed=395 branched=468 maxdepth=46 passes=35330 done=7.171e-07
+  [43s] nodes=911 closed=413 branched=496 maxdepth=50 passes=75384 done=7.171e-07
+  [63s] nodes=965 closed=442 branched=521 maxdepth=51 passes=116721 done=7.171e-07
+  [83s] nodes=1012 closed=470 branched=540 maxdepth=51 passes=156577 done=7.171e-07
+  [103s] nodes=1060 closed=492 branched=566 maxdepth=51 passes=198390 done=7.171e-07
+  [123s] nodes=1101 closed=511 branched=588 maxdepth=51 passes=234929 done=7.171e-07
+  [143s] nodes=1150 closed=535 branched=613 maxdepth=51 passes=274631 done=7.171e-07
+  [164s] nodes=1204 closed=564 branched=638 maxdepth=51 passes=317379 done=7.171e-07
+  [184s] nodes=1245 closed=582 branched=661 maxdepth=51 passes=353985 done=7.172e-07
+  [204s] nodes=1293 closed=603 branched=688 maxdepth=53 passes=393352 done=7.172e-07
+  [224s] nodes=1344 closed=630 branched=712 maxdepth=54 passes=433569 done=7.172e-07
+  [244s] nodes=1393 closed=656 branched=735 maxdepth=54 passes=476241 done=7.172e-07
+  [264s] nodes=1440 closed=681 branched=757 maxdepth=54 passes=515461 done=7.172e-07
+  [284s] nodes=1486 closed=701 branched=783 maxdepth=54 passes=555118 done=7.172e-07
+  [304s] nodes=1533 closed=729 branched=802 maxdepth=54 passes=593563 done=7.172e-07
+  [324s] nodes=1583 closed=749 branched=832 maxdepth=54 passes=634102 done=7.172e-07
+  [344s] nodes=1635 closed=779 branched=854 maxdepth=54 passes=676350 done=7.172e-07
+  [364s] nodes=1682 closed=803 branched=877 maxdepth=54 passes=717186 done=7.172e-07
+  [384s] nodes=1723 closed=825 branched=896 maxdepth=54 passes=756677 done=7.172e-07
+  [404s] nodes=1770 closed=848 branched=920 maxdepth=54 passes=797497 done=7.172e-07
+  [425s] nodes=1812 closed=867 branched=943 maxdepth=54 passes=833912 done=7.172e-07
+  [445s] nodes=1859 closed=889 branched=968 maxdepth=54 passes=873612 done=7.172e-07
+  [465s] nodes=1906 closed=912 branched=992 maxdepth=54 passes=914813 done=7.172e-07
+  [485s] nodes=1950 closed=935 branched=1013 maxdepth=54 passes=955469 done=7.172e-07
+  [505s] nodes=1997 closed=960 branched=1035 maxdepth=54 passes=997628 done=7.172e-07
+  [525s] nodes=2062 closed=992 branched=1068 maxdepth=54 passes=1049614 done=7.172e-07
+# chunk n10_N22797_run003 start 2026-12-04T13:23:31Z
+resumed from /home/user/Egyptian-Fraction/runs/n10/N22797.ckpt: 76 open nodes, 2101 nodes done, done fraction 0.000001
+  [23s] nodes=2164 closed=1042 branched=1120 maxdepth=54 passes=58884 done=7.172e-07
+  [43s] nodes=2215 closed=1068 branched=1145 maxdepth=54 passes=102288 done=7.172e-07
+  [63s] nodes=2266 closed=1097 branched=1167 maxdepth=54 passes=144416 done=7.172e-07
+  [83s] nodes=2315 closed=1120 branched=1193 maxdepth=54 passes=185109 done=7.172e-07
+  [103s] nodes=2359 closed=1142 branched=1215 maxdepth=54 passes=221599 done=7.172e-07
+  [123s] nodes=2393 closed=1161 branched=1230 maxdepth=54 passes=250095 done=7.172e-07
+  [143s] nodes=2422 closed=1175 branched=1245 maxdepth=54 passes=276428 done=7.172e-07
+  [163s] nodes=2446 closed=1182 branched=1262 maxdepth=54 passes=300756 done=7.172e-07
+  [184s] nodes=2479 closed=1198 branched=1279 maxdepth=54 passes=327864 done=7.172e-07
+  [204s] nodes=2515 closed=1217 branched=1296 maxdepth=54 passes=355413 done=7.172e-07
+  [224s] nodes=2549 closed=1239 branched=1308 maxdepth=54 passes=382344 done=7.172e-07
+  [244s] nodes=2572 closed=1248 branched=1322 maxdepth=54 passes=405467 done=7.172e-07
+  [264s] nodes=2603 closed=1265 branched=1336 maxdepth=54 passes=431904 done=7.172e-07
+  [284s] nodes=2636 closed=1281 branched=1353 maxdepth=54 passes=457131 done=7.172e-07
+  [304s] nodes=2661 closed=1293 branched=1366 maxdepth=54 passes=483515 done=7.172e-07
+  [324s] nodes=2693 closed=1311 branched=1380 maxdepth=54 passes=510135 done=7.172e-07
+  [344s] nodes=2723 closed=1327 branched=1394 maxdepth=54 passes=536297 done=7.172e-07
+  [364s] nodes=2751 closed=1339 branched=1410 maxdepth=54 passes=561962 done=7.172e-07

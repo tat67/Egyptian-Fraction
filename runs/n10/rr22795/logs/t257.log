@@ -20,3 +20,18 @@ root round 11: gap=0.9712 el  free=3812  blocks=173 (list 148, options 2584, opt
   [70s] nodes=69 closed=32 branched=36 maxdepth=10 passes=86756 done=2.070e-01
   [90s] nodes=156 closed=76 branched=79 maxdepth=13 passes=146967 done=2.812e-01
   [110s] nodes=240 closed=118 branched=121 maxdepth=19 passes=212586 done=2.969e-01
+# 2026-12-04T12:34:45Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22795 out=runs/n10/rr22795/work/t257 threads=1 slimit=60.0 rootiters=1500 fixfile=runs/n10/rr22795/fix/t257.fix relcache=/home/user/Egyptian-Fraction/runs/n10/rr22795/relations.bin
+resumed from runs/n10/rr22795/work/t257.ckpt: 5 open nodes, 240 nodes done, done fraction 0.296875
+  [26s] nodes=306 closed=151 branched=154 maxdepth=13 passes=50759 done=4.043e-01
+  [46s] nodes=367 closed=181 branched=185 maxdepth=13 passes=98398 done=4.531e-01
+  [67s] nodes=430 closed=210 branched=219 maxdepth=19 passes=142795 done=5.005e-01
+# 2026-12-04T12:38:16Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22795 out=runs/n10/rr22795/work/t257 threads=1 slimit=60.0 rootiters=1500 fixfile=runs/n10/rr22795/fix/t257.fix relcache=/home/user/Egyptian-Fraction/runs/n10/rr22795/relations.bin
+resumed from runs/n10/rr22795/work/t257.ckpt: 11 open nodes, 430 nodes done, done fraction 0.500488
+  [25s] nodes=496 closed=243 branched=252 maxdepth=18 passes=48777 done=5.023e-01
+  [45s] nodes=566 closed=277 branched=288 maxdepth=18 passes=101977 done=5.034e-01
+  [65s] nodes=626 closed=308 branched=317 maxdepth=18 passes=148458 done=5.060e-01
+# 2026-12-04T12:39:21Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22795 out=runs/n10/rr22795/work/t257 dumpfix=runs/n10/rr22795/fix/tmp_t257 dumprel=4 threads=1 quiet=1
+# 2026-12-04T12:39:27Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22795 out=runs/n10/rr22795/work/t257 threads=1 slimit=60.0 rootiters=1500 fixfile=runs/n10/rr22795/fix/t257.fix relcache=/home/user/Egyptian-Fraction/runs/n10/rr22795/relations.bin
+resumed from runs/n10/rr22795/work/t257.ckpt: 6 open nodes, 626 nodes done, done fraction 0.990417
+  [27s] nodes=690 closed=340 branched=349 maxdepth=20 passes=44709 done=9.924e-01
+  [47s] nodes=756 closed=372 branched=383 maxdepth=21 passes=91917 done=9.961e-01

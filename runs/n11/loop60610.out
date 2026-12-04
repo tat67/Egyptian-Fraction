@@ -1,0 +1,2 @@
+target=11 K=60610 mode=witness UNDECIDED open=45 nodes=44 closed=0 branched=44 maxdepth=13 done=0.000000e+00 passes=45322 cpu=531.2 wall=539.2
+target=11 K=60610 mode=witness UNDECIDED open=568 nodes=567 closed=0 branched=567 maxdepth=149 done=0.000000e+00 passes=149511 cpu=1215.6 wall=1076.5

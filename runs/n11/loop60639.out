@@ -3,3 +3,11 @@ target=11 K=60639 mode=witness UNDECIDED open=603 nodes=602 closed=0 branched=60
 target=11 K=60639 mode=witness UNDECIDED open=1010 nodes=1009 closed=0 branched=1009 maxdepth=259 done=0.000000e+00 passes=115827 cpu=2132.6 wall=1611.3
 target=11 K=60639 mode=witness UNDECIDED open=1655 nodes=1654 closed=0 branched=1654 maxdepth=423 done=0.000000e+00 passes=173547 cpu=3009.5 wall=2147.5
 target=11 K=60639 mode=witness UNDECIDED open=2565 nodes=2564 closed=0 branched=2564 maxdepth=661 done=0.000000e+00 passes=234427 cpu=4060.5 wall=2683.3
+target=11 K=60639 mode=witness UNDECIDED open=3296 nodes=3295 closed=0 branched=3295 maxdepth=848 done=0.000000e+00 passes=196179 cpu=4943.6 wall=3220.8
+target=11 K=60639 mode=witness UNDECIDED open=4091 nodes=4090 closed=0 branched=4090 maxdepth=1058 done=0.000000e+00 passes=217308 cpu=5947.9 wall=3757.0
+target=11 K=60639 mode=witness UNDECIDED open=5027 nodes=5026 closed=0 branched=5026 maxdepth=1304 done=0.000000e+00 passes=260957 cpu=7044.9 wall=4292.9
+target=11 K=60639 mode=witness UNDECIDED open=6083 nodes=6082 closed=0 branched=6082 maxdepth=1579 done=0.000000e+00 passes=285727 cpu=8101.3 wall=4828.5
+target=11 K=60639 mode=witness UNDECIDED open=7033 nodes=7032 closed=0 branched=7032 maxdepth=1834 done=0.000000e+00 passes=262153 cpu=9137.2 wall=5364.2
+target=11 K=60639 mode=witness UNDECIDED open=7854 nodes=7853 closed=0 branched=7853 maxdepth=2084 done=0.000000e+00 passes=278265 cpu=10182.5 wall=5899.9
+target=11 K=60639 mode=witness UNDECIDED open=8435 nodes=8434 closed=0 branched=8434 maxdepth=2260 done=0.000000e+00 passes=211639 cpu=11043.8 wall=6436.4
+runs/loop.sh: line 17: unexpected EOF while looking for matching `"'

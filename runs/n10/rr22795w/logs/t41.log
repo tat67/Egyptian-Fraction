@@ -1,0 +1,21 @@
+# 2026-12-04T14:07:53Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22795 out=runs/n10/rr22795w/work/t41 threads=1 slimit=60.0 rootiters=1500 fixfile=runs/n10/rr22795w/fix/t41.fix nodom=1 nocanon=1
+fixfile runs/n10/rr22795w/fix/t41.fix: 6730 fixings
+target=10 K=22795 mode=witness |U|=17220 blocks=299 slots=48275 Dhi=18157819874948 (1470.495/K)
+phase A rep 0: LB-Dhi=-31935645120 newly fixed=288 t=10.4s
+phase A rep 1: LB-Dhi=-31808841524 newly fixed=13 t=13.0s
+phase A rep 2: LB-Dhi=-31680859699 newly fixed=13 t=15.7s
+root round 0: gap=2.5049 el  free=10067  blocks=261 (list 191, options 38410, option cells 195106)  newly fixed=108 converted=191 joined=0 canon-removed=0 t=19.5s
+root round 1: gap=2.4631 el  free=9790  blocks=261 (list 191, options 4460, option cells 18491)  newly fixed=277 converted=0 joined=0 canon-removed=0 t=22.3s
+root round 2: gap=2.4311 el  free=9721  blocks=261 (list 193, options 10020, option cells 46716)  newly fixed=69 converted=2 joined=0 canon-removed=0 t=25.0s
+root round 3: gap=2.4016 el  free=9655  blocks=261 (list 193, options 4384, option cells 17999)  newly fixed=66 converted=0 joined=0 canon-removed=0 t=27.9s
+root round 4: gap=2.3789 el  free=9611  blocks=261 (list 194, options 7165, option cells 32001)  newly fixed=44 converted=1 joined=0 canon-removed=0 t=30.4s
+root round 5: gap=2.3622 el  free=9576  blocks=261 (list 194, options 4331, option cells 17711)  newly fixed=35 converted=0 joined=0 canon-removed=0 t=33.1s
+root round 6: gap=2.3472 el  free=9534  blocks=261 (list 195, options 7197, option cells 31127)  newly fixed=42 converted=1 joined=0 canon-removed=0 t=35.3s
+root round 7: gap=2.3366 el  free=9509  blocks=261 (list 196, options 7506, option cells 34066)  newly fixed=25 converted=1 joined=0 canon-removed=0 t=38.1s
+root round 8: gap=2.3275 el  free=9474  blocks=261 (list 196, options 4576, option cells 18609)  newly fixed=35 converted=0 joined=0 canon-removed=0 t=40.9s
+root round 9: gap=2.3174 el  free=9455  blocks=261 (list 196, options 4529, option cells 18397)  newly fixed=19 converted=0 joined=0 canon-removed=0 t=43.6s
+root round 10: gap=2.3093 el  free=9435  blocks=261 (list 196, options 4493, option cells 18230)  newly fixed=20 converted=0 joined=0 canon-removed=0 t=46.3s
+root round 11: gap=2.3013 el  free=9417  blocks=261 (list 196, options 4454, option cells 18057)  newly fixed=18 converted=0 joined=0 canon-removed=0 t=49.0s
+  [69s] nodes=37 closed=7 branched=29 maxdepth=26 passes=52947 done=2.384e-07
+  [89s] nodes=68 closed=20 branched=47 maxdepth=31 passes=82284 done=4.806e-07
+  [109s] nodes=117 closed=45 branched=71 maxdepth=39 passes=116458 done=4.834e-07

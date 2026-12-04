@@ -46,3 +46,44 @@ rr22795_reconcile_2026-12-04T12:19:32Z,2,2026-12-04T11:43:57Z,2026-12-04T12:19:2
 rr60592_reconcile_2026-12-04T12:19:32Z,2-n11,2026-12-04T11:01:49Z,2026-12-04T11:41:12Z,0.0,164.2,4.5,0,runs/rr_driver.py run runs/n11/rr60592 (correction row: solver calls of invocations that were stopped before writing their row; see runs.csv there)
 n11_N60639_run004,2-n11,2026-12-04T12:11:06Z,2026-12-04T12:20:02Z,536.4,874.9,2.2,0,./ef witness 11 60639 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n11/N60639 nodom=1
 n11_N60639_run005,2-n11,2026-12-04T12:20:04Z,2026-12-04T12:29:00Z,536.4,1048.1,3.4,0,./ef witness 11 60639 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n11/N60639 nodom=1
+n11_N60639_run006,2-n11,2026-12-04T12:29:02Z,2026-12-04T12:38:00Z,538.0,879.1,4.3,0,./ef witness 11 60639 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n11/N60639 nodom=1
+rr22795_reconcile_2026-12-04T12:43:14Z,2,2026-12-04T11:43:57Z,2026-12-04T12:42:49Z,0.0,2443.3,96.2,0,runs/rr_driver.py run runs/n10/rr22795 (correction row: solver calls of invocations that were stopped before writing their row; see runs.csv there)
+n11_N60639_run007,2-n11,2026-12-04T12:38:03Z,2026-12-04T12:47:00Z,536.7,999.3,5.3,0,./ef witness 11 60639 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n11/N60639 nodom=1
+n10_N22795_rr003,2,2026-12-04T12:43:20Z,2026-12-04T12:55:44Z,743.5,1377.2,87.6,0,"runs/rr_driver.py run runs/n10/rr22795 (24 solver calls, see runs.csv there)"
+n11_N60639_run008,2-n11,2026-12-04T12:47:04Z,2026-12-04T12:56:00Z,536.6,1091.1,6.4,0,./ef witness 11 60639 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n11/N60639 nodom=1
+n10_N22800_run001,2,2026-12-04T12:55:57Z,2026-12-04T13:04:01Z,484.0,486.7,4.1,0,./ef witness 10 22800 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22800 threads=2
+n10_N22802_run001,2,2026-12-04T12:55:57Z,2026-12-04T13:04:53Z,535.7,584.7,5.3,0,./ef witness 10 22802 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22802 threads=2
+n11_N60639_run009,2-n11,2026-12-04T12:56:06Z,2026-12-04T13:05:03Z,536.4,1047.8,9.2,0,./ef witness 11 60639 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n11/N60639 nodom=1
+n11_N60639_run010,2-n11,2026-12-04T13:05:10Z,2026-12-04T13:14:06Z,536.7,1024.7,11.9,0,./ef witness 11 60639 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n11/N60639 nodom=1
+n10_N22797_run001,2,2026-12-04T13:05:12Z,2026-12-04T13:14:07Z,535.2,532.6,5.3,0,./ef witness 10 22797 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22797 threads=2
+n10_N22796_run001,2,2026-12-04T13:05:12Z,2026-12-04T13:14:07Z,535.4,537.1,4.4,0,./ef witness 10 22796 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22796 threads=2
+n11_N60639_run011,2-n11,2026-12-04T13:14:15Z,2026-12-04T13:23:12Z,536.7,1038.2,7.7,0,./ef witness 11 60639 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n11/N60639 nodom=1
+n10_N22796_run002,2,2026-12-04T13:14:34Z,2026-12-04T13:23:29Z,535.4,535.9,0.2,0,./ef witness 10 22796 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22796 threads=2
+n10_N22797_run002,2,2026-12-04T13:14:34Z,2026-12-04T13:23:30Z,535.8,538.8,0.2,0,./ef witness 10 22797 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22797 threads=2
+n10_N22800_cal_nodom_nocanon,2,2026-12-04T13:25:11Z,2026-12-04T13:29:02Z,231.4,148.0,2.1,0,./ef witness 10 22800 threads=2 tlimit=900 nodom=1 nocanon=1 out=/tmp/claude-0/s/916193800111/scratchpad/cal/b
+n11_N60639_run012,2-n11,2026-12-04T13:23:22Z,2026-12-04T13:32:19Z,537.4,854.6,7.3,0,./ef witness 11 60639 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n11/N60639 nodom=1
+n10_N22797_run101,2,2026-12-04T13:29:53Z,2026-12-04T13:38:49Z,536.0,546.6,3.7,0,./ef witness 10 22797 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22797w threads=2 nodom=1 nocanon=1
+n10_N22796_run101,2,2026-12-04T13:29:53Z,2026-12-04T13:38:49Z,536.1,549.2,3.9,0,./ef witness 10 22796 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22796w threads=2 nodom=1 nocanon=1
+n10_N22795_run101,2,2026-12-04T13:29:53Z,2026-12-04T13:38:49Z,536.2,557.4,3.3,0,./ef witness 10 22795 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22795w threads=2 nodom=1 nocanon=1
+n11_N60600_run001,2-n11,2026-12-04T13:37:22Z,2026-12-04T13:46:21Z,538.2,959.9,13.4,0,./ef witness 11 60600 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n11/N60600 nodom=1 nocanon=1
+n10_N22797_run102,2,2026-12-04T13:38:49Z,2026-12-04T13:47:44Z,535.4,384.5,0.2,0,./ef witness 10 22797 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22797w threads=2 nodom=1 nocanon=1
+n10_N22795_run102,2,2026-12-04T13:38:49Z,2026-12-04T13:47:45Z,536.2,383.7,0.2,0,./ef witness 10 22795 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22795w threads=2 nodom=1 nocanon=1
+n10_N22796_run102,2,2026-12-04T13:38:49Z,2026-12-04T13:47:46Z,536.6,383.8,0.2,0,./ef witness 10 22796 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22796w threads=2 nodom=1 nocanon=1
+n11_N60600_run002,2-n11,2026-12-04T13:46:22Z,2026-12-04T13:55:19Z,537.3,1047.6,1.2,0,./ef witness 11 60600 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n11/N60600 nodom=1 nocanon=1
+n10_N22797_run103,2,2026-12-04T13:47:45Z,2026-12-04T13:56:41Z,535.9,358.3,0.1,0,./ef witness 10 22797 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22797w threads=2 nodom=1 nocanon=1
+n10_N22796_run103,2,2026-12-04T13:47:46Z,2026-12-04T13:56:41Z,535.2,356.3,0.1,0,./ef witness 10 22796 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22796w threads=2 nodom=1 nocanon=1
+n10_N22795_run103,2,2026-12-04T13:47:46Z,2026-12-04T13:56:42Z,536.0,356.5,0.1,0,./ef witness 10 22795 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22795w threads=2 nodom=1 nocanon=1
+n11_N60600_run003,2-n11,2026-12-04T13:55:20Z,2026-12-04T14:04:19Z,539.4,868.0,1.2,0,./ef witness 11 60600 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n11/N60600 nodom=1 nocanon=1
+n10_N22797_run104,2,2026-12-04T13:56:41Z,2026-12-04T14:05:37Z,536.0,406.7,0.1,0,./ef witness 10 22797 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22797w threads=2 nodom=1 nocanon=1
+n10_N22796_run104,2,2026-12-04T13:56:42Z,2026-12-04T14:05:38Z,536.5,408.2,0.1,0,./ef witness 10 22796 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22796w threads=2 nodom=1 nocanon=1
+n11_N60600_run004,2-n11,2026-12-04T14:04:21Z,2026-12-04T14:13:19Z,538.4,643.6,1.1,0,./ef witness 11 60600 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n11/N60600 nodom=1 nocanon=1
+n10_N22797_run105,2,2026-12-04T14:05:38Z,2026-12-04T14:14:33Z,535.6,310.4,0.2,0,./ef witness 10 22797 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22797w threads=2 nodom=1 nocanon=1
+n10_N22796_run105,2,2026-12-04T14:05:39Z,2026-12-04T14:14:34Z,535.7,310.4,0.1,0,./ef witness 10 22796 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22796w threads=2 nodom=1 nocanon=1
+n11_N60610_run001,2-n11,2026-12-04T14:10:20Z,2026-12-04T14:19:20Z,539.3,516.6,14.6,0,./ef witness 11 60610 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n11/N60610 nodom=1 nocanon=1
+n10_N22796_run003,2,2026-12-04T13:23:30Z,2026-12-04T13:29:20Z,350.0,350.0,0.0,killed,ESTIMATE (chunk stopped by hand; no rusage record; cpu estimated from the rate of the previous chunk): ./ef witness 10 22796 threads=2
+n10_N22797_run003,2,2026-12-04T13:23:30Z,2026-12-04T13:29:20Z,350.0,350.0,0.0,killed,ESTIMATE (chunk stopped by hand; no rusage record; cpu estimated from the rate of the previous chunk): ./ef witness 10 22797 threads=2
+n10_N22800_cal_nodom,2,2026-12-04T13:25:11Z,2026-12-04T13:29:50Z,279.0,181.0,0.0,killed,ESTIMATE (calibration run stopped by hand; cpu estimated from the rate of the sibling run): ./ef witness 10 22800 threads=2 nodom=1
+n10_N22796_run106,2,2026-12-04T14:14:35Z,2026-12-04T14:20:10Z,335.0,194.0,0.0,killed,ESTIMATE (chunk stopped by hand; no rusage record; cpu estimated from the rate of the previous chunk): ./ef witness 10 22796 threads=2 nodom=1 nocanon=1
+n10_N22797_run106,2,2026-12-04T14:14:35Z,2026-12-04T14:20:10Z,335.0,194.0,0.0,killed,ESTIMATE (chunk stopped by hand; no rusage record; cpu estimated from the rate of the previous chunk): ./ef witness 10 22797 threads=2 nodom=1 nocanon=1
+n11_N60600_run005,2-n11,2026-12-04T14:13:20Z,2026-12-04T14:22:21Z,541.0,575.5,1.3,0,./ef witness 11 60600 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n11/N60600 nodom=1 nocanon=1
+n11_N60610_run002,2-n11,2026-12-04T14:19:20Z,2026-12-04T14:28:17Z,537.4,683.3,1.2,0,./ef witness 11 60610 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n11/N60610 nodom=1 nocanon=1

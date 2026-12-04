@@ -28,27 +28,27 @@
 
 ## Token usage (refreshed at every milestone)
 
-Token usage as of 2026-12-04T12:30:06Z (source: 1 transcript file(s) under ~/.claude/projects/, models: claude-fable-5-2)
+Token usage as of 2026-12-04T14:29:57Z (source: 1 transcript file(s) under ~/.claude/projects/, models: claude-fable-5-2)
 
 | scope | API calls | input | output | cache write 5m | cache write 1h | cache read | estimated credit usage (USD) |
 |---|---|---|---|---|---|---|---|
-| TOTAL | 328 | 631 | 722,419 | 0 | 1,316,048 | 75,352,588 | 65.03 |
+| TOTAL | 388 | 745 | 787,128 | 0 | 1,425,495 | 85,217,941 | 71.34 |
 | Phase 1 (algorithms, gates, benchmarks) [2026-12-04T03:04:00Z .. 2026-12-04T05:34:46Z] | 127 | 245 | 418,935 | 0 | 780,436 | 25,490,405 | 34.34 |
-| Phase 2, n = 10 [2026-12-04T05:34:46Z .. now] | 201 | 386 | 303,484 | 0 | 535,612 | 49,862,183 | 30.68 |
+| Phase 2, n = 10 [2026-12-04T05:34:46Z .. now] | 261 | 500 | 368,193 | 0 | 645,059 | 59,727,536 | 37.00 |
 
 Prices used (claude-fable-5-2, USD per MTok): input 8.0, output 40.0, cache write 5m 10.0, cache write 1h 16.0, cache read 0.2; source https://platform.claude.com/docs/en/about-claude/pricing (retrieved 2026-12-04T05:10Z).
 The cost column is an **estimate** (estimated credit usage); the authoritative figure is the account's usage/billing page.
 
 ## CPU time of the heavy computations (from runs/cpu_time.csv, getrusage of each run)
 
-As of 2026-12-04T12:30:06Z; 47 recorded runs.
+As of 2026-12-04T14:29:57Z; 88 recorded runs.
 
 | phase label | runs | wall seconds | cpu seconds (user+sys) | cpu hours |
 |---|---|---|---|---|
 | 1 | 4 | 524 | 893 | 0.25 |
-| 2 | 32 | 22159 | 59703 | 16.58 |
-| 2-n11 | 11 | 9580 | 14359 | 3.99 |
-| TOTAL | 47 | 32262 | 74955 | 20.82 |
+| 2 | 59 | 34912 | 73686 | 20.47 |
+| 2-n11 | 25 | 17110 | 26674 | 7.41 |
+| TOTAL | 88 | 52545 | 101254 | 28.13 |
 
 Phase labels: 1 = Phase 1 (gates, benchmarks), 2 = Phase 2 n = 10, 2-n11 = Phase 2 n = 11.  Short development
 experiments (a few seconds to minutes each, run directly from the shell) are not all in the csv; see RESULT.md.

@@ -1,0 +1,25 @@
+# 2026-12-04T12:33:25Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22795 out=runs/n10/rr22795/work/t286 threads=1 slimit=60.0 rootiters=1500 fixfile=runs/n10/rr22795/fix/t286.fix relcache=/home/user/Egyptian-Fraction/runs/n10/rr22795/relations.bin
+fixfile runs/n10/rr22795/fix/t286.fix: 14807 fixings
+target=10 K=22795 mode=witness |U|=17220 blocks=299 slots=48275 Dhi=18157819874948 (1470.495/K)
+phase A rep 0: LB-Dhi=-8341039927 newly fixed=34 t=16.5s
+phase A rep 1: LB-Dhi=-8190655619 newly fixed=8 t=20.5s
+phase A rep 2: LB-Dhi=-8162058750 newly fixed=1 t=24.2s
+dominance: relations 1->2: 4, 1->3: 0, 2->2: 1036; clauses over free elements: 832 (2212 literals) t=0.1s
+root round 0: gap=0.6595 el  free=2369  blocks=146 (list 129, options 10668, option cells 46061)  newly fixed=0 converted=131 joined=2 canon-removed=63 t=25.9s
+root round 1: gap=0.6462 el  free=2235  blocks=146 (list 130, options 5336, option cells 22496)  newly fixed=134 converted=1 joined=0 canon-removed=70 t=27.6s
+root round 2: gap=0.6356 el  free=2206  blocks=146 (list 131, options 5825, option cells 25876)  newly fixed=29 converted=1 joined=0 canon-removed=72 t=29.4s
+root round 3: gap=0.6283 el  free=2160  blocks=144 (list 129, options 3217, option cells 12510)  newly fixed=46 converted=0 joined=2 canon-removed=72 t=30.9s
+root round 4: gap=0.6225 el  free=2141  blocks=144 (list 129, options 3137, option cells 12143)  newly fixed=19 converted=0 joined=0 canon-removed=72 t=32.4s
+root round 5: gap=0.6180 el  free=2127  blocks=144 (list 130, options 6023, option cells 21788)  newly fixed=14 converted=1 joined=0 canon-removed=79 t=34.1s
+root round 6: gap=0.6147 el  free=2107  blocks=144 (list 130, options 3400, option cells 12811)  newly fixed=20 converted=0 joined=0 canon-removed=79 t=35.5s
+root round 7: gap=0.6113 el  free=2089  blocks=144 (list 130, options 3353, option cells 12611)  newly fixed=18 converted=0 joined=0 canon-removed=79 t=37.1s
+root round 8: gap=0.6088 el  free=2080  blocks=144 (list 130, options 3324, option cells 12494)  newly fixed=9 converted=0 joined=0 canon-removed=79 t=38.4s
+root round 9: gap=0.6066 el  free=2071  blocks=144 (list 130, options 3300, option cells 12395)  newly fixed=9 converted=0 joined=0 canon-removed=79 t=40.0s
+root round 10: gap=0.6037 el  free=2065  blocks=144 (list 130, options 3262, option cells 12245)  newly fixed=6 converted=0 joined=0 canon-removed=79 t=41.5s
+root round 11: gap=0.6013 el  free=2056  blocks=144 (list 130, options 3225, option cells 12089)  newly fixed=9 converted=0 joined=0 canon-removed=79 t=43.0s
+  [63s] nodes=101 closed=44 branched=56 maxdepth=15 passes=99810 done=3.760e-02
+  [83s] nodes=206 closed=92 branched=113 maxdepth=15 passes=177415 done=2.188e-01
+# 2026-12-04T12:35:08Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22795 out=runs/n10/rr22795/work/t286 threads=1 slimit=60.0 rootiters=1500 fixfile=runs/n10/rr22795/fix/t286.fix relcache=/home/user/Egyptian-Fraction/runs/n10/rr22795/relations.bin
+resumed from runs/n10/rr22795/work/t286.ckpt: 7 open nodes, 327 nodes done, done fraction 0.360352
+  [27s] nodes=430 closed=186 branched=243 maxdepth=14 passes=70442 done=5.503e-01
+  [47s] nodes=533 closed=236 branched=296 maxdepth=15 passes=136284 done=9.062e-01
