@@ -7,3 +7,7 @@
 2026-12-04T05:15Z   gate 2 (n=10): witness at N=22820 found by the new solver (2039 nodes, 222 s) and verified
 2026-12-04T05:34:46Z phase 1 end; PHASE 2, n=10 start.  N=22792 infeasible, N=22793 infeasible, N=22794 in progress
 2026-12-04T05:45Z   n=10 N=22794: 34300 nodes, done fraction 4.1e-2, ~60 nodes/s (4 threads); ETA of a full decision roughly 9-15 h (very uncertain)
+2026-12-04T06:14Z   n=11: N=60590 infeasible (run n11_N60590_run001, closed during root tightening, 304 s)  -> a(11) >= 60591
+2026-12-04T06:27Z   n=11: N=60591 undecided after 4615 nodes (root gap 0.89, done 4e-6 with the old per-node settings)
+2026-12-04T06:46Z   n=10 N=22794: per-node effort raised (100/40/8, then 200/80/16): done 5.7e-2 -> 1.26e-1 in one 9-min chunk; ETA 1-2 h
+2026-12-04T08:40:47Z   n=10 N=22794: in-tree search frozen after chunk 017 (160000 nodes, done 0.2245, 42 open nodes); switched to the re-rooting driver (NOTES.md §7): runs/n10/rr22794/

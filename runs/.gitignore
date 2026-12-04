@@ -1,3 +1,6 @@
-# large re-creatable solver state (root models and search checkpoints)
 *.model
 *.ckpt
+*.bak
+*.tmp
+# fix files of the re-rooting ledger are packed into fix.tar.xz at milestones
+n*/rr*/fix/

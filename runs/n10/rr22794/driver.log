@@ -1,0 +1,2 @@
+2026-12-04T08:40:51Z t0 split: 12 sub-tasks (t1..), 30 open nodes kept, moved weight 0.7656
+2026-12-04T08:40:57Z t10 closed (w=0.125 lvl=1 free=6961 cpu=4s): NONE (closed by the root Lagrangian bound) nodes=1 | open=12 closed=1 done=0.349486

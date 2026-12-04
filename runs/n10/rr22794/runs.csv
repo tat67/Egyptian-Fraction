@@ -1,0 +1,4 @@
+task,end_utc,wall_seconds,user_cpu_seconds,sys_cpu_seconds,exit_status,solver_args,result
+t0,2026-12-04T08:40:51Z,2.1,2.1,0.1,0,dumpfix=runs/n10/rr22794/fix/tmp_t0 dumprel=4 threads=1 quiet=1,"node 0 depth=7 weight=0.0078125 in=431 out=9823 free=6964 file=runs/n10/rr22794/fix/tmp_t0/node_000.fix
+node 1 depth=7 weight=0.0078125 in=432 out=9771 free=7015 file=runs/n10/rr22794/fix/tmp_t0/node_"
+t10,2026-12-04T08:40:57Z,6.0,4.4,0.0,0,threads=1 slimit=60.0 rootiters=1500 fixfile=runs/n10/rr22794/fix/t10.fix,target=10 K=22794 mode=witness NONE (closed by the root Lagrangian bound) nodes=1

@@ -17,16 +17,35 @@
 - **Phase 1 end / Phase 2 (n = 10) start: 2026-12-04T05:34:46Z** (Phase 1 wall time 2 h 30 min 30 s).
   Gates: 1 PASSED, 2 PASSED for n = 10 (witness at 22820 found by the new solver and verified;
   n = 11 at 60639 deferred, see NOTES.md §5), 3a/3b/3c PASSED (0 mismatches).
+- 2026-12-04T06:14Z: n = 11: N = 60590 proven infeasible (a(11) >= 60591); N = 60591 undecided so far.
+- 2026-12-04T08:08Z milestone: engine improvements gated and in production (per-node effort, level-profile DP cache,
+  deflected subgradient, multiplier-bound guard; NOTES.md §6).  N = 22794 in-tree search: done fraction 0.2245 after
+  17 chunks (160000 nodes, 7.35 cpu-hours).
+- 2026-12-04T08:41Z milestone: re-rooting driver (NOTES.md §7) started on the 42 open nodes of N = 22794.
 
 ## Token usage (refreshed at every milestone)
 
-Token usage as of 2026-12-04T05:55:13Z (source: 1 transcript file(s) under ~/.claude/projects/, models: claude-fable-5-2)
+Token usage as of 2026-12-04T08:40:57Z (source: 1 transcript file(s) under ~/.claude/projects/, models: claude-fable-5-2)
 
 | scope | API calls | input | output | cache write 5m | cache write 1h | cache read | estimated credit usage (USD) |
 |---|---|---|---|---|---|---|---|
-| TOTAL | 133 | 256 | 425,838 | 0 | 789,855 | 26,557,429 | 34.98 |
+| TOTAL | 249 | 481 | 633,214 | 0 | 1,137,799 | 52,885,706 | 54.11 |
 | Phase 1 (algorithms, gates, benchmarks) [2026-12-04T03:04:00Z .. 2026-12-04T05:34:46Z] | 127 | 245 | 418,935 | 0 | 780,436 | 25,490,405 | 34.34 |
-| Phase 2, n = 10 [2026-12-04T05:34:46Z .. now] | 6 | 11 | 6,903 | 0 | 9,419 | 1,067,024 | 0.64 |
+| Phase 2, n = 10 [2026-12-04T05:34:46Z .. now] | 122 | 236 | 214,279 | 0 | 357,363 | 27,395,301 | 19.77 |
 
 Prices used (claude-fable-5-2, USD per MTok): input 8.0, output 40.0, cache write 5m 10.0, cache write 1h 16.0, cache read 0.2; source https://platform.claude.com/docs/en/about-claude/pricing (retrieved 2026-12-04T05:10Z).
 The cost column is an **estimate** (estimated credit usage); the authoritative figure is the account's usage/billing page.
+
+## CPU time of the heavy computations (from runs/cpu_time.csv, getrusage of each run)
+
+As of 2026-12-04T08:40:57Z; 27 recorded runs.
+
+| phase label | runs | wall seconds | cpu seconds (user+sys) | cpu hours |
+|---|---|---|---|---|
+| 1 | 4 | 524 | 893 | 0.25 |
+| 2 | 20 | 8406 | 26622 | 7.40 |
+| 2-n11 | 3 | 1026 | 2151 | 0.60 |
+| TOTAL | 27 | 9956 | 29667 | 8.24 |
+
+Phase labels: 1 = Phase 1 (gates, benchmarks), 2 = Phase 2 n = 10, 2-n11 = Phase 2 n = 11.  Short development
+experiments (a few seconds to minutes each, run directly from the shell) are not all in the csv; see RESULT.md.

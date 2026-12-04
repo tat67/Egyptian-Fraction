@@ -1,0 +1,11 @@
+# 2026-12-04T08:40:52Z /home/user/Egyptian-Fraction/a101877/fast/ef_b5 witness 10 22794 out=runs/n10/rr22794/work/t9 threads=1 slimit=60.0 rootiters=1500 fixfile=runs/n10/rr22794/fix/t9.fix
+fixfile runs/n10/rr22794/fix/t9.fix: 10128 fixings
+target=10 K=22794 mode=witness |U|=17219 blocks=299 slots=48272 Dhi=18145471773315 (1469.430/K)
+phase A rep 0: LB-Dhi=-13052593785 newly fixed=1862 t=8.8s
+phase A rep 1: LB-Dhi=-12864197642 newly fixed=72 t=10.8s
+phase A rep 2: LB-Dhi=-12810153332 newly fixed=17 t=12.6s
+dominance: relations 1->2: 21, 1->3: 2, 2->2: 6689; clauses over free elements: 6059 (19616 literals) t=45.0s
+root round 0: gap=1.0132 el  free=5008  blocks=185 (list 157, options 14736, option cells 56463)  newly fixed=131 converted=157 joined=0 canon-removed=564 t=59.2s
+root round 1: gap=0.9928 el  free=4058  blocks=185 (list 158, options 5166, option cells 19278)  newly fixed=950 converted=1 joined=0 canon-removed=637 t=60.3s
+root round 2: gap=0.9761 el  free=3962  blocks=185 (list 158, options 2417, option cells 7852)  newly fixed=96 converted=0 joined=0 canon-removed=637 t=61.9s
+root round 3: gap=0.9602 el  free=3870  blocks=185 (list 158, options 2321, option cells 7506)  newly fixed=92 converted=0 joined=0 canon-removed=637 t=63.5s

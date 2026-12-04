@@ -32,7 +32,7 @@ static int THREADS=4;
 static double TLIMIT=1e18;
 static std::string PREFIX="";
 static bool needK=false;
-static int ROOTIT=6000, NODEIT=60, REIT=25, MAXROUNDS=4, STALL=30;
+static int ROOTIT=6000, NODEIT=200, REIT=80, MAXROUNDS=16, STALL=30;
 static size_t LISTCAP=3000;
 static int VERBOSE=1;
 static int NOCANON=0, NOLIST=0, NOJOIN=0, ROOTROUNDS=12, DIAG=0;
@@ -57,9 +57,19 @@ static bool consistentA(const EvalA& ev){
     return true;
 }
 // Polyak subgradient with adaptive target (as in a101877_v2)
+// Multiplier bound (needed for the "infinite" sentinel of the DPs): every evaluation uses multipliers with
+// sum over each block of |lambda| <= LAMSUM_LIMIT = INF/4.  Then every finite DP value lies in (-INF/4, INF/4) and
+// every value derived from an infeasible state stays >= 3/4 INF, so the tests "v >= INF/2" classify correctly
+// and no sum overflows.  The subgradient loops maintain the sums and stop (returning to the best multipliers seen,
+// which satisfied the bound) as soon as an update would violate it.
+static const i64 LAMSUM_LIMIT=INF/4;
+static std::vector<int> slotBlkA;
 static i64 optimizeA(std::vector<i64>& lam,const std::vector<signed char>& fix,int iters,EvalA& best,bool& cons){
     EvalA ev; i64 bestLB=-INF; std::vector<i64> bestLam=lam; cons=false;
     i64 delta=0; int noImp=0;
+    if(slotBlkA.size()!=NSLOT){ slotBlkA.assign(NSLOT,0); for(size_t i=0;i<B.size();++i) for(size_t k=0;k<B[i].xs.size();++k) slotBlkA[B[i].slotBase+k]=(int)i; }
+    std::vector<i64> sumAbs(B.size(),0); for(size_t id=0;id<NSLOT;++id){ i64 v=lam[id]; sumAbs[slotBlkA[id]]+= v<0? -v:v; }
+    for(i64 v: sumAbs) if(v>LAMSUM_LIMIT){ fprintf(stderr,"INTERNAL ERROR: multiplier bound violated on entry (phase A)\n"); abort(); }
     for(int it=0; it<iters; ++it){
         evalAllA(lam,fix,ev,nullptr,nullptr);
         if(ev.infeasible){ best=ev; best.infeasible=true; return INF; }
@@ -78,7 +88,9 @@ static i64 optimizeA(std::vector<i64>& lam,const std::vector<signed char>& fix,i
         }
         if(gg==0) break;
         i64 step=(i64)((target-ev.LB)/gg); if(step<1) step=1;
-        for(auto& g: gs) lam[g.first]+=step*g.second;
+        bool over=false;
+        for(auto& g: gs){ i64 o=lam[g.first], nw=o+step*g.second; lam[g.first]=nw; i64& sa=sumAbs[slotBlkA[g.first]]; sa+=(nw<0? -nw:nw)-(o<0? -o:o); if(sa>LAMSUM_LIMIT) over=true; }
+        if(over) break;
     }
     lam=bestLam;
     return bestLB;
@@ -90,7 +102,7 @@ struct CBlock {
     std::vector<int> el;           // compact element ids (all elements of the block)
     std::vector<i64> lam0;         // builder copy of the multipliers
     int tgt0=0; std::vector<int> coef, lvl, lc;     // DP data (single-prime blocks): full coefficient, valuation, level coefficient
-    Blk dp; std::vector<int> dpIdx; std::vector<std::pair<int,signed char>> fx; // compiled level DP over the elements that are free at the root
+    Blk dp; std::vector<int> dpIdx, dpOf; std::vector<std::pair<int,signed char>> fx; // compiled level DP over the elements that are free at the root (dpOf: local k -> DP index or -1)
     bool isList=false;
     int nOpt=0; std::vector<int> optStart, optEl;    // list form (CSR over local positions)
     std::vector<u64> elMask;       // [k*words+w]: options containing local element k
@@ -110,11 +122,21 @@ struct Node {
     int depth=0;
     double weight=1.0;             // fraction of the search tree below this node (for progress only)
 };
+// Prefix cache of one DP block (per thread).  The level DP processes the block's elements level by level
+// (valuation descending); inside a level the order is free.  Elements whose multiplier has changed in a recent
+// pass ("volatile") are ordered last inside their level, and the forward tables of all positions are kept,
+// so a pass in which only volatile multipliers changed restarts at the first volatile position q0 instead
+// of position 0.  The result is the same exact block minimum (checked against the full DP with incr=3).
+struct DPStep { int kind, k, v, lvl; size_t off; };            // kind 0: one element (DP index k); kind 1: profile of level lvl
+struct DPLevel { int v=0, S=0, lastR=-1; std::vector<int> stab; std::vector<i64> prof, ptab; };
+struct DPC { std::vector<char> vol; std::vector<DPStep> steps; std::vector<DPLevel> lev; std::vector<i64> fwd; int q0=0, nvol=0; bool valid=false, init=false; };
 struct TS {                         // per-thread scratch
     Scratch sc; std::vector<i64> pin, pout, val, ocost; std::vector<char> used; std::vector<int> cnt, q, stamp, touched; int stampVal=0; std::vector<i64> bmax;
     std::vector<std::pair<int,int>> gs; std::vector<i64> bestLam; std::vector<char> bestUsed;
     std::vector<i64> tl, tpi, tpo; std::vector<char> tu;
-    void init(){ pin.assign(NS,0); pout.assign(NS,0); used.assign(NS,0); val.assign(C.size(),0); stamp.assign(F+1,-1); bmax.assign(C.size(),0); }
+    std::vector<char> dirty; std::vector<DPC> dpc; bool useInc=false;
+    std::vector<double> cdir; std::vector<char> cin; std::vector<int> cel; std::vector<i64> incs, sumAbs; double cnrm=0;
+    void init(){ pin.assign(NS,0); pout.assign(NS,0); used.assign(NS,0); val.assign(C.size(),0); stamp.assign(F+1,-1); bmax.assign(C.size(),0); dirty.assign(C.size(),1); dpc.assign(C.size(),DPC()); useInc=false; }
 };
 
 // ---------------------------------------------------------------- dominance clauses (see NOTES.md, rule R9)
@@ -174,9 +196,96 @@ static bool propagate(Node& nd,TS& ts){
     return true;
 }
 
+static int INCR=2, D0C=1, STALLC=60, GROW=100;
+// level DP of block ci with the prefix cache (same recurrences as blockDP in core.h; only the order inside a
+// level and the starting position differ).  used: block-local slots.
+static inline void dpElem(const i64* f,i64* cu,int S,int cc,i64 w,int fx){
+    if(fx==1){ for(int t=0;t<S;++t){ int u=t+cc; if(u>=S) u-=S; cu[u]= f[t]>=INF? INF : f[t]+w; } }
+    else { int n1=S-cc;
+        for(int t=0;t<n1;++t){ i64 val=f[t]+w; i64 o=f[t+cc]; cu[t+cc]= val<o? val:o; }
+        for(int t=n1;t<S;++t){ i64 val=f[t]+w; i64 o=f[t-n1]; cu[t-n1]= val<o? val:o; } }
+}
+static i64 dpEval(int ci,const Node& nd,char* used,TS& ts){
+    const CBlock& c=C[ci]; const Blk& b=c.dp; const int p=b.p, E=b.E, M=(int)b.xs.size();
+    DPC& d=ts.dpc[ci]; const i64* lam=&nd.lam[c.slotBase]; const signed char* fix=nd.fix.data();
+    if(!d.init){ d.init=true; d.vol.assign(M,0); d.nvol=0; d.valid=false; }
+    std::vector<i64>& cur=ts.sc.cur; std::vector<i64>& tmp=ts.sc.h; int curV, start; const int NST0=(int)d.steps.size();
+    if(!d.valid || d.q0>=NST0){
+        // rebuild: per level (valuation descending) the stable elements first -- as one profile step when the
+        // level's state space is small compared with the number of stable elements -- then the volatile elements
+        d.steps.clear(); d.lev.clear(); d.q0=-1; size_t off=0;
+        for(int a=0;a<M;){ int e2=a; while(e2<M && b.v[e2]==b.v[a]) ++e2; int v=b.v[a], S=b.pw[v];
+            int nst=0; for(int k=a;k<e2;++k) if(!d.vol[k]) ++nst;
+            if(nst>=2 && (long long)S*S<=(long long)nst*(S+16)){
+                d.lev.emplace_back(); DPLevel& L=d.lev.back(); L.v=v; L.S=S; L.lastR=-1;
+                for(int k=a;k<e2;++k) if(!d.vol[k]) L.stab.push_back(k);
+                L.ptab.resize((size_t)nst*S); tmp.assign(S,INF); tmp[0]=0; std::vector<i64>& z=ts.sc.g; z.resize(S);
+                for(int i=0;i<nst;++i){ int k=L.stab[i]; i64* T=&L.ptab[(size_t)i*S]; memcpy(T,tmp.data(),sizeof(i64)*S);
+                    int fx=fix[b.xs[k]]; if(fx==-1) continue; dpElem(T,tmp.data(),S,b.c[k],lam[c.dpIdx[k]],fx); }
+                L.prof.assign(S,INF); for(int t=0;t<S;++t) if(tmp[t]<INF/2) L.prof[t]=tmp[t];
+                d.steps.push_back({1,-1,v,(int)d.lev.size()-1,off}); off+=S;
+            } else { for(int k=a;k<e2;++k) if(!d.vol[k]){ d.steps.push_back({0,k,v,-1,off}); off+=S; } }
+            for(int k=a;k<e2;++k) if(d.vol[k]){ if(d.q0<0) d.q0=(int)d.steps.size(); d.steps.push_back({0,k,v,-1,off}); off+=S; }
+            a=e2; }
+        if(d.q0<0) d.q0=(int)d.steps.size();
+        d.fwd.resize(off+1);
+        cur.assign(b.pw[E],INF); cur[0]=0; curV=E; start=0; d.valid=true;
+        if(used) for(auto& f: c.fx) used[f.first]=(f.second==1);
+    } else {
+        const DPStep& s0=d.steps[d.q0]; int S=b.pw[s0.v]; const i64* f0=&d.fwd[s0.off];
+        cur.assign(f0,f0+S); curV=s0.v; start=d.q0;
+    }
+    const int NST=(int)d.steps.size();
+    for(int si=start;si<NST;++si){
+        const DPStep& stp=d.steps[si]; int v=stp.v;
+        while(curV>v){ int want=b.Rdig[E-curV]; int nS=b.pw[curV-1]; for(int t=0;t<nS;++t) cur[t]=cur[t*p+want]; cur.resize(nS); --curV; }
+        int S=b.pw[v]; i64* f=&d.fwd[stp.off]; memcpy(f,cur.data(),sizeof(i64)*S);
+        if(stp.kind==0){ int k=stp.k; int fx=fix[b.xs[k]]; if(fx==-1) continue; dpElem(f,cur.data(),S,b.c[k],lam[c.dpIdx[k]],fx); }
+        else { const i64* pr=d.lev[stp.lvl].prof.data(); i64* cu=cur.data();           // min-plus convolution with the level profile
+            for(int t=0;t<S;++t){ i64 best=INF;
+                for(int r=0;r<S;++r){ i64 pb=pr[r]; if(pb>=INF) continue; int u=t-r; if(u<0) u+=S; i64 fa=f[u]; if(fa>=INF/2) continue; i64 sm=fa+pb; if(sm<best) best=sm; }
+                cu[t]=best; } }
+    }
+    int lastV=curV;
+    i64 best; { std::vector<i64>& t=ts.sc.nb; t=cur; int V=curV; while(V>0){ int want=b.Rdig[E-V]; int nS=b.pw[V-1]; for(int q=0;q<nS;++q) t[q]=t[q*p+want]; --V; } best=t[0]; }
+    if(best>=INF/2) return INF;
+    if(used){
+        int sEnd=0; { int mul=1; for(int dg=E-lastV; dg<E; ++dg){ sEnd+=b.Rdig[dg]*mul; mul*=p; } }
+        int st=sEnd, V=lastV; i64 val=best;
+        for(int si=NST-1;si>=0;--si){
+            const DPStep& stp=d.steps[si]; int v=stp.v; while(V<v){ st=st*p+b.Rdig[E-V-1]; ++V; }
+            const i64* f=&d.fwd[stp.off]; int S=b.pw[v];
+            if(stp.kind==0){ int k=stp.k; int fx=fix[b.xs[k]]; int sl=c.dpIdx[k];
+                if(fx==-1 || (fx!=1 && f[st]==val)){ used[sl]=0; continue; }
+                used[sl]=1; st-=b.c[k]; if(st<0) st+=S; val-=lam[sl]; }
+            else { DPLevel& L=d.lev[stp.lvl]; int rr=-1;
+                for(int r=0;r<S;++r){ i64 pb=L.prof[r]; if(pb>=INF) continue; int u=st-r; if(u<0) u+=S; i64 fa=f[u]; if(fa>=INF/2) continue; if(fa+pb==val){ rr=r; break; } }
+                if(rr<0){ fprintf(stderr,"INTERNAL ERROR: profile backtracking failed (block %d) level v=%d S=%d st=%d val=%lld start=%d q0=%d si=%d NST=%d best=%lld\n",b.p,v,S,st,(long long)val,start,d.q0,si,NST,(long long)best);
+                    for(int r=0;r<S;++r){ int u=st-r; if(u<0) u+=S; fprintf(stderr,"   r=%d prof=%lld f=%lld sum=%lld\n",r,(long long)L.prof[r],(long long)f[u],(long long)(L.prof[r]+f[u])); }
+                    for(int q=si+1;q<NST;++q) fprintf(stderr,"   later step %d kind=%d k=%d v=%d fix=%d\n",q,d.steps[q].kind,d.steps[q].k,d.steps[q].v,d.steps[q].kind==0? (int)fix[b.xs[d.steps[q].k]] : 9);
+                    abort(); }
+                if(rr!=L.lastR){ L.lastR=rr; int s2=rr; i64 v2=L.prof[rr];        // optimal stable subset of this level for residue rr
+                    for(int i=(int)L.stab.size()-1;i>=0;--i){ int k=L.stab[i]; int fx=fix[b.xs[k]]; int sl=c.dpIdx[k]; const i64* T=&L.ptab[(size_t)i*S];
+                        if(fx==-1 || (fx!=1 && T[s2]==v2)){ used[sl]=0; continue; }
+                        used[sl]=1; s2-=b.c[k]; if(s2<0) s2+=S; v2-=lam[sl]; } }
+                st-=rr; if(st<0) st+=S; val-=L.prof[rr]; }
+        }
+    }
+    return best;
+}
 // block minimum at the node; used: optimal set; pin/pout: minimum with element forced in / out
 static i64 evalBlock(int ci,const Node& nd,char* used,i64* pin,i64* pout,TS& ts){
     const CBlock& c=C[ci]; const i64* lam=&nd.lam[c.slotBase];
+    if(!c.isList && !pin && ts.useInc){
+        i64 v=dpEval(ci,nd,used,ts);
+        if(INCR==3){   // cross-check against the full DP in canonical order
+            int md=c.dpIdx.size(); ts.tl.resize(md+1); for(int j=0;j<md;++j) ts.tl[j]=lam[c.dpIdx[j]];
+            i64 v2=blockDP(c.dp,ts.tl.data(),nd.fix.data(),nullptr,nullptr,nullptr,ts.sc);
+            i64 su=0; if(v<INF && used){ for(int j=0;j<md;++j) if(used[c.dpIdx[j]]) su+=lam[c.dpIdx[j]]; } else su=v;
+            if(v!=v2 || su!=v){ fprintf(stderr,"INTERNAL ERROR: prefix-cached DP disagrees with the full DP (block %d: %lld vs %lld, set cost %lld)\n",c.p,(long long)v,(long long)v2,(long long)su); abort(); }
+        }
+        return v;
+    }
     if(!c.isList){
         int md=c.dpIdx.size(); ts.tl.resize(md+1); ts.tu.resize(md+1); if(pin){ ts.tpi.resize(md+1); ts.tpo.resize(md+1); }
         for(int j=0;j<md;++j) ts.tl[j]=lam[c.dpIdx[j]];
@@ -210,9 +319,16 @@ static i64 evalBlock(int ci,const Node& nd,char* used,i64* pin,i64* pout,TS& ts)
     return best;
 }
 struct Ev { i64 LB; bool infeasible; };
-static Ev evalNode(const Node& nd,TS& ts,bool marg){
+// incr: blocks whose multipliers did not change since the previous evaluation of the same node (same fixings,
+// same alive options) keep their value and optimal set (ts.val, ts.used); only the blocks flagged in ts.dirty
+// are recomputed.  The result is identical to a full evaluation.
+static std::vector<int> slotBlock, slotElem;
+static int CFM=1; static double CFMG=1.5;
+static std::vector<i64> elemCost;     // per compact element: sum of its multipliers over its blocks (invariant; checked with incr=3)
+static Ev evalNode(const Node& nd,TS& ts,bool marg,bool incr=false){
     i64 LB=0;
     for(size_t ci=0;ci<C.size();++ci){
+        if(incr && !ts.dirty[ci]){ LB+=ts.val[ci]; continue; }
         int sb=C[ci].slotBase;
         i64 v=evalBlock((int)ci,nd,&ts.used[sb], marg? &ts.pin[sb]:nullptr, marg? &ts.pout[sb]:nullptr, ts);
         ts.val[ci]=v; if(v>=INF) return {INF,true};
@@ -237,21 +353,68 @@ static std::atomic<u64> passes(0);
 // subgradient ascent from nd.lam; leaves the best multipliers in nd.lam.  ST_SOLUTION: ts.used holds a consistent optimum.
 static int optimizeNode(Node& nd,int iters,TS& ts,i64& bestLB){
     bestLB=-INF; ts.bestLam=nd.lam; i64 delta=0; int noImp=0;
+    struct IncGuard { TS& t; IncGuard(TS& x,bool on):t(x){ t.useInc=on; } ~IncGuard(){ t.useInc=false; } } incGuard(ts,INCR>=2);
+    if(INCR>=2) for(size_t ci=0;ci<C.size();++ci){ if(C[ci].isList) continue; DPC& d=ts.dpc[ci]; d.valid=false;      // fixings / multipliers may have changed
+        if(d.init && d.nvol>std::max(24,(int)d.vol.size()/6)){ std::fill(d.vol.begin(),d.vol.end(),0); d.nvol=0; } }
+    ts.sumAbs.assign(C.size(),0); for(int id=0;id<NS;++id){ i64 v=nd.lam[id]; ts.sumAbs[slotBlock[id]]+= v<0? -v:v; }
+    for(i64 v: ts.sumAbs) if(v>LAMSUM_LIMIT){ fprintf(stderr,"INTERNAL ERROR: multiplier bound violated on entry\n"); abort(); }
+    bool over=false;
     for(int it=0; it<iters; ++it){
-        Ev ev=evalNode(nd,ts,false); ++passes;
+        Ev ev=evalNode(nd,ts,false,INCR && it>0); ++passes;
+        if(INCR) std::fill(ts.dirty.begin(),ts.dirty.end(),0);
         if(ev.infeasible){ bestLB=INF; return ST_CLOSED; }
         i128 gg; bool cons=subgrad(nd,ts,gg);
         if(ev.LB>bestLB){ bestLB=ev.LB; ts.bestLam=nd.lam; noImp=0; } else ++noImp;
         if(ev.LB>budget){ return ST_CLOSED; }
         if(cons){ return ST_SOLUTION; }
-        if(delta==0){ delta=(budget-ev.LB)/2+1; }
-        if(noImp>0 && noImp%STALL==0){ delta=delta/2+1; if(delta<1024) break; }
+        // step-size control (affects only how fast the bound improves, never its validity): target level
+        // bestLB+delta; delta starts at gap/D0 (D0 = 2 at the root, D0C in child nodes, whose multipliers are
+        // inherited and already near-optimal), is halved after STALL passes without improvement and
+        // multiplied by GROW/100 after an improving pass.
+        if(delta==0){ delta=(budget-ev.LB)/(nd.depth==0? 2 : D0C)+1; }
+        else if(noImp==0 && GROW>100){ delta=(i64)((i128)delta*GROW/100); if(delta>(budget-bestLB)/2+1) delta=(budget-bestLB)/2+1; }
+        if(noImp>0 && noImp%(nd.depth==0? STALL : STALLC)==0){ delta=delta/2+1; if(delta<1024) break; }
         if(gg==0) break;
         i128 target=(i128)bestLB+delta;
+        if(CFM && nd.depth>0){
+            // deflected subgradient (Camerini-Fratta-Maffioli): direction = g + beta * previous direction, beta > 0 only when
+            // the two form an obtuse angle.  The increments are rounded per element so that the multipliers of every
+            // element still sum to its cost exactly (the validity of the bound only needs that).
+            if(ts.cdir.size()!=(size_t)NS){ ts.cdir.assign(NS,0.0); ts.cin.assign(F,0); ts.cel.clear(); ts.cnrm=0; }
+            if(it==0){ for(int e: ts.cel){ ts.cin[e]=0; for(auto& sl: eslots[e]) ts.cdir[C[sl.first].slotBase+sl.second]=0; } ts.cel.clear(); ts.cnrm=0; }
+            double dot=0; for(auto& g: ts.gs) dot+=g.second*ts.cdir[g.first];
+            double beta=(ts.cnrm>0 && dot<0)? -CFMG*dot/ts.cnrm : 0.0;
+            if(beta==0.0){ for(int e: ts.cel){ ts.cin[e]=0; for(auto& sl: eslots[e]) ts.cdir[C[sl.first].slotBase+sl.second]=0; } ts.cel.clear(); }
+            else for(int e: ts.cel) for(auto& sl: eslots[e]) ts.cdir[C[sl.first].slotBase+sl.second]*=beta;
+            for(auto& g: ts.gs){ ts.cdir[g.first]+=g.second; int e=slotElem[g.first]; if(!ts.cin[e]){ ts.cin[e]=1; ts.cel.push_back(e); } }
+            double nrm=0, mx=0; for(int e: ts.cel) for(auto& sl: eslots[e]){ double v=ts.cdir[C[sl.first].slotBase+sl.second]; nrm+=v*v; if(v>mx) mx=v; if(-v>mx) mx=-v; }
+            if(nrm<0.25*(double)gg){   // the deflected direction has collapsed: restart from the plain subgradient
+                for(int e: ts.cel){ ts.cin[e]=0; for(auto& sl: eslots[e]) ts.cdir[C[sl.first].slotBase+sl.second]=0; } ts.cel.clear();
+                for(auto& g: ts.gs){ ts.cdir[g.first]=g.second; int e=slotElem[g.first]; if(!ts.cin[e]){ ts.cin[e]=1; ts.cel.push_back(e); } }
+                nrm=(double)gg; mx=0; for(auto& g: ts.gs){ double v=g.second<0? -g.second:g.second; if(v>mx) mx=v; } }
+            ts.cnrm=nrm; if(nrm<=0) break;
+            double stepd=(double)(target-ev.LB)/nrm; if(stepd<=0) stepd=1.0/nrm;
+            { double cap=2.0*(double)(budget-ev.LB+1); if(stepd*mx>cap) stepd=cap/mx; }      // no multiplier moves by more than twice the gap in one pass
+            ts.gs.clear();          // reused below as the list of changed slots (for the dirty / volatile marks)
+            for(int e: ts.cel){ auto& sl=eslots[e]; i64 sum=0; int big=-1; i64 bigv=-1; int base=(int)ts.gs.size();
+                for(size_t q=0;q<sl.size();++q){ int id=C[sl[q].first].slotBase+sl[q].second; i64 inc=(i64)llround(stepd*ts.cdir[id]); sum+=inc; ts.gs.push_back({id,(int)(inc!=0)}); ts.incs.push_back(inc); i64 a=inc<0? -inc:inc; if(a>bigv){ bigv=a; big=(int)q; } }
+                size_t ib=ts.incs.size()-sl.size(); ts.incs[ib+big]-=sum;           // exact zero sum per element
+                for(size_t q=0;q<sl.size();++q){ int id=ts.gs[base+q].first; i64 o=nd.lam[id], nw=o+ts.incs[ib+q]; nd.lam[id]=nw; ts.gs[base+q].second=1;
+                    i64& sa=ts.sumAbs[slotBlock[id]]; sa+=(nw<0? -nw:nw)-(o<0? -o:o); if(sa>LAMSUM_LIMIT) over=true; }
+            }
+            ts.incs.clear();
+        } else {
         i64 step=(i64)((target-ev.LB)/gg); if(step<1) step=1;
-        for(auto& g: ts.gs) nd.lam[g.first]+=step*g.second;
+        for(auto& g: ts.gs){ i64 o=nd.lam[g.first], nw=o+step*g.second; nd.lam[g.first]=nw; i64& sa=ts.sumAbs[slotBlock[g.first]]; sa+=(nw<0? -nw:nw)-(o<0? -o:o); if(sa>LAMSUM_LIMIT) over=true; }
+        }
+        if(over) break;       // multiplier bound: stop here; the best multipliers seen (within the bound) are restored below
+        if(INCR) for(auto& g: ts.gs) ts.dirty[slotBlock[g.first]]=1;
+        if(INCR>=2) for(auto& g: ts.gs){ int bq=slotBlock[g.first]; const CBlock& cb=C[bq]; if(cb.isList) continue; int j=cb.dpOf[g.first-cb.slotBase]; if(j<0) continue;
+            DPC& d=ts.dpc[bq]; if(d.init && !d.vol[j]){ d.vol[j]=1; ++d.nvol; d.valid=false; } }
     }
     nd.lam=ts.bestLam;
+    if(INCR==3) for(int e=0;e<F;++e){ i64 su=0; for(auto& sl: eslots[e]) su+=nd.lam[C[sl.first].slotBase+sl.second];
+        if(su!=elemCost[e]){ fprintf(stderr,"INTERNAL ERROR: multipliers of element %d do not sum to its cost\n",felem[e]); abort(); } }
     return ST_OPEN;
 }
 // marginals at nd.lam -> reduced-cost fixing of elements, regret filtering of options, propagation.
@@ -335,11 +498,14 @@ static void finalizeModel(Node& root){
             for(int k=0;k<m;++k){ int e=c.el[k]; if(rootFix[e]) c.fx.push_back({k,rootFix[e]});
                 if(rootFix[e]==1){ tgt=((tgt-c.coef[k])%c.q+c.q)%c.q; budget-=c.lam0[k]; }
                 else if(rootFix[e]==0){ c.dpIdx.push_back(k); d.xs.push_back(e); d.v.push_back(c.lvl[k]); d.c.push_back(c.lc[k]); d.fwdSize+=d.pw[c.lvl[k]]; } }
+            c.dpOf.assign(m,-1); for(size_t j=0;j<c.dpIdx.size();++j) c.dpOf[c.dpIdx[j]]=(int)j;
             d.R=(int)tgt; d.Rdig.assign(c.E,0); { int r=d.R; for(int i=0;i<c.E;++i){ d.Rdig[i]=r%c.p; r/=c.p; } }
             d.slotBase=c.slotBase;
         }
     }
+    slotBlock.assign(NS,0); slotElem.assign(NS,0); for(size_t ci=0;ci<C.size();++ci) for(size_t k=0;k<C[ci].el.size();++k){ slotBlock[C[ci].slotBase+k]=(int)ci; slotElem[C[ci].slotBase+k]=C[ci].el[k]; }
     root.fix=rootFix; root.lam.assign(NS,0); root.alive.assign(AW,0); root.depth=0; root.weight=1.0;
+    elemCost.assign(F,0); for(auto& c: C) for(size_t k=0;k<c.el.size();++k) elemCost[c.el[k]]+=c.lam0[k];
     for(auto& c: C){ for(size_t k=0;k<c.el.size();++k) root.lam[c.slotBase+k]=c.lam0[k];
         if(c.isList) for(int o=0;o<c.nOpt;++o) root.alive[c.aliveBase+(o>>6)]|=1ULL<<(o&63); }
 }
@@ -540,7 +706,11 @@ static double doneWeight=0; static std::mutex wMu;
 static std::vector<int> foundS;
 static double T0wall;
 static double wallNow(){ struct timeval tv; gettimeofday(&tv,0); return tv.tv_sec+tv.tv_usec*1e-6; }
-static int BRANCHRULE=0;
+static int BRANCHRULE=0, SBK=0, SBIT=8, ONLY=-1;
+static double SLIMIT=1e18, Tsearch=0;   // slimit=SEC: wall-time limit of the search phase only (the root model is always completed)
+static int DUMPREL=-1;   // dumprel=R (with dumpfix=): write only the open nodes of depth <= (minimal open depth)+R and remove them from the checkpoint
+static u64 NODELIMIT=0;   // nodelimit=N: stop (UNDECIDED, checkpoint) after N nodes -- used by the split tests
+static std::string FIXFILE="", DUMPFIX="";   // fixfile=: extra fixings (sub-problem of an open node); dumpfix=DIR: write the open nodes of the checkpoint as fix files
 static std::vector<int> gpfE;   // largest prime factor of each free element (branching rules 3..5)
 static void initGpf(){ std::vector<int> g(K+1,1); for(int p=2;p<=K;++p) if(g[p]==1) for(int m=p;m<=K;m+=p) g[m]=p; gpfE.resize(F); for(int e=0;e<F;++e) gpfE[e]=g[felem[e]]; }
 
@@ -588,6 +758,39 @@ static void processNode(Node& nd,TS& ts,std::vector<Node>& out){
         else if(BRANCHRULE==5){ if(!dis) continue; a=((i128)(1000000-gpfE[e])<<64)+(a>>20); } // smallest largest-prime-factor first
         if(a>bestA || (a==bestA && b>bestB)){ bestA=a; bestB=b; bestE=e; inFirst=(rin<=rout); }
     }
+    if(SBK>1 && bestE>=0){
+        // strong branching (exact: it only chooses the branching element, or closes children by the bound):
+        // the SBK candidates with the largest guaranteed gain are evaluated with SBIT subgradient passes per child.
+        struct Cand { i128 a,b; int e; bool inF; };
+        std::vector<Cand> cs;
+        for(int e=0;e<F;++e){
+            if(nd.fix[e]) continue; auto& sl=eslots[e];
+            int su=0; i128 rin=0, rout=0;
+            for(auto& s: sl){ int sid=C[s.first].slotBase+s.second; su+=ts.used[sid]; rin+=ts.pin[sid]-ts.val[s.first]; rout+=ts.pout[sid]-ts.val[s.first]; }
+            if(su==0 || su==(int)sl.size()) continue;
+            cs.push_back({ rin<rout? rin:rout, rin<rout? rout:rin, e, rin<=rout });
+        }
+        int kk=std::min((int)cs.size(),SBK);
+        std::partial_sort(cs.begin(),cs.begin()+kk,cs.end(),[](const Cand& x,const Cand& y){ return x.a!=y.a? x.a>y.a : x.b>y.b; });
+        i64 bestScore=-1, bestSum=-1; int bi=-1; Node bestA, bestB; bool bestOkA=false, bestOkB=false;
+        for(int i=0;i<kk;++i){
+            int e=cs[i].e; int first= cs[i].inF? 1:-1;
+            Node a=nd, b=nd; a.depth=b.depth=nd.depth+1; a.weight=b.weight=nd.weight/2;
+            ts.q.clear(); a.fix[e]=(signed char)first; ts.q.push_back(e); bool okA=propagate(a,ts);
+            ts.q.clear(); b.fix[e]=(signed char)(-first); ts.q.push_back(e); bool okB=propagate(b,ts);
+            i64 la=INF, lb=INF;
+            if(okA){ int st2=optimizeNode(a,SBIT,ts,la); if(st2==ST_SOLUTION){ recordSolution(a,ts); if(found) return; } if(st2==ST_CLOSED){ okA=false; la=INF; } }
+            if(okB){ int st2=optimizeNode(b,SBIT,ts,lb); if(st2==ST_SOLUTION){ recordSolution(b,ts); if(found) return; } if(st2==ST_CLOSED){ okB=false; lb=INF; } }
+            i64 ga= okA? std::max<i64>(0,la-LB) : budget-LB+1, gb= okB? std::max<i64>(0,lb-LB) : budget-LB+1;
+            i64 score=std::min(ga,gb), sum=ga/2+gb/2;
+            if(score>bestScore || (score==bestScore && sum>bestSum)){ bestScore=score; bestSum=sum; bi=i; bestA=std::move(a); bestB=std::move(b); bestOkA=okA; bestOkB=okB; }
+            if(!okA || !okB) break;      // one side closes: take this element at once
+        }
+        ++branched;
+        if(bestOkB) out.push_back(std::move(bestB)); else addDone(nd.weight/2);
+        if(bestOkA) out.push_back(std::move(bestA)); else addDone(nd.weight/2);
+        return;
+    }
     if(bestE<0){ for(int e=0;e<F && bestE<0;++e) if(!nd.fix[e]) bestE=e; }
     if(bestE<0){ // everything fixed: the evaluation above was consistent or infeasible; nothing left
         addDone(nd.weight); ++closedBound; return; }
@@ -617,6 +820,8 @@ static void worker(int tid){
         std::vector<Node> ch; processNode(nd,ts,ch);
         for(auto& c: ch) local.push_back(std::move(c));
         if(wallNow()-T0wall>TLIMIT){ timeUp=true; stopAll=true; }
+        if(NODELIMIT && nodes.load()>=NODELIMIT){ timeUp=true; stopAll=true; }
+        if(wallNow()-Tsearch>SLIMIT){ timeUp=true; stopAll=true; }
         if(local.size()>1){
             std::lock_guard<std::mutex> lk(poolMu);
             if(pool.size()<(size_t)THREADS){ pool.push_back(std::move(local.front())); local.erase(local.begin()); poolCv.notify_one(); }
@@ -702,6 +907,20 @@ int main(int argc,char** argv){
         else if(a.rfind("rounds=",0)==0) MAXROUNDS=atoi(a.c_str()+7);
         else if(a.rfind("stall=",0)==0) STALL=atoi(a.c_str()+6);
         else if(a.rfind("branch=",0)==0) BRANCHRULE=atoi(a.c_str()+7);
+        else if(a.rfind("incr=",0)==0) INCR=atoi(a.c_str()+5);
+        else if(a.rfind("cfm=",0)==0) CFM=atoi(a.c_str()+4);
+        else if(a.rfind("cfmg=",0)==0) CFMG=atof(a.c_str()+5);
+        else if(a.rfind("d0c=",0)==0) D0C=atoi(a.c_str()+4);
+        else if(a.rfind("stallc=",0)==0) STALLC=atoi(a.c_str()+7);
+        else if(a.rfind("grow=",0)==0) GROW=atoi(a.c_str()+5);
+        else if(a.rfind("sb=",0)==0) SBK=atoi(a.c_str()+3);
+        else if(a.rfind("sbit=",0)==0) SBIT=atoi(a.c_str()+5);
+        else if(a.rfind("only=",0)==0) ONLY=atoi(a.c_str()+5);
+        else if(a.rfind("nodelimit=",0)==0) NODELIMIT=strtoull(a.c_str()+10,0,10);
+        else if(a.rfind("slimit=",0)==0) SLIMIT=atof(a.c_str()+7);
+        else if(a.rfind("dumprel=",0)==0) DUMPREL=atoi(a.c_str()+8);
+        else if(a.rfind("fixfile=",0)==0) FIXFILE=a.substr(8);
+        else if(a.rfind("dumpfix=",0)==0) DUMPFIX=a.substr(8);
         else if(a.rfind("nocanon=",0)==0) NOCANON=atoi(a.c_str()+8);
         else if(a.rfind("nolist=",0)==0) NOLIST=atoi(a.c_str()+7);
         else if(a.rfind("nojoin=",0)==0) NOJOIN=atoi(a.c_str()+7);
@@ -729,6 +948,16 @@ int main(int argc,char** argv){
         scrA.resize(THREADS); orderA.resize(B.size()); for(size_t i=0;i<B.size();++i) orderA[i]=i;
         std::sort(orderA.begin(),orderA.end(),[&](int a,int b){ return B[a].fwdSize>B[b].fwdSize; });
         std::vector<signed char> fixRoot(K+1,0); if(needK) fixRoot[K]=-1;
+        if(!FIXFILE.empty()){   // sub-problem: additional fixings "x v" (v=+1: x in E, i.e. not in the set; v=-1: x not in E, i.e. in the set)
+            FILE* ff=fopen(FIXFILE.c_str(),"r"); if(!ff){ fprintf(stderr,"cannot read fixfile %s\n",FIXFILE.c_str()); return 1; }
+            char line[256]; int nfx=0; bool contra=false;
+            while(fgets(line,sizeof line,ff)){ if(line[0]=='#'||line[0]=='\n') continue; int x,v; if(sscanf(line,"%d %d",&x,&v)!=2 || x<2 || x>K || (v!=1&&v!=-1)){ fprintf(stderr,"bad line in fixfile: %s",line); return 1; }
+                if(!adm[x] || slots[x].empty()){ if(v==1) contra=true; continue; }      // a non-candidate can never be excluded (it is not in U)
+                if(fixRoot[x]==-v) contra=true; fixRoot[x]=(signed char)v; ++nfx; }
+            fclose(ff);
+            if(VERBOSE) fprintf(stderr,"fixfile %s: %d fixings\n",FIXFILE.c_str(),nfx);
+            if(contra){ printf("%s NONE (the fixings of the fixfile are contradictory) nodes=0\n",tag); return 0; }
+        }
         std::vector<i64> lamFull(NSLOT,0); i64 LBA=0;
         if(VERBOSE) fprintf(stderr,"%s |U|=%d blocks=%zu slots=%zu Dhi=%lld (%.3f/K)\n",tag,nU,B.size(),NSLOT,(long long)Dhi,(double)Dhi/ONE*K);
         for(int x=2;x<=K;++x) if(adm[x]){ i64 bb=costLo[x]; int k=slots[x].size(); for(int t=0;t<k;++t){ auto s=slots[x][t]; lamFull[B[s.first].slotBase+s.second]=bb/k+(t==0?bb%k:0); } }
@@ -841,6 +1070,22 @@ int main(int argc,char** argv){
                 int x=felem[e], mp=1; for(int p: primes){ if(p>x) break; if(x%p==0) mp=p; } byMaxP[mp<=37? 37 : mp<=150? 150 : mp<=556? 556 : 99999]++; }
             fprintf(stderr,"\nDIAG free elements: in a list block %d, only in DP blocks %d; by largest prime factor: <=37: %d, <=150: %d, <=556: %d, larger: %d\n",inList,onlyDP,byMaxP[37],byMaxP[150],byMaxP[556],byMaxP[99999]);
         }
+        if(DIAG==6){   // timing split of one pass: DP blocks versus list blocks
+            double t0=wallNow(); i64 sink=0; int R=300;
+            for(int r=0;r<R;++r) for(size_t ci=0;ci<C.size();++ci) if(!C[ci].isList){ int sb=C[ci].slotBase; sink+=evalBlock((int)ci,root,&ts.used[sb],nullptr,nullptr,ts); }
+            double t1=wallNow();
+            for(int r=0;r<R;++r) for(size_t ci=0;ci<C.size();++ci) if(C[ci].isList){ int sb=C[ci].slotBase; sink+=evalBlock((int)ci,root,&ts.used[sb],nullptr,nullptr,ts); }
+            double t2=wallNow();
+            for(int r=0;r<R;++r) for(size_t ci=0;ci<C.size();++ci) if(!C[ci].isList){ int sb=C[ci].slotBase; sink+=evalBlock((int)ci,root,&ts.used[sb],&ts.pin[sb],&ts.pout[sb],ts); }
+            double t3=wallNow();
+            for(int r=0;r<R;++r) for(size_t ci=0;ci<C.size();++ci) if(C[ci].isList){ int sb=C[ci].slotBase; sink+=evalBlock((int)ci,root,&ts.used[sb],&ts.pin[sb],&ts.pout[sb],ts); }
+            double t4=wallNow(); i128 gg; 
+            for(int r=0;r<R;++r) sink+=subgrad(root,ts,gg);
+            double t5=wallNow();
+            fprintf(stderr,"DIAG6 per pass: DP blocks %.3f ms, list blocks %.3f ms; with marginals: DP %.3f ms, list %.3f ms; subgrad %.3f ms (sink %lld)\n",(t1-t0)/R*1e3,(t2-t1)/R*1e3,(t3-t2)/R*1e3,(t4-t3)/R*1e3,(t5-t4)/R*1e3,(long long)sink);
+            for(size_t ci=0;ci<C.size();++ci) if(!C[ci].isList){ int sb=C[ci].slotBase; double a=wallNow(); for(int r=0;r<R;++r) sink+=evalBlock((int)ci,root,&ts.used[sb],nullptr,nullptr,ts); fprintf(stderr," %d:%.1fus",C[ci].p,(wallNow()-a)/R*1e6); }
+            fprintf(stderr,"\n"); return 0;
+        }
         if(DIAG>=2){   // regrets of the alive options at the root multipliers (units of 1/K)
             Ev ev=evalNode(root,ts,true); double unit=(double)ONE/K;
             fprintf(stderr,"DIAG2 LB gap=%.4f\n",(double)(budget-ev.LB)/unit);
@@ -884,6 +1129,46 @@ int main(int argc,char** argv){
     nodes=n0; closedBound=c0; branched=b0; doneWeight=done0;
     // keep the deepest nodes on top
     std::sort(open.begin(),open.end(),[](const Node& a,const Node& b){ return a.depth<b.depth; });
+    if(!DUMPFIX.empty()){   // write open nodes as fix files over the original elements (all fixings valid in the node's subtree) and stop.
+        // dumprel=R: only the nodes of depth <= dmin+R ("heavy" nodes); they are removed from the checkpoint and their weight is
+        // booked as done there (they are continued as independent sub-problems by the driver, which records their weights).
+        if(!resumed){ fprintf(stderr,"dumpfix: no checkpoint %s\n",fnC.c_str()); return 1; }
+        std::vector<char> inRoot(K+1,0); for(int x: rootInE) inRoot[x]=1;
+        int dmin=open.empty()? 0 : open.front().depth; size_t nd_=0; double moved=0; std::vector<Node> rest;
+        for(size_t i=0;i<open.size();++i){ const Node& nd=open[open.size()-1-i];
+            if(DUMPREL>=0 && nd.depth>dmin+DUMPREL){ rest.push_back(nd); continue; }
+            char fn[512]; snprintf(fn,sizeof fn,"%s/node_%03zu.fix",DUMPFIX.c_str(),nd_);
+            FILE* ff=fopen(fn,"w"); if(!ff){ fprintf(stderr,"cannot write %s\n",fn); return 1; }
+            int nin=0,nout=0,nfree=0;
+            fprintf(ff,"# target=%s K=%d open node %zu (deepest first) depth=%d weight=%.17g\n",tstr.c_str(),K,nd_,nd.depth,nd.weight);
+            for(int x=2;x<=K;++x){ if(!adm[x]||slots[x].empty()) continue; int v; if(inRoot[x]) v=1; else if(fid[x]>=0) v=nd.fix[fid[x]]; else v=-1;
+                if(v){ fprintf(ff,"%d %d\n",x,v); if(v>0) ++nin; else ++nout; } else ++nfree; }
+            if(fclose(ff)!=0){ fprintf(stderr,"write error on %s\n",fn); return 1; }
+            printf("node %zu depth=%d weight=%.17g in=%d out=%d free=%d file=%s\n",nd_,nd.depth,nd.weight,nin,nout,nfree,fn); moved+=nd.weight; ++nd_; }
+        if(DUMPREL>=0){
+            if(rest.empty()) remove(fnC.c_str());
+            else { doneWeight+=moved; std::reverse(rest.begin(),rest.end()); saveCkpt(fnC,rest,cpu0,wall0); }
+        }
+        printf("dumped=%zu remaining=%zu moved_weight=%.17g\n",nd_,rest.size(),moved);
+        return 0;
+    }
+    if(ONLY>=0){   // experiment mode: search only the ONLY-th deepest open node of the checkpoint; never writes a checkpoint
+        if(ONLY>=(int)open.size()){ fprintf(stderr,"only=%d: no such open node\n",ONLY); return 1; }
+        Node keep=std::move(open[open.size()-1-ONLY]); open.clear(); open.push_back(std::move(keep));
+        fprintf(stderr,"EXPERIMENT (only=%d): subtree at depth %d, weight %.3e -- the result below is about this subtree only\n",ONLY,open[0].depth,open[0].weight);
+        PREFIX.clear(); nodes=0; closedBound=0; branched=0; doneWeight=0; cpu0=0; wall0=0; T0wall=wallNow();
+    }
+    if(ONLY>=0 && DIAG==7){   // convergence of the node bound: gap after n subgradient passes (no filtering)
+        TS ts; ts.init(); double unit=(double)ONE/K;
+        for(int it: {200,800,3200,12800,51200}){ Node nd=open[0]; i64 LB; double t0=wallNow(); int st=optimizeNode(nd,it,ts,LB);
+            fprintf(stderr,"DIAG7 iters=%d status=%d gap=%.4f t=%.2fs\n",it,st,(double)(budget-LB)/unit,wallNow()-t0); if(st!=ST_OPEN) break; }
+        // with filtering rounds in between
+        { Node nd=open[0]; i64 LB; bool ch; int st=ST_OPEN; double t0=wallNow();
+          for(int r=0;r<40 && st==ST_OPEN;++r){ st=optimizeNode(nd,r==0?200:80,ts,LB); if(st!=ST_OPEN) break; st=filterNode(nd,ts,LB,ch); int nf=0; for(int e=0;e<F;++e) if(!nd.fix[e]) ++nf;
+              fprintf(stderr,"DIAG7 round=%d status=%d gap=%.4f free=%d changed=%d t=%.2fs\n",r,st,(double)(budget-LB)/unit,nf,(int)ch,wallNow()-t0); if(!ch) break; } }
+        return 0;
+    }
+    Tsearch=wallNow();
     pool=std::move(open);
     std::atomic<bool> finished(false);
     std::thread rep([&]{ double last=wallNow(); while(!finished){ std::this_thread::sleep_for(std::chrono::milliseconds(200)); if(!VERBOSE) continue; double t=wallNow(); if(t-last>=20){ last=t; double d; { std::lock_guard<std::mutex> lk(wMu); d=doneWeight; }
@@ -898,6 +1183,7 @@ int main(int argc,char** argv){
         if(!PREFIX.empty()) saveCkpt(fnC,pool,cpu,wall);
         printf("%s UNDECIDED open=%zu nodes=%llu closed=%llu branched=%llu maxdepth=%d done=%.6e passes=%llu cpu=%.1f wall=%.1f\n",tag,pool.size(),(unsigned long long)nodes.load(),(unsigned long long)closedBound.load(),(unsigned long long)branched.load(),maxDepth.load(),doneWeight,(unsigned long long)passes.load(),cpu,wall);
     } else {
+        if(ONLY>=0) printf("SUBTREE-ONLY-EXPERIMENT ");
         printf("%s NONE (all nodes closed) nodes=%llu branched=%llu maxdepth=%d passes=%llu cpu=%.1f wall=%.1f\n",tag,(unsigned long long)nodes.load(),(unsigned long long)branched.load(),maxDepth.load(),(unsigned long long)passes.load(),cpu,wall);
         if(!PREFIX.empty()) remove(fnC.c_str());
     }

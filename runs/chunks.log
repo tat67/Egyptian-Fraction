@@ -1,0 +1,17 @@
+2026-12-04T06:03:22Z n=10 N=22794 chunk=n10_N22794_run003: target=10 K=22794 mode=witness UNDECIDED open=52 nodes=61634 closed=30791 branched=30843 maxdepth=30 done=5.310869e-02 passes=2948078 cpu=4318.1
+2026-12-04T06:17:55Z n=10 N=22794 chunk=n10_N22794_run004: target=10 K=22794 mode=witness UNDECIDED open=54 nodes=77000 closed=38473 branched=38527 maxdepth=30 done=5.592772e-02 passes=1656519 cpu=5464.1
+2026-12-04T06:21:30Z n=11 N=60591 run=n11_N60591_run001: target=11 K=60591 mode=witness UNDECIDED open=2 nodes=1 closed=0 branched=1 maxdepth=0 done=0.000000e+00 passes=32195 cpu=992.1 wall=421.4
+2026-12-04T06:26:46Z n=11 N=60591 run=n11_N60591_run002: target=11 K=60591 mode=witness UNDECIDED open=115 nodes=4615 closed=2250 branched=2365 maxdepth=46 done=4.171490e-06 passes=497109 cpu=1574.8 wall=721.8
+2026-12-04T06:30:36Z n=10 N=22794 chunk=n10_N22794_run005: target=10 K=22794 mode=witness UNDECIDED open=53 nodes=96361 closed=48154 branched=48207 maxdepth=31 done=5.722909e-02 passes=2097912 cpu=6852.6
+2026-12-04T06:46:32Z n=10 N=22794 chunk=n10_N22794_run006: target=10 K=22794 mode=witness UNDECIDED open=52 nodes=105080 closed=52514 branched=52566 maxdepth=31 done=1.273328e-01 passes=2541229 cpu=8409.7
+2026-12-04T06:55:29Z n=10 N=22794 chunk=n10_N22794_run007: target=10 K=22794 mode=witness UNDECIDED open=45 nodes=108243 closed=54099 branched=54144 maxdepth=29 done=1.318810e-01 passes=3139601 cpu=10252.5
+2026-12-04T07:05:02Z n=10 N=22794 chunk=n10_N22794_run008: target=10 K=22794 mode=witness UNDECIDED open=50 nodes=111584 closed=55767 branched=55817 maxdepth=29 done=1.426089e-01 passes=3331590 cpu=11870.6
+2026-12-04T07:19:17Z n=10 N=22794 chunk=n10_N22794_run009: target=10 K=22794 mode=witness UNDECIDED open=46 nodes=115994 closed=57974 branched=58020 maxdepth=35 done=1.441581e-01 passes=4384956 cpu=13920.0
+2026-12-04T07:28:19Z n=10 N=22794 chunk=n10_N22794_run010: target=10 K=22794 mode=witness UNDECIDED open=48 nodes=119918 closed=59935 branched=59983 maxdepth=32 done=1.453686e-01 passes=3886748 cpu=15729.4
+2026-12-04T07:33:45Z n=10 N=22794 chunk=n10_N22794_run011: target=10 K=22794 mode=witness UNDECIDED open=54 nodes=122064 closed=61005 branched=61059 maxdepth=27 done=1.467103e-01 passes=2141573 cpu=16724.5
+2026-12-04T07:40:45Z n=10 N=22794 chunk=n10_N22794_run012: target=10 K=22794 mode=witness UNDECIDED open=39 nodes=124855 closed=62408 branched=62447 maxdepth=28 done=1.473458e-01 passes=2733475 cpu=18022.8
+2026-12-04T07:56:49Z n=10 N=22794 chunk=n10_N22794_run013: target=10 K=22794 mode=witness UNDECIDED open=52 nodes=132980 closed=66464 branched=66516 maxdepth=30 done=1.974764e-01 passes=8040387 cpu=19940.0
+2026-12-04T08:06:26Z n=10 N=22794 chunk=n10_N22794_run014: target=10 K=22794 mode=witness UNDECIDED open=49 nodes=140401 closed=70176 branched=70225 maxdepth=30 done=2.028409e-01 passes=7317287 cpu=21699.2
+2026-12-04T08:17:18Z n=10 N=22794 chunk=n10_N22794_run015: target=10 K=22794 mode=witness UNDECIDED open=52 nodes=148180 closed=74064 branched=74116 maxdepth=33 done=2.152700e-01 passes=6497879 cpu=23539.8
+2026-12-04T08:31:37Z n=10 N=22794 chunk=n10_N22794_run016: target=10 K=22794 mode=witness UNDECIDED open=43 nodes=154501 closed=77229 branched=77272 maxdepth=33 done=2.192712e-01 passes=5309397 cpu=25126.4
+2026-12-04T08:40:33Z n=10 N=22794 chunk=n10_N22794_run017: target=10 K=22794 mode=witness UNDECIDED open=42 nodes=160000 closed=79979 branched=80021 maxdepth=33 done=2.244856e-01 passes=4635251 cpu=26463.5

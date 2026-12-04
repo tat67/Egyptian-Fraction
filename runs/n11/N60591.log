@@ -1,0 +1,34 @@
+# run n11_N60591_run001 start 2026-12-04T06:14:28Z
+target=11 K=60591 mode=witness |U|=46602 blocks=636 slots=135265 Dhi=17729275529508 (3816.448/K)
+phase A rep 0: LB-Dhi=-5627942801 newly fixed=28739 t=114.6s
+phase A rep 1: LB-Dhi=-5605357032 newly fixed=75 t=145.0s
+phase A rep 2: LB-Dhi=-5583987318 newly fixed=53 t=175.2s
+dominance: relations 1->2: 624, 1->3: 285, 2->2: 34510; clauses over free elements: 34198 (120348 literals) t=166.4s
+root round 0: gap=1.1700 el  free=17288  blocks=540 (list 481, options 46649, option cells 180590)  newly fixed=445 converted=481 joined=0 canon-removed=2787 t=361.8s
+root round 1: gap=1.1106 el  free=12867  blocks=540 (list 486, options 18236, option cells 66990)  newly fixed=4421 converted=5 joined=0 canon-removed=3057 t=367.8s
+root round 2: gap=1.0673 el  free=12196  blocks=540 (list 488, options 10555, option cells 36963)  newly fixed=671 converted=2 joined=0 canon-removed=3170 t=374.1s
+root round 3: gap=1.0349 el  free=11636  blocks=540 (list 492, options 16345, option cells 60015)  newly fixed=560 converted=4 joined=0 canon-removed=3498 t=379.1s
+root round 4: gap=1.0066 el  free=11113  blocks=540 (list 494, options 11108, option cells 38566)  newly fixed=523 converted=2 joined=0 canon-removed=3591 t=384.1s
+root round 5: gap=0.9836 el  free=10740  blocks=540 (list 494, options 5900, option cells 19006)  newly fixed=373 converted=0 joined=0 canon-removed=3591 t=389.5s
+root round 6: gap=0.9642 el  free=10466  blocks=540 (list 495, options 8551, option cells 28739)  newly fixed=274 converted=1 joined=0 canon-removed=3623 t=394.5s
+root round 7: gap=0.9470 el  free=10125  blocks=540 (list 496, options 8370, option cells 28939)  newly fixed=341 converted=1 joined=0 canon-removed=3670 t=399.5s
+root round 8: gap=0.9309 el  free=9906  blocks=540 (list 496, options 5514, option cells 17647)  newly fixed=219 converted=0 joined=0 canon-removed=3670 t=403.6s
+root round 9: gap=0.9161 el  free=9685  blocks=540 (list 496, options 5302, option cells 16921)  newly fixed=221 converted=0 joined=0 canon-removed=3670 t=407.8s
+root round 10: gap=0.9029 el  free=9501  blocks=540 (list 498, options 10710, option cells 37777)  newly fixed=184 converted=2 joined=0 canon-removed=3685 t=412.0s
+root round 11: gap=0.8906 el  free=9283  blocks=540 (list 499, options 8216, option cells 27644)  newly fixed=218 converted=1 joined=0 canon-removed=3701 t=416.2s
+# run n11_N60591_run002 start 2026-12-04T06:21:46Z
+resumed from /home/user/Egyptian-Fraction/runs/n11/N60591.ckpt: 2 open nodes, 1 nodes done, done fraction 0.000000
+  [34s] nodes=300 closed=85 branched=211 maxdepth=44 passes=30322 done=3.820e-06
+  [54s] nodes=614 closed=245 branched=365 maxdepth=45 passes=65019 done=3.829e-06
+  [74s] nodes=962 closed=420 branched=538 maxdepth=45 passes=101156 done=3.848e-06
+  [94s] nodes=1281 closed=582 branched=695 maxdepth=45 passes=134392 done=3.872e-06
+  [114s] nodes=1614 closed=747 branched=863 maxdepth=45 passes=169277 done=3.884e-06
+  [134s] nodes=1933 closed=905 branched=1024 maxdepth=45 passes=203958 done=3.895e-06
+  [154s] nodes=2252 closed=1065 branched=1183 maxdepth=46 passes=237623 done=3.916e-06
+  [174s] nodes=2560 closed=1217 branched=1339 maxdepth=46 passes=272931 done=3.928e-06
+  [194s] nodes=2882 closed=1381 branched=1497 maxdepth=46 passes=308173 done=3.945e-06
+  [215s] nodes=3204 closed=1544 branched=1656 maxdepth=46 passes=343624 done=3.964e-06
+  [235s] nodes=3528 closed=1701 branched=1823 maxdepth=46 passes=378136 done=3.996e-06
+  [255s] nodes=3865 closed=1873 branched=1988 maxdepth=46 passes=414749 done=4.008e-06
+  [275s] nodes=4199 closed=2042 branched=2153 maxdepth=46 passes=451217 done=4.144e-06
+  [295s] nodes=4515 closed=2195 branched=2316 maxdepth=46 passes=486500 done=4.168e-06

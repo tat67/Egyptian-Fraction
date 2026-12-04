@@ -1,0 +1,4 @@
+r=5: first K with a representation = 184
+r=29/6: first K with a representation = 152
+r=34/7: first K with a representation = 154
+differential test seed=61: 564 instances agree in all three configurations (29 feasible, 535 infeasible), 0 unsupported (Delta>=1), 0 mismatches

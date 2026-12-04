@@ -7,3 +7,22 @@ gate3a_dfs,1,2026-12-04T05:09:03Z,2026-12-04T05:09:26Z,23.4,4.4,10.0,0,python3 t
 gate2_n10_N22820,1,2026-12-04T05:09:39Z,2026-12-04T05:13:21Z,221.7,602.4,2.7,0,./ef witness 10 22820 threads=3 tlimit=500 out=../../runs/gates/g2_22820
 n10_N22794_run001,2,2026-12-04T05:34:46Z,2026-12-04T05:37:17Z,150.3,470.8,4.7,0,./ef witness 10 22794 threads=4 tlimit=150 out=../../runs/n10/N22794
 n10_N22794_run002,2,2026-12-04T05:37:29Z,2026-12-04T05:45:49Z,500.1,1979.4,0.2,0,./ef witness 10 22794 threads=4 tlimit=500 out=../../runs/n10/N22794
+n10_N22794_run003,2,2026-12-04T05:54:32Z,2026-12-04T06:03:22Z,530.2,1862.7,0.3,0,./ef witness 10 22794 threads=4 tlimit=530 out=/home/user/Egyptian-Fraction/runs/n10/N22794
+n11_N60590_run001,2-n11,2026-12-04T06:09:12Z,2026-12-04T06:14:16Z,303.9,537.1,39.4,0,./ef witness 11 60590 threads=4 tlimit=420 out=../../runs/n11/N60590
+n10_N22794_run004,2,2026-12-04T06:09:00Z,2026-12-04T06:17:55Z,535.2,1145.5,0.4,0,./ef witness 10 22794 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22794
+n11_N60591_run001,2-n11,2026-12-04T06:14:28Z,2026-12-04T06:21:30Z,421.4,944.9,47.1,0,./ef witness 11 60591 threads=4 tlimit=420 out=/home/user/Egyptian-Fraction/runs/n11/N60591
+n11_N60591_run002,2-n11,2026-12-04T06:21:46Z,2026-12-04T06:26:46Z,300.4,582.2,0.6,0,./ef witness 11 60591 threads=4 tlimit=300 out=/home/user/Egyptian-Fraction/runs/n11/N60591
+n10_N22794_run005,2,2026-12-04T06:21:41Z,2026-12-04T06:30:36Z,535.2,1388.3,0.2,0,./ef witness 10 22794 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22794
+n10_N22794_run006,2,2026-12-04T06:37:37Z,2026-12-04T06:46:32Z,535.3,1556.8,0.3,0,./ef witness 10 22794 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22794 nodeiters=100 reiters=40 rounds=8
+n10_N22794_run007,2,2026-12-04T06:46:33Z,2026-12-04T06:55:29Z,535.6,1842.5,0.3,0,./ef witness 10 22794 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22794 nodeiters=200 reiters=80 rounds=16
+n10_N22794_run008,2,2026-12-04T06:56:06Z,2026-12-04T07:05:02Z,535.9,1617.8,0.3,0,./ef witness 10 22794 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22794 nodeiters=200 reiters=80 rounds=16
+n10_N22794_run009,2,2026-12-04T07:10:21Z,2026-12-04T07:19:17Z,535.5,2049.1,0.2,0,./ef witness 10 22794 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22794 nodeiters=200 reiters=80 rounds=16
+n10_N22794_run010,2,2026-12-04T07:19:23Z,2026-12-04T07:28:18Z,535.6,1809.1,0.3,0,./ef witness 10 22794 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22794 nodeiters=200 reiters=80 rounds=16
+n10_N22794_run011,2,2026-12-04T07:28:44Z,2026-12-04T07:33:45Z,300.9,995.0,0.2,0,./ef witness 10 22794 threads=4 tlimit=300 out=/home/user/Egyptian-Fraction/runs/n10/N22794 nodeiters=200 reiters=80 rounds=16
+n10_N22794_run012,2,2026-12-04T07:33:44Z,2026-12-04T07:40:45Z,420.6,1298.0,0.3,0,./ef witness 10 22794 threads=4 tlimit=420 out=/home/user/Egyptian-Fraction/runs/n10/N22794 nodeiters=200 reiters=80 rounds=16
+n10_N22794_run013,2,2026-12-04T07:47:53Z,2026-12-04T07:56:49Z,535.3,1916.5,0.6,0,./ef witness 10 22794 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22794 nodeiters=200 reiters=80 rounds=16
+n10_N22794_run014,2,2026-12-04T07:57:31Z,2026-12-04T08:06:26Z,535.6,1758.8,0.5,0,./ef witness 10 22794 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22794 nodeiters=200 reiters=80 rounds=16
+n10_N22794_run015,2,2026-12-04T08:08:23Z,2026-12-04T08:17:18Z,535.4,1840.3,0.3,0,./ef witness 10 22794 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22794
+n10_N22794_run016,2,2026-12-04T08:22:42Z,2026-12-04T08:31:37Z,535.3,1586.0,0.6,0,./ef witness 10 22794 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22794
+gate_b5_gate1,2,2026-12-04T08:38:26Z,2026-12-04T08:39:04Z,38.1,29.6,2.6,0,tests/gates.sh ./ef_b5 ../../runs/gates/b5 1
+n10_N22794_run017,2,2026-12-04T08:31:38Z,2026-12-04T08:40:33Z,535.4,1336.5,0.5,0,./ef witness 10 22794 threads=4 tlimit=535 out=/home/user/Egyptian-Fraction/runs/n10/N22794

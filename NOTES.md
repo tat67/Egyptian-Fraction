@@ -227,3 +227,171 @@ and the option-level reformulations that were tried or analysed do not change th
 * **If an N cannot be decided** in the available time it is reported as *undecided* with its
   checkpoint, and the final answer is given as rigorous bounds
   (largest proven lower bound, smallest verified witness) rather than as a value.
+* **Per-node effort (06:30–06:45Z).**  Experiments on fixed subtrees of the N = 22794 search
+  (`only=i` experiment mode: the i-th deepest open node of a checkpoint is searched alone and nothing is
+  written) showed that the default per-node effort (60 subgradient passes, 25 after each filter round,
+  at most 4 filter rounds) was far too small in the low-gap regime: with 200/80/16 the same four
+  subtrees need ≥ 4× fewer passes in total (e.g. 455 → 3 nodes for one of them), with 100/40/8 about
+  3× fewer.  The production run of N = 22794 was switched to `nodeiters=100 reiters=40 rounds=8` (chunk
+  006) and then `nodeiters=200 reiters=80 rounds=16` (chunk 007 on); its progress rate went from
+  ≈ 1.4·10⁻⁵/s to ≈ 1.4·10⁻⁴/s.  These options only change how long the bound is optimised and how
+  often the filters are repeated in a node; every bound/filter step is the same exact rule as before,
+  and open nodes written by one setting are valid open nodes for any other setting (a checkpoint is a
+  list of element-fixing vectors that partition the unexplored part of the tree).
+* **Strong branching** (`sb=K sbit=I`, evaluate the K best candidates with I passes per child) was
+  implemented and measured on the same subtrees: more total work than the default rule in all four
+  settings tried; it stays off.
+* **Incremental evaluation** (`incr=1`, now default): inside the subgradient loop only the blocks whose
+  multipliers changed since the previous pass are re-evaluated; the others keep their value and optimal
+  set.  The search trees are identical node for node (same node and pass counts on the test subtrees),
+  the time per pass drops by ≈ 20 %.  The binary with this change was re-gated (`runs/gates/b2/`).
+* **n = 11 is interleaved with n = 10** (06:09–06:27Z: N = 60590 and N = 60591) to have results for both
+  n early; the runs are booked as phase `2-n11` in `runs/cpu_time.csv`.
+
+## 6. Engine improvements made during Phase 2 (all exact; each re-gated before use)
+
+The N = 22794 search showed that the time per subgradient pass and, above all, the quality of the
+multipliers reached in each node decide whether a low-gap instance can be closed.  Three changes:
+
+### 6.1 Incremental evaluation with a level-profile cache (`incr=2`, default)
+Inside one call of the subgradient loop the fixings of the node are constant and a pass changes only
+the multipliers of the elements on which the block optima currently disagree.
+* Blocks none of whose multipliers changed keep their value and optimal set.
+* For a DP block the level DP (core.h, `blockDP`) processes the elements level by level (p-adic
+  valuation v descending); inside a level the order of the elements is irrelevant (the level-v
+  transition of an element is a min-plus convolution with a two-point function on Z/p^v, and min-plus
+  convolutions commute).  Elements whose multiplier has changed in a recent pass are called *volatile*.
+  The cache built for a block ("rebuild") orders every level as (stable elements, volatile elements)
+  and, when the level's state space is small compared with the number of its stable elements
+  (S² ≤ n·(S+16), S = p^v), replaces the n stable elements by their *profile*
+  P_v[r] = min cost of a subset of the level's stable elements with residue sum r — the min-plus
+  convolution of the n two-point functions, computed by the same element recurrence started from the
+  unit state.  A later pass in which only volatile multipliers changed restarts from the stored state
+  in front of the first volatile position and applies each profile by one explicit min-plus
+  convolution of size S.  By associativity/commutativity of min-plus convolution the value is the
+  same block minimum as the full DP; the optimal set is recovered by backtracking through the stored
+  tables (for a profile level: find r with pre[s−r] + P_v[r] = value, then the stored profile tables
+  give the stable subset for r; it is re-marked only when r changes).  A multiplier change of a
+  stable element marks it volatile and forces a rebuild; every call of the subgradient loop starts
+  with a rebuild (fixings may have changed).
+* Marginal passes (for the filters) always use the full DP.
+* `incr=3` is a cross-check mode: every cached evaluation is compared with the full DP (value) and
+  the cost of the returned set is recomputed; the per-element sums of the multipliers are checked
+  after every loop.  It is part of the gates (`runs/gates/b4/differential_seed62_crosscheck.log`).
+  With `incr=1`/`incr=2` versus `incr=0` the search trees are identical node for node.
+  Speed: 2.25× faster than the full DP on the N = 22794 test subtrees.
+
+### 6.2 Deflected subgradient (`cfm=1`, default in child nodes)
+Direction d_t = g_t + β·d_{t−1} with β = max(0, −γ·⟨d_{t−1}, g_t⟩/‖d_{t−1}‖²), γ = 1.5
+(Camerini–Fratta–Maffioli), Polyak step towards the target level, target = budget in child nodes
+(`d0c=1`), halved after 60 passes without improvement (`stallc=60`).
+*Exactness:* the bound Σ_b min_b(λ) is valid for **every** λ with Σ_b λ_b(x) = cost(x) for all x
+(§1.5).  The direction has zero sum over the blocks of each element (g_t does, hence all d_t), but it is
+a floating-point vector; therefore the integer increments are rounded per slot and then one slot of
+each element is corrected so that the increments of the element sum to exactly 0.  The multipliers
+are 64-bit integers; the invariant "sum over the blocks = cost" is asserted in `incr=3` mode.
+*Effect:* at a depth-3 node of the N = 22794 tree the plain method reaches gap 1.6398 after 3200
+passes, the deflected method 1.6276 after 400 and 1.5952 after 3200; total work on the test subtrees
+drops by about 3×.
+
+### 6.3 Per-node effort
+Defaults raised to 200 passes, 80 after each filter round, at most 16 filter rounds per node
+(§5).  Together with 6.1 and 6.2: N = 22793 closes in 22 nodes (before: 251).
+
+### 6.4 Multiplier bound (overflow / sentinel safety) and a bug caught by the gates
+*The bug.*  The first build of the deflected method (binary `ef_new3` of 07:50Z, never used for a
+Phase-2 result) failed the differential gate: `tests/differential.py` seed 61 reported
+`MISMATCH r=5 K=189 mode=prove: ['?', '?', 'Y']` and the direct run aborted with
+"INTERNAL ERROR: profile backtracking failed".  Cause: in rare nodes the deflected directions
+collapse (‖d‖ → 0 while ⟨d, g⟩ stays negative), the Polyak step (target − LB)/‖d‖² then grows
+geometrically and drives single multipliers to ~10^18, i.e. past the "infinite" sentinel
+`INF = 4·10^18` of the DPs.  The DP comparisons `v >= INF/2` then misclassify states.  Nothing wrong
+was reported as a *result* (the internal consistency check aborted), but the build was discarded,
+its gate logs were deleted, and the following guard was added before re-gating.
+
+*The guard (exactness argument).*  All block minima are sums of at most one multiplier per element
+of the block plus at most one sentinel.  Invariant enforced in every subgradient loop (phase A and
+node loop): for every block b, Σ_{slots of b} |λ| ≤ `LAMSUM_LIMIT` = INF/4.  Under the invariant
+every finite DP value lies in (−INF/4, INF/4); every value derived from an infeasible state is
+≥ INF − INF/4 = 3/4·INF; so the test `v >= INF/2` separates the two cases exactly and no 64-bit sum
+overflows (|values| < 5/4·INF < 2^63).  The loops maintain the per-block sums incrementally, stop as
+soon as an update would violate the bound, and return the best multipliers seen (which satisfied the
+bound when they were evaluated); the solver aborts if the bound is violated on entry.  The bound is
+never active in the production instances (multipliers are ~10^13); it only makes the failure mode
+impossible.
+*Additional safeguards of the deflected method (heuristic quality only, no effect on validity):*
+the direction is reset to the plain subgradient when ‖d‖² < ¼‖g‖², and the step is capped so that
+no multiplier moves by more than 2·(budget − LB + 1) in one pass.
+
+*Re-gating of the final engine* (binary "b4" = `ef` from 08:08Z on; logs in `runs/gates/b4/`):
+gate 1 (a(1..9) incl. infeasibility of a(n)−1 and verified witnesses) PASSED; differential test
+seed 61 (564 instances × 3 configurations, 0 mismatches); differential test seed 62 run entirely in
+cross-check mode `incr=3` (362 instances, 0 mismatches, no internal check fired); random small
+targets seed 7 (164 agree with brute force, 0 mismatches); cross-check against the complete DFS
+enumeration (277 (n,K) pairs, 0 mismatches).
+
+## 7. Re-rooting: the search as a tree of independent sub-problems (`runs/rr_driver.py`)
+
+### 7.1 Observation (08:20Z)
+The root of the search gets far more work than a node inside the tree: thousands of multiplier
+passes, re-enumeration of every option list *within the current gap*, conversion of DP blocks into
+list blocks, joins, dominance clauses, 12 tightening rounds.  Inside the tree the model is static.
+Experiment on the open nodes of the N = 22794 checkpoint (depth 3, weight 1/8 each):
+
+| open node | continued inside the tree | solved as a new root problem with the node's fixings |
+|---|---|---|
+| A | closes at once | closes at once (root bound) |
+| B | 60 s: 3.5 % of the subtree done, 237 nodes (≈ 30 min extrapolated) | **closed completely in 111 cpu-s** (new root gap 0.89, free elements 7090 → 3581, 291 nodes) |
+| C, D | – | new root gap 1.31 / 1.26, 24–27 % done after 100 s |
+
+So a restart on a sub-problem is worth an order of magnitude.
+
+### 7.2 Mechanism (solver options `fixfile=`, `dumpfix=`, `dumprel=`, `slimit=`)
+* `dumpfix=DIR` writes every open node of a checkpoint as a *fix file*: one line `x v` for every
+  candidate x that is fixed in that node (v = +1: x ∈ E, i.e. x is not in the set; v = −1: x ∉ E):
+  the fixings of phase A, of the root model, the branching decisions on the path and everything
+  derived from them by propagation, reduced-cost fixing and the dominance clauses.
+  With `dumprel=R` only the open nodes of depth ≤ (minimal open depth) + R are written ("heavy"
+  nodes); they are removed from the checkpoint, which books their weight as done; the deeper
+  ("light") nodes stay and the same run is continued on them.
+* `fixfile=F` starts the solver on the ordinary instance with the fixings of F imposed before
+  phase A.  Everything else is the unchanged, gated root procedure (phase A, compact model, lists,
+  joins, clauses, root rounds) followed by the usual search with its own model and checkpoint.
+* `runs/rr_driver.py` keeps the ledger (`state.json`): task t0 is the ordinary search; when a task
+  is not finished after its time slice (and its progress rate does not promise the end within
+  3 more slices) its heavy open nodes become new tasks; tasks are processed depth-first, 4 at a
+  time (one solver thread each: the root procedure is sequential, so this uses the 4 cores better
+  than one 4-thread solver).
+
+### 7.3 Why this is exact
+1. *Cover.*  At any moment the solutions (more precisely: the canonical solution E*, §2.2) not yet
+   excluded by a task lie in the subtree of one of its open nodes.  An open node is handed over
+   either as a whole (its fix vector) or stays in the parent's checkpoint; `dumprel` removes a
+   node from the checkpoint only after its fix file has been written, and the driver registers the
+   new tasks before it deletes the backup of the parent's checkpoint (an interrupted dump is rolled
+   back from the backup on restart).  The ledger check "moved weight = Σ weights of the children"
+   is done for every split.
+2. *Fixings are valid.*  Every fixing in a node's fix vector holds for E* if E* lies in that
+   node's subtree (branching decisions define the subtree; the derived fixings were derived by the
+   exact rules R1–R9 under those decisions).  Hence "E* lies in the subtree" implies "E* satisfies
+   the fix file".
+3. *Sub-problem.*  The solver started with `fixfile=F` decides exactly: "is there a canonical
+   solution of the original instance that satisfies F?"  The rules it uses are either valid for
+   every solution satisfying the fixings (Lagrangian bound, residue conditions, reduced-cost
+   fixing) or valid for E* regardless of any fixings: the dominance clauses and the equal-sum
+   canonicalisation only say "E* does not contain pattern P because exchanging P for P′ would give
+   a better solution"; P′ is a set of candidates of the *original* instance with exactly the same
+   reciprocal sum, so the exchange argument does not depend on F (a fixing can only remove options
+   from a list; it never makes a removed option necessary).
+4. Therefore: all tasks NONE ⇒ E* does not exist ⇒ no solution exists; and any FOUND comes with a
+   set that is checked by exact arithmetic inside the solver and again by the independent verifier.
+The time slices, the choice of heavy/light nodes, the number of passes etc. influence only the
+running time.
+
+### 7.4 Gate for the mechanism (`tests/split_test.py`, gate 3d)
+Random targets around their feasibility threshold (both modes); every instance is solved directly
+and by forced splitting: a deliberately weak run is stopped after 1–64 nodes, its open nodes are
+dumped (all of them or only the heavy ones, then the parent is continued), every sub-problem is
+solved with a random configuration or split again (recursion depth ≤ 2).  FOUND/NONE must agree
+with the direct run; a lost node, a wrong sign or an invalid fixing turns a feasible instance into
+NONE and is detected.  Logs: `runs/gates/b5/split_seed*.log`.
