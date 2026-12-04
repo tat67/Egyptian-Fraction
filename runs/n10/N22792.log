@@ -1,0 +1,8 @@
+target=10 K=22792 mode=witness |U|=17217 blocks=299 slots=48266 Dhi=18120773944824 (1467.302/K)
+phase A rep 0: LB-Dhi=-2741356479 newly fixed=16015 t=6.9s
+phase A rep 1: LB-Dhi=-2699185551 newly fixed=12 t=8.6s
+phase A rep 2: LB-Dhi=-2657473619 newly fixed=8 t=10.3s
+dominance: relations 1->2: 138, 1->3: 51, 2->2: 160; clauses over free elements: 338 (1090 literals) t=5.3s
+root round 0: gap=0.1980 el  free=1134  blocks=158 (list 149, options 3169, option cells 28744)  newly fixed=46 converted=169 joined=20 canon-removed=104 t=16.8s
+root round 1: gap=0.1513 el  free=613  blocks=140 (list 131, options 707, option cells 4893)  newly fixed=521 converted=0 joined=18 canon-removed=104 t=17.1s
+root round 2: gap=0.1033 el  free=526  blocks=126 (list 117, options 532, option cells 4345)  newly fixed=87 converted=0 joined=14 canon-removed=104 t=17.3s

@@ -1,0 +1,72 @@
+# Benchmarks: baseline (v2) versus the new solver (`a101877/fast/ef`)
+
+Machine: the job's cloud container, 4 cores (`nproc` = 4), g++ -O3 -march=native -fopenmp.
+All times are wall-clock unless marked "cpu".  "gap" is the root gap (budget − Lagrangian bound)
+in units of one element cost 1/N after root tightening; a negative gap means "closed at the root".
+Every benchmark run of the new solver is recorded with its CPU time in `runs/cpu_time.csv`.
+
+## 1. Baseline
+
+Baseline = the repository's previous solver `a101877/a101877_v2.cpp` (Lagrangian branch and bound on
+the full model, one core).  Figures are the ones recorded in `a101877/README.md` and
+`a101877/runs/v2_n10/` before this job:
+
+| instance | v2 result | v2 nodes | v2 time (1 core) |
+|---|---|---|---|
+| `witness 10 22792` | NONE | 643 | 10.2 min |
+| `witness 10 22793` | undecided (stopped) | 2955 | 49 min |
+| `witness 10 22794` | undecided (stopped) | 1980 | 40 min |
+| `witness 10 22820` | FOUND | 860 | 21.5 min |
+| one Lagrangian pass at N ≈ 22800 (measured in this job) | – | – | 17 ms |
+
+## 2. New solver on the fixed sample of N near a(10)
+
+Sample fixed at the start of benchmarking: N ∈ {22792, 22793, 22794, 22803, 22816, 22820}.
+
+| instance | result | nodes | wall | cpu | run id / log |
+|---|---|---|---|---|---|
+| `witness 10 22792` (4 threads) | NONE (closed during root tightening) | 1 | 17.3 s | 54.9 s | `n10_N22792_proof` |
+| `witness 10 22793` (4 threads) | NONE (exhaustive) | 251 | 23.5 s | 67.9 s | `n10_N22793_proof` |
+| `witness 10 22794` (4 threads) | undecided, gap 1.68 | 22195 in 420 s (≈ 55 nodes/s) | – | – | development run (scratch) |
+| `witness 10 22803` (4 threads, earlier build) | FOUND | 8548 | 405.9 s | 1338 s | development run; witness in `a101877/fast/witnesses/` |
+| `witness 10 22816` (4 threads, earlier build) | FOUND | 742 | 63.1 s | 211.7 s | development run; witness in `a101877/fast/witnesses/` |
+| `witness 10 22820` (3 threads) | FOUND | 2039 | 221.7 s | 602.4 s | `gate2_n10_N22820` |
+| one Lagrangian pass (compact model, 1 core) | – | – | 0.3–0.6 ms | – | – |
+
+Speed-ups over the baseline on identical instances:
+
+* 22792 (proof): 10.2 min → 17.3 s: **35× wall** (11× in cpu time).
+* 22793 (proof): not finished in 49 min → 23.5 s: **> 125× wall** (> 43× cpu).
+* 22820 (witness): 21.5 min → 3.7 min wall (2.1× cpu; witness searches depend on luck of the dive).
+* per pass: 17 ms → 0.3–0.6 ms (**30–55×**), from the compact model (fixed elements compiled out,
+  list blocks instead of DP blocks).
+* New decided instances that the baseline had left open: 22793 (infeasible), 22803 and 22816
+  (feasible).
+
+## 3. ETA for Phase 2 and what was done about it
+
+Root gaps of the remaining candidates for n = 10 (after root tightening):
+
+| N | 22794 | 22795 | 22796 | 22797 | 22800 | 22802 |
+|---|---|---|---|---|---|---|
+| gap (elements) | 1.68 | ≈ 3.2 | ≈ 4.3 | 4.23 | 5.24 | 4.72 |
+
+(22798, 22799, 22801 are excluded by the candidate filter.)
+
+* For gaps ≲ 0.6 the proof takes seconds (22792, 22793).
+* At N = 22794 the tree grows far faster than it closes: the fraction of the tree finished after
+  22195 nodes is ~4·10⁻⁴ and falling per node as the search goes deeper (earlier build: 27710 nodes
+  for 4.2·10⁻⁴), i.e. an **ETA of ≥ 10⁷–10⁸ nodes ≈ 2–20 days** on this machine for N = 22794 alone,
+  with no guarantee, and exponentially worse for the larger gaps.  This is far too long, so further
+  ideas were tried (protocol step 6): root tightening rounds, joins of list blocks, the dominance
+  rule (R9) with exact equal-sum classes, strong-branching experiments, and an analysis of the LP
+  degeneracy (NOTES.md §2.4, §3).  They brought 22793 from "not solvable" to 24 s and reduced the
+  22794 gap from 1.93 to 1.68, but did not remove the fundamental weakness (the Lagrangian/LP bound
+  ignores residue conditions modulo small prime powers).
+* Witness searches: cost grows roughly ×2 per unit of gap lost (742 nodes at gap 13.8, 2039 at
+  gap ≈ 12, 8548 at gap 10.2).  At the gaps of the open candidates (≤ 5.3) a witness, if one
+  exists, would be expected only after 10⁵–10⁶ nodes (hours per N), again without guarantee.
+
+Decision (recorded in NOTES.md): run Phase 2 in increasing order of N with time-boxed, checkpointed
+attempts; report every N as "infeasible (proof run)", "feasible (witness)" or "undecided", and
+report the resulting rigorous bounds if the exact value cannot be reached.

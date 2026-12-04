@@ -1,0 +1,7 @@
+r=4: first K with a representation = 65
+r=2: first K with a representation = 6
+r=47/10: first K with a representation = 133
+r=99/16: first K with a representation = 561
+r=46/15: first K with a representation = 28
+r=31/7: first K with a representation = 100
+differential test seed=23: 1000 instances agree in all three configurations (53 feasible, 947 infeasible), 0 unsupported (Delta>=1), 0 mismatches

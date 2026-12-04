@@ -1,0 +1,13 @@
+{
+  "model": "claude-fable-5-2",
+  "currency": "USD",
+  "unit": "per million tokens (MTok)",
+  "input": 8.00,
+  "output": 40.00,
+  "cache_write_5m": 10.00,
+  "cache_write_1h": 16.00,
+  "cache_read": 0.20,
+  "source_url": "https://platform.claude.com/docs/en/about-claude/pricing",
+  "source_note": "Anthropic official pricing page, table 'Model pricing', row 'Claude Fable 5.2' (the page points to https://claude.com/pricing for the most current figures)",
+  "retrieved_utc": "2026-12-04T05:10Z"
+}

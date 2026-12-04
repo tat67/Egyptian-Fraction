@@ -1,0 +1,15 @@
+{
+  "comment": "phase boundaries (UTC) used by token_usage.py; an empty end means 'still running'",
+  "phases": [
+    {
+      "name": "Phase 1 (algorithms, gates, benchmarks)",
+      "start": "2026-12-04T03:04:00Z",
+      "end": "2026-12-04T05:34:46Z"
+    },
+    {
+      "name": "Phase 2, n = 10",
+      "start": "2026-12-04T05:34:46Z",
+      "end": ""
+    }
+  ]
+}

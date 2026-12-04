@@ -1,0 +1,13 @@
+r=17/5: first K with a representation = 33
+r=5: first K with a representation = 184
+r=17/3: first K with a representation = 341
+r=19/4: first K with a representation = 138
+r=3: first K with a representation = 24
+r=7/3: first K with a representation = 12
+r=31/6: first K with a representation = 222
+r=29/6: first K with a representation = 152
+r=7/3: first K with a representation = 12
+r=4: first K with a representation = 65
+r=23/5: first K with a representation = 115
+r=19/7: first K with a representation = 15
+differential test seed=22: 1542 instances agree in all three configurations (109 feasible, 1433 infeasible), 0 unsupported (Delta>=1), 0 mismatches

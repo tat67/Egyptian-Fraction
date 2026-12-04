@@ -1,0 +1,4 @@
+target=11 K=60639 mode=witness |U|=46639 blocks=637 slots=135379 Dhi=17964711886430 (3870.192/K)
+phase A rep 0: LB-Dhi=-172168272476 newly fixed=1608 t=45.0s
+phase A rep 1: LB-Dhi=-171877435041 newly fixed=2 t=55.7s
+phase A rep 2: LB-Dhi=-171502913961 newly fixed=2 t=66.8s

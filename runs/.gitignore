@@ -1,0 +1,3 @@
+# large re-creatable solver state (root models and search checkpoints)
+*.model
+*.ckpt

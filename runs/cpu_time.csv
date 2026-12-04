@@ -1,0 +1,9 @@
+run_id,phase,start_utc,end_utc,wall_seconds,user_cpu_seconds,sys_cpu_seconds,exit_status,command
+gate1_a1_9,1,2026-12-04T05:02:34Z,2026-12-04T05:07:10Z,276.3,270.2,2.4,0,tests/gates.sh ./ef ../../runs/gates/a1_9 1
+n10_N22792_proof,2,2026-12-04T05:07:25Z,2026-12-04T05:07:42Z,17.3,54.9,1.6,0,./ef witness 10 22792 threads=4 out=../../runs/n10/N22792
+n10_N22793_proof,2,2026-12-04T05:07:42Z,2026-12-04T05:08:06Z,23.5,67.9,2.5,0,./ef witness 10 22793 threads=4 out=../../runs/n10/N22793
+gate3a_dfs,1,2026-12-04T05:08:49Z,2026-12-04T05:08:51Z,2.2,0.2,1.0,1,python3 tests/crosscheck_dfs.py ./ef /tmp/claude-0/s/916193800111/scratchpad/dfs 6
+gate3a_dfs,1,2026-12-04T05:09:03Z,2026-12-04T05:09:26Z,23.4,4.4,10.0,0,python3 tests/crosscheck_dfs.py ./ef /tmp/claude-0/s/916193800111/scratchpad/dfs 6
+gate2_n10_N22820,1,2026-12-04T05:09:39Z,2026-12-04T05:13:21Z,221.7,602.4,2.7,0,./ef witness 10 22820 threads=3 tlimit=500 out=../../runs/gates/g2_22820
+n10_N22794_run001,2,2026-12-04T05:34:46Z,2026-12-04T05:37:17Z,150.3,470.8,4.7,0,./ef witness 10 22794 threads=4 tlimit=150 out=../../runs/n10/N22794
+n10_N22794_run002,2,2026-12-04T05:37:29Z,2026-12-04T05:45:49Z,500.1,1979.4,0.2,0,./ef witness 10 22794 threads=4 tlimit=500 out=../../runs/n10/N22794

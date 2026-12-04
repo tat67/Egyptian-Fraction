@@ -1,0 +1,6 @@
+n=2: K in [2,31] agree; K with a set of maximum K: [6, 12, 15, 18, 20]
+n=3: K in [2,49] agree; K with a set of maximum K: [24, 28, 30, 33, 35, 36, 40, 42, 45, 48]
+n=4: K in [2,90] agree; K with a set of maximum K: [65, 66, 70, 72, 75, 76, 77, 78, 80, 84, 85, 88, 90]
+n=5: K in [144,209] agree; K with a set of maximum K: [184, 187, 189, 190, 192, 195, 196, 198, 200, 203, 204, 207, 208, 209]
+n=6: K in [429,475] agree; K with a set of maximum K: [469, 470, 473, 475]
+cross-check against complete enumeration: 277 (n,K) pairs agree, 0 mismatches (3 pairs skipped: Delta >= 1)

@@ -1,0 +1,9 @@
+# progress log (most recent state first is at the bottom; all times UTC)
+2026-12-04T03:04:16Z phase 1 start (algorithm design)
+2026-12-04T04:07Z   witness found at N=22816 (n=10), verified with Fractions  -> a(10) <= 22816
+2026-12-04T04:15Z   witness found at N=22803 (n=10), verified with Fractions  -> a(10) <= 22803
+2026-12-04T05:08Z   n=10: N=22792 infeasible (run n10_N22792_proof, 17 s), N=22793 infeasible (run n10_N22793_proof, 24 s)
+2026-12-04T05:09Z   phase 1 gates 1, 3a, 3b passed; gate 2 (witness at the published upper bounds) running
+2026-12-04T05:15Z   gate 2 (n=10): witness at N=22820 found by the new solver (2039 nodes, 222 s) and verified
+2026-12-04T05:34:46Z phase 1 end; PHASE 2, n=10 start.  N=22792 infeasible, N=22793 infeasible, N=22794 in progress
+2026-12-04T05:45Z   n=10 N=22794: 34300 nodes, done fraction 4.1e-2, ~60 nodes/s (4 threads); ETA of a full decision roughly 9-15 h (very uncertain)
