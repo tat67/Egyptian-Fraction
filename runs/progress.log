@@ -13,3 +13,5 @@
 2026-12-04T08:40:47Z   n=10 N=22794: in-tree search frozen after chunk 017 (160000 nodes, done 0.2245, 42 open nodes); switched to the re-rooting driver (NOTES.md §7): runs/n10/rr22794/
 2026-12-04T09:27:18Z   n=10 N=22794 re-rooting driver: done 0.566 after 3 invocations (106 tasks, 68 closed, 2.07 cpu-h); build b6 (relation cache) in use from invocation 4
 2026-12-04T09:37:43Z   n=11 N=60591: restarted from scratch with build b6 under the re-rooting driver (runs/n11/rr60591/), 1 worker at low priority while n=10 runs
+2026-12-04T10:29:57Z   n=11: N=60591 INFEASIBLE (re-rooting ledger runs/n11/rr60591: 3 tasks, all NONE; finished 10:19:05Z, 2455 cpu-s) -> a(11) >= 60592
+2026-12-04T11:38:52Z   n=10: N=22794 INFEASIBLE (proof complete 11:38:31Z: in-tree search runs n10_N22794_run001..017 + re-rooting ledger runs/n10/rr22794 with 433 tasks, all NONE; ledger check OK) -> a(10) >= 22795; N=22795 started (runs/n10/rr22795)

@@ -1,1 +1,15 @@
 # 2026-12-04T08:40:49Z /home/user/Egyptian-Fraction/a101877/fast/ef_b5 witness 10 22794 out=runs/n10/rr22794/work/t0 dumpfix=runs/n10/rr22794/fix/tmp_t0 dumprel=4 threads=1 quiet=1
+# 2026-12-04T10:01:52Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22794 out=runs/n10/rr22794/work/t0 threads=1 slimit=60.0 relcache=/home/user/Egyptian-Fraction/runs/n10/rr22794/relations.bin
+resumed from runs/n10/rr22794/work/t0.ckpt: 30 open nodes, 160000 nodes done, done fraction 0.990111
+  [24s] nodes=160070 closed=80015 branched=80054 maxdepth=29 passes=55583 done=9.901e-01
+  [44s] nodes=160132 closed=80049 branched=80082 maxdepth=29 passes=107614 done=9.901e-01
+  [64s] nodes=160202 closed=80086 branched=80115 maxdepth=29 passes=163614 done=9.901e-01
+# 2026-12-04T10:02:57Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22794 out=runs/n10/rr22794/work/t0 dumpfix=runs/n10/rr22794/fix/tmp_t0 dumprel=4 threads=1 quiet=1
+# 2026-12-04T11:36:10Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22794 out=runs/n10/rr22794/work/t0 threads=1 slimit=60.0 relcache=/home/user/Egyptian-Fraction/runs/n10/rr22794/relations.bin
+resumed from runs/n10/rr22794/work/t0.ckpt: 11 open nodes, 160202 nodes done, done fraction 0.999670
+  [27s] nodes=160241 closed=80106 branched=80134 maxdepth=23 passes=35082 done=9.997e-01
+  [47s] nodes=160322 closed=80147 branched=80174 maxdepth=25 passes=103861 done=9.997e-01
+  [67s] nodes=160399 closed=80186 branched=80212 maxdepth=25 passes=171248 done=9.997e-01
+# 2026-12-04T11:37:17Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22794 out=runs/n10/rr22794/work/t0 dumpfix=runs/n10/rr22794/fix/tmp_t0 dumprel=4 threads=1 quiet=1
+# 2026-12-04T11:37:44Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22794 out=runs/n10/rr22794/work/t0 threads=1 slimit=60.0 relcache=/home/user/Egyptian-Fraction/runs/n10/rr22794/relations.bin
+resumed from runs/n10/rr22794/work/t0.ckpt: 3 open nodes, 160399 nodes done, done fraction 1.000000

@@ -1,0 +1,16 @@
+# 2026-12-04T10:06:52Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22794 out=runs/n10/rr22794/work/t238 threads=1 slimit=60.0 rootiters=1500 fixfile=runs/n10/rr22794/fix/t238.fix relcache=/home/user/Egyptian-Fraction/runs/n10/rr22794/relations.bin
+fixfile runs/n10/rr22794/fix/t238.fix: 13599 fixings
+target=10 K=22794 mode=witness |U|=17219 blocks=299 slots=48272 Dhi=18145471773315 (1469.430/K)
+phase A rep 0: LB-Dhi=-12834074595 newly fixed=0 t=8.3s
+phase A rep 1: LB-Dhi=-12635210951 newly fixed=0 t=10.2s
+dominance: relations 1->2: 8, 1->3: 0, 2->2: 3352; clauses over free elements: 2940 (8929 literals) t=0.1s
+root round 0: gap=1.0188 el  free=3619  blocks=161 (list 135, options 11087, option cells 44223)  newly fixed=0 converted=135 joined=0 canon-removed=295 t=11.1s
+root round 1: gap=0.9853 el  free=3617  blocks=161 (list 136, options 5043, option cells 18871)  newly fixed=2 converted=1 joined=0 canon-removed=342 t=12.8s
+root round 2: gap=0.9621 el  free=3611  blocks=161 (list 136, options 2693, option cells 8944)  newly fixed=6 converted=0 joined=0 canon-removed=342 t=14.1s
+root round 3: gap=0.9442 el  free=3611  blocks=161 (list 136, options 2602, option cells 8609)  newly fixed=0 converted=0 joined=0 canon-removed=342 t=15.6s
+  [36s] nodes=119 closed=54 branched=64 maxdepth=16 passes=108146 done=1.256e-01
+  [56s] nodes=254 closed=122 branched=131 maxdepth=18 passes=216136 done=1.416e-01
+  [76s] nodes=398 closed=195 branched=202 maxdepth=18 passes=325594 done=1.875e-01
+# 2026-12-04T10:08:07Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22794 out=runs/n10/rr22794/work/t238 dumpfix=runs/n10/rr22794/fix/tmp_t238 dumprel=4 threads=1 quiet=1
+# 2026-12-04T10:09:09Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22794 out=runs/n10/rr22794/work/t238 threads=1 slimit=60.0 rootiters=1500 fixfile=runs/n10/rr22794/fix/t238.fix relcache=/home/user/Egyptian-Fraction/runs/n10/rr22794/relations.bin
+resumed from runs/n10/rr22794/work/t238.ckpt: 5 open nodes, 398 nodes done, done fraction 0.968750

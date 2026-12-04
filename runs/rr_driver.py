@@ -57,8 +57,10 @@ def cmd_init(d, n, K, mainprefix):
     os.makedirs(os.path.join(d, "logs"), exist_ok=True)
     if os.path.exists(os.path.join(d, "state.json")):
         sys.exit("state.json exists already -- refusing to re-initialise")
-    fresh = (mainprefix == "-")          # "-": no earlier search; task t0 is the whole instance, built by the first solver call
-    done0 = None
+    fresh = (mainprefix == "-" or mainprefix.startswith("fix:"))   # "-": no earlier search; t0 is the whole instance, built by the first solver call
+    done0 = None; fix0 = None
+    if mainprefix.startswith("fix:"):    # "fix:FILE": t0 is the sub-problem defined by a fix file (used for policy benchmarks on recorded sub-problems)
+        shutil.copyfile(mainprefix[4:], os.path.join(d, "fix", "t0.fix")); fix0 = os.path.join("fix", "t0.fix")
     if not fresh:
         for ext in ("model", "ckpt"):
             shutil.copyfile(f"{mainprefix}.{ext}", os.path.join(d, "work", f"t0.{ext}"))
@@ -70,7 +72,7 @@ def cmd_init(d, n, K, mainprefix):
         csv.writer(f).writerow(["task", "end_utc", "wall_seconds", "user_cpu_seconds", "sys_cpu_seconds", "exit_status", "solver_args", "result"])
     st = {"n": n, "K": K, "created": utc(), "main_prefix": (None if fresh else os.path.relpath(mainprefix, d)), "next_id": 1, "found": None,
           "pending_dump": None, "invocations": 0,
-          "tasks": {"t0": {"id": "t0", "parent": None, "fix": None, "absw": 1.0, "relw": 1.0, "level": 0, "depth": 0, "free": None,
+          "tasks": {"t0": {"id": "t0", "parent": None, "fix": fix0, "absw": 1.0, "relw": 1.0, "level": 0, "depth": 0, "free": None,
                            "status": "open", "runs": 0, "done": done0, "done_prev": done0, "moved": 0.0, "split_first": not fresh,
                            "result": "", "cpu": 0.0, "wall": 0.0, "children": []}}}
     save_state(d, st)

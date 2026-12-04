@@ -421,3 +421,24 @@ mismatch; the remainder of the b6 gates was still running at that moment (result
   1590 sub-problems, 0 mismatches (finished 09:37Z); differential seed 81 through the cache path:
   992 instances × 3 configurations, 0 mismatches (finished 09:48Z) (`runs/gates/b6/`).
   So the part of the b6 gates that was still running when b6 went into use also passed.
+
+## 8. Phase 2 log of decisions (continued)
+
+* **N = 22794 (n = 10) is infeasible** (11:38:31Z).  Proof = the in-tree search frozen after chunk 017
+  (`runs/n10/N22794.log`, model and checkpoint archived in `runs/checkpoints/`, 160000 nodes, weight
+  0.2245 closed) + the re-rooting ledger `runs/n10/rr22794/` (433 tasks, 810 solver calls, every task
+  NONE; `runs/rr_verify.py` checks that the weights add up to 1; fix files in `fix.tar.xz` with
+  SHA-256 list).  So a(10) ≥ 22795, and the "first candidate with a real root gap is feasible"
+  pattern of n = 7, 8, 9 does **not** hold for n = 10 (gaps: 22792: 0.3, 22793: 0.54, 22794: 1.68,
+  all infeasible).
+* **N = 60591 (n = 11) is infeasible** (10:19:05Z; ledger `runs/n11/rr60591/`, 3 tasks; root gap 0.89).
+  With N = 60590 (closed at the root) this gives a(11) ≥ 60592.  N = 60592 has root gap 2.09 with
+  23630 free elements: a search of the size of N = 22794 or larger, at ≈ 3× the cost per pass.
+* **Interleaving n = 10 and n = 11** (from 09:37Z): the n = 11 root models need long sequential
+  preparation (phase A, relation cache ≈ 30 min), so n = 11 runs with 1–2 low-priority workers
+  next to the n = 10 driver instead of waiting for n = 10 to end.  The order *inside* each n is
+  strictly increasing N, as required.  Token usage "by phase" is split by time stamps and
+  therefore attributes the interleaved period to n = 10 (stated in RESULT.md).
+* **Driver policy benchmark** (recorded sub-problem t194 of the 22794 ledger, 2 workers):
+  slice 60 s: 795 cpu-s (14 tasks); slice 20 s: 1186 cpu-s (41 tasks).  Short slices create too many
+  sub-problems; 60 s is kept (results for other settings: benchmarks.md).

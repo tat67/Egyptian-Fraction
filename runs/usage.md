@@ -22,30 +22,33 @@
   deflected subgradient, multiplier-bound guard; NOTES.md §6).  N = 22794 in-tree search: done fraction 0.2245 after
   17 chunks (160000 nodes, 7.35 cpu-hours).
 - 2026-12-04T08:41Z milestone: re-rooting driver (NOTES.md §7) started on the 42 open nodes of N = 22794.
+- 2026-12-04T10:19:05Z: n = 11: N = 60591 proven infeasible (ledger runs/n11/rr60591, 3 tasks)  =>  a(11) >= 60592.
+- **2026-12-04T11:38:31Z: n = 10: N = 22794 proven infeasible** (17 in-tree chunks + ledger runs/n10/rr22794 with 433
+  tasks; 7.35 + 7.41 cpu-hours)  =>  a(10) >= 22795.  N = 22795 started at 11:38:50Z.
 
 ## Token usage (refreshed at every milestone)
 
-Token usage as of 2026-12-04T09:54:49Z (source: 1 transcript file(s) under ~/.claude/projects/, models: claude-fable-5-2)
+Token usage as of 2026-12-04T11:39:20Z (source: 1 transcript file(s) under ~/.claude/projects/, models: claude-fable-5-2)
 
 | scope | API calls | input | output | cache write 5m | cache write 1h | cache read | estimated credit usage (USD) |
 |---|---|---|---|---|---|---|---|
-| TOTAL | 283 | 546 | 672,403 | 0 | 1,201,426 | 61,736,111 | 58.47 |
+| TOTAL | 311 | 598 | 698,298 | 0 | 1,247,687 | 70,472,748 | 61.99 |
 | Phase 1 (algorithms, gates, benchmarks) [2026-12-04T03:04:00Z .. 2026-12-04T05:34:46Z] | 127 | 245 | 418,935 | 0 | 780,436 | 25,490,405 | 34.34 |
-| Phase 2, n = 10 [2026-12-04T05:34:46Z .. now] | 156 | 301 | 253,468 | 0 | 420,990 | 36,245,706 | 24.13 |
+| Phase 2, n = 10 [2026-12-04T05:34:46Z .. now] | 184 | 353 | 279,363 | 0 | 467,251 | 44,982,343 | 27.65 |
 
 Prices used (claude-fable-5-2, USD per MTok): input 8.0, output 40.0, cache write 5m 10.0, cache write 1h 16.0, cache read 0.2; source https://platform.claude.com/docs/en/about-claude/pricing (retrieved 2026-12-04T05:10Z).
 The cost column is an **estimate** (estimated credit usage); the authoritative figure is the account's usage/billing page.
 
 ## CPU time of the heavy computations (from runs/cpu_time.csv, getrusage of each run)
 
-As of 2026-12-04T09:54:49Z; 36 recorded runs.
+As of 2026-12-04T11:39:20Z; 40 recorded runs.
 
 | phase label | runs | wall seconds | cpu seconds (user+sys) | cpu hours |
 |---|---|---|---|---|
 | 1 | 4 | 524 | 893 | 0.25 |
-| 2 | 29 | 15928 | 42007 | 11.67 |
-| 2-n11 | 3 | 1026 | 2151 | 0.60 |
-| TOTAL | 36 | 17478 | 45052 | 12.51 |
+| 2 | 31 | 22159 | 56357 | 15.65 |
+| 2-n11 | 5 | 6896 | 10129 | 2.81 |
+| TOTAL | 40 | 29578 | 67379 | 18.72 |
 
 Phase labels: 1 = Phase 1 (gates, benchmarks), 2 = Phase 2 n = 10, 2-n11 = Phase 2 n = 11.  Short development
 experiments (a few seconds to minutes each, run directly from the shell) are not all in the csv; see RESULT.md.

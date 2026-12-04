@@ -21,3 +21,5 @@ root round 11: gap=1.3099 el  free=5756  blocks=189 (list 152, options 3462, opt
   [121s] nodes=220 closed=105 branched=114 maxdepth=20 passes=193676 done=1.660e-02
   [141s] nodes=314 closed=154 branched=160 maxdepth=20 passes=275260 done=4.492e-02
 # 2026-12-04T08:43:12Z /home/user/Egyptian-Fraction/a101877/fast/ef_b5 witness 10 22794 out=runs/n10/rr22794/work/t12 dumpfix=runs/n10/rr22794/fix/tmp_t12 dumprel=4 threads=1 quiet=1
+# 2026-12-04T09:58:24Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22794 out=runs/n10/rr22794/work/t12 threads=1 slimit=60.0 rootiters=1500 fixfile=runs/n10/rr22794/fix/t12.fix relcache=/home/user/Egyptian-Fraction/runs/n10/rr22794/relations.bin
+resumed from runs/n10/rr22794/work/t12.ckpt: 3 open nodes, 314 nodes done, done fraction 0.982422

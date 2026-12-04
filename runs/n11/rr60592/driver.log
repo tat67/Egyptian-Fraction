@@ -1,0 +1,27 @@
+2026-12-04T10:40:19Z building the relation cache /home/user/Egyptian-Fraction/runs/n11/rr60592/relations.bin with task t0 (2 threads)
+2026-12-04T11:02:03Z t0 split: 10 sub-tasks (t1..), 36 open nodes kept, moved weight 0.9688
+2026-12-04T11:05:49Z t9 split: 5 sub-tasks (t11..), 14 open nodes kept, moved weight 0.9688
+2026-12-04T11:06:03Z t10 split: 5 sub-tasks (t16..), 13 open nodes kept, moved weight 0.9688
+2026-12-04T11:09:27Z t15 split: 5 sub-tasks (t21..), 5 open nodes kept, moved weight 0.9688
+2026-12-04T11:09:41Z t20 split: 5 sub-tasks (t26..), 8 open nodes kept, moved weight 0.9688
+2026-12-04T11:12:53Z t25 split: 5 sub-tasks (t31..), 5 open nodes kept, moved weight 0.9688
+2026-12-04T11:13:14Z t30 split: 5 sub-tasks (t36..), 13 open nodes kept, moved weight 0.9688
+2026-12-04T11:16:57Z t35 split: 4 sub-tasks (t41..), 4 open nodes kept, moved weight 0.8438
+2026-12-04T11:17:33Z t40 split: 5 sub-tasks (t45..), 5 open nodes kept, moved weight 0.9688
+2026-12-04T11:20:40Z t44 split: 5 sub-tasks (t50..), 5 open nodes kept, moved weight 0.9688
+2026-12-04T11:21:24Z t49 split: 4 sub-tasks (t55..), 2 open nodes kept, moved weight 0.8438
+2026-12-04T11:23:42Z t54 closed (w=0.00781 lvl=6 free=7412 cpu=128s): NONE (all nodes closed) nodes=151 branched=76 maxdepth=9 passes=165389 cpu=128.1 wall=182. | open=58 closed=1 done=0.016299
+2026-12-04T11:24:35Z t58 continues in-tree (done 0.000 -> 0.625, open nodes 2)
+2026-12-04T11:25:18Z t58 closed (w=0.00781 lvl=6 free=8001 cpu=161s): NONE (all nodes closed) nodes=312 branched=156 maxdepth=10 passes=47855 cpu=160.7 wall=233 | open=57 closed=2 done=0.024112
+2026-12-04T11:26:50Z t56 closed (w=0.000977 lvl=6 free=7276 cpu=61s): NONE (all nodes closed) nodes=9 branched=4 maxdepth=3 passes=35980 cpu=61.3 wall=91.3 | open=56 closed=3 done=0.025089
+2026-12-04T11:26:57Z t57 continues in-tree (done 0.000 -> 0.656, open nodes 4)
+2026-12-04T11:27:46Z t57 closed (w=0.00391 lvl=6 free=7967 cpu=164s): NONE (all nodes closed) nodes=253 branched=127 maxdepth=9 passes=51474 cpu=164.1 wall=244. | open=55 closed=4 done=0.028995
+2026-12-04T11:28:09Z t55 closed (w=0.000488 lvl=6 free=3192 cpu=54s): NONE (closed during root tightening, round 10) nodes=1 cpu=53.7 wall=79.2 | open=54 closed=5 done=0.029483
+2026-12-04T11:30:39Z t53 closed (w=0.00391 lvl=6 free=7343 cpu=117s): NONE (all nodes closed) nodes=148 branched=74 maxdepth=10 passes=163165 cpu=117.0 wall=173 | open=53 closed=6 done=0.033389
+2026-12-04T11:31:30Z t52 continues in-tree (done 0.000 -> 0.254, open nodes 8)
+2026-12-04T11:32:56Z t52 closed (w=0.00195 lvl=6 free=7431 cpu=194s): NONE (all nodes closed) nodes=340 branched=170 maxdepth=11 passes=118213 cpu=194.2 wall=28 | open=52 closed=7 done=0.035342
+2026-12-04T11:34:30Z t51 split: 4 sub-tasks (t59..), 3 open nodes kept, moved weight 0.9062
+2026-12-04T11:34:49Z t50 closed (w=0.000488 lvl=6 free=7322 cpu=77s): NONE (all nodes closed) nodes=42 branched=22 maxdepth=5 passes=58293 cpu=76.5 wall=113.1 | open=55 closed=8 done=0.035918
+2026-12-04T11:36:08Z t62 closed (w=0.000488 lvl=7 free=6633 cpu=67s): NONE (all nodes closed) nodes=24 branched=13 maxdepth=6 passes=45759 cpu=66.7 wall=98.0 | open=54 closed=9 done=0.036407
+2026-12-04T11:36:49Z t61 closed (w=0.000244 lvl=7 free=6586 cpu=94s): NONE (all nodes closed) nodes=80 branched=40 maxdepth=9 passes=87541 cpu=94.2 wall=120.2 | open=53 closed=10 done=0.036651
+2026-12-04T11:36:49Z invocation end: budget reached; tasks open=53 closed=10 total=63 done=0.036651 cpu(this invocation)=5522s wall=3390s calls=37 cpu(all tasks)=5522s

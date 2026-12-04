@@ -35,3 +35,7 @@ n10_N22794_rr003,2,2026-12-04T09:17:46Z,2026-12-04T09:26:49Z,543.3,1517.8,63.7,0
 gate_b6_split21_relcache,2,2026-12-04T09:04:58Z,2026-12-04T09:37:39Z,1961.0,1980.1,29.0,0,python3 tests/split_test.py tests/ef_relcache.sh 10 21 7
 gate_b6_diff81_relcache,2,2026-12-04T09:37:39Z,2026-12-04T09:38:56Z,76.8,31.0,8.3,0,python3 tests/differential.py tests/ef_relcache.sh 3 81 6
 n10_N22794_rr004,2,2026-12-04T09:27:05Z,2026-12-04T09:54:24Z,1639.2,4685.5,183.5,0,"runs/rr_driver.py run runs/n10/rr22794 (152 solver calls, see runs.csv there)"
+n11_N60591_rr001,2-n11,2026-12-04T09:37:45Z,2026-12-04T10:19:05Z,2479.8,2412.8,42.5,0,"runs/rr_driver.py run runs/n11/rr60591 (5 solver calls, see runs.csv there)"
+n10_N22794_rr005,2,2026-12-04T09:54:39Z,2026-12-04T10:50:30Z,3351.2,9260.5,365.9,0,"runs/rr_driver.py run runs/n10/rr22794 (301 solver calls, see runs.csv there)"
+n11_N60592_rr001,2-n11,2026-12-04T10:40:19Z,2026-12-04T11:36:49Z,3390.0,5350.8,171.3,0,"runs/rr_driver.py run runs/n11/rr60592 (37 solver calls, see runs.csv there)"
+n10_N22794_rr006,2,2026-12-04T10:50:32Z,2026-12-04T11:38:31Z,2879.1,4530.2,193.0,0,"runs/rr_driver.py run runs/n10/rr22794 (209 solver calls, see runs.csv there)"

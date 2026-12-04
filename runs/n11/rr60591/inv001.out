@@ -1,1 +1,6 @@
 2026-12-04T09:37:45Z building the relation cache /home/user/Egyptian-Fraction/runs/n11/rr60591/relations.bin with task t0 (1 threads)
+2026-12-04T10:15:02Z t0 split: 2 sub-tasks (t1..), 1 open nodes kept, moved weight 0.75
+2026-12-04T10:17:07Z t2 closed (w=0.5 lvl=1 free=9162 cpu=122s): NONE (all nodes closed) nodes=107 branched=53 maxdepth=9 passes=115368 cpu=122.5 wall=124. | open=2 closed=1 done=0.734375
+2026-12-04T10:18:49Z t1 closed (w=0.25 lvl=1 free=9204 cpu=101s): NONE (all nodes closed) nodes=142 branched=79 maxdepth=12 passes=154784 cpu=100.7 wall=102 | open=1 closed=2 done=0.984375
+2026-12-04T10:19:05Z t0 closed (w=1 lvl=0 free=None cpu=2232s): NONE (all nodes closed) nodes=181 branched=91 maxdepth=8 passes=4224 cpu=2218.6 wall=2239. | open=0 closed=3 done=1.000000
+2026-12-04T10:19:05Z invocation end: PROOF COMPLETE: every task closed (instance infeasible); tasks open=0 closed=3 total=3 done=1.000000 cpu(this invocation)=2455s wall=2480s calls=5 cpu(all tasks)=2455s

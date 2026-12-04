@@ -1,0 +1,32 @@
+{
+"n": 10,
+"K": 22795,
+"created": "2026-12-04T10:51:03Z",
+"main_prefix": null,
+"next_id": 1,
+"found": null,
+"pending_dump": null,
+"invocations": 1,
+"tasks": {
+"t0": {
+"id": "t0",
+"parent": null,
+"fix": null,
+"absw": 1.0,
+"relw": 1.0,
+"level": 0,
+"depth": 0,
+"free": null,
+"status": "running",
+"runs": 0,
+"done": null,
+"done_prev": null,
+"moved": 0.0,
+"split_first": false,
+"result": "",
+"cpu": 0.0,
+"wall": 0.0,
+"children": []
+}
+}
+}
