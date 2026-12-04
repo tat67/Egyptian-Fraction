@@ -524,3 +524,64 @@ mismatch; the remainder of the b6 gates was still running at that moment (result
   cores go to a witness dive at N = 60600 (smooth candidate: 2³·3·5²·101; expected gap ≈ 5–6),
   which would be a *better* upper bound than the published one.  60639 is resumed when cores are
   free.
+* **Witness at N = 60639 for n = 11 (14:59Z): gate 2 for n = 11 passed.**  Runs `n11_N60639_run001…013`
+  (`nodom=1`, 4 threads): 9049 nodes, depth 2394, 167 dead ends only at the very end, 3.35 cpu-h;
+  44432 elements; `verify_witness_fractions.py 11 60639` → PASS.  The published bound
+  a(11) ≤ 60639 is reproduced with an explicit set (`witness_a11.txt`, until a smaller one is found).
+* **A model for the root gap of a candidate** (used to choose the n = 11 candidates): the gap
+  without the condition "N itself is in the set" grows by one unit for every new candidate
+  (the new element can simply be excluded), plus jumps when a new multiple opens a cheaper
+  option for some prime block; forcing N into the set costs almost nothing when N is smooth.
+  Prediction for 60610 = 2·5·11·19·29 from gap(60600) = 5.2 and seven candidates in between:
+  12.2; measured 12.15.
+* **Threads in a witness dive.**  The in-tree search gives the shallowest open sibling to an idle
+  thread, so t threads are t simultaneous dives (the preferred one and t − 1 from top-level
+  siblings).  For a dive that succeeds without backtracking (60639: nodes/depth = 3.8 with 4
+  threads) one thread reaches the witness in the same wall time with a quarter of the CPU.
+  The n = 11 dives started after 15:00Z (60620, 60625, 60630; predicted gaps ≈ 16, 20, 24) use
+  one thread each.
+* **Witness at N = 60630 for n = 11 (15:26Z) ⇒ a(11) ≤ 60630** (the bound known before was 60639).
+  Single-thread dive in the witness configuration, runs `n11_N60630_run001…003`: 792 nodes, no dead
+  end at all, 1226 cpu-s, 44554 elements, verifier PASS.  Root gaps measured for n = 11 (witness
+  configuration, after root tightening): 60600: 5.21, 60610: 12.15, 60613: 12.11, 60615: 12.92,
+  60619: 25.81, 60620: 26.61, 60625: 29.49, 60630: 31.18, 60639: 36.34.  The jump between 60615
+  and 60619 = 13·4663 is the 13th multiple of the prime 4663 becoming available.
+  Dives at 60600 and 60610 (gaps 5.2 and 12.2) backtrack at the bottom and stay undecided; dives
+  at 60619, 60620 and 60625 ran in parallel with 60630 (outcome: `runs/progress.log`, RESULT.md §1.2).
+* **The witness configuration is a gated configuration**: it is configuration (B) of the
+  differential gate 3b (`tests/differential.py`: default versus `nodom=1 nocanon=1` versus the
+  plain search), which every production build passed with 0 mismatches.
+* **Checkpoints in the repository.**  `runs/checkpoints/` holds the gzip-ed model and checkpoint
+  of the in-tree part of the N = 22794 proof and of the small undecided dives.  Checkpoints of the
+  long n = 11 dives are tens of megabytes (thousands of open nodes × 44000 bytes) and are not
+  committed: no result rests on them, and a dive is reproduced by the command in RESULT.md §4.
+  Ledger sub-problem definitions (fix files) are kept as `fix.tar.xz` + SHA-256 list for the
+  complete ledgers; working models and checkpoints of ledgers are not committed (`runs/.gitignore`).
+* **End of the computations.**  The remaining instances (22795, 22796, 22797 for n = 10; 60592 … for
+  n = 11) are undecided.  A proof for the first of them is out of reach by three orders of
+  magnitude with the present bound, and more undirected witness searching has a low and
+  unquantifiable chance, so the job ends with rigorous bounds, as the task allows
+  ("or rigorous bounds if undetermined").  What would be needed to finish: a stronger relaxation
+  (the Lagrangian bound over single-prime blocks leaves an integrality gap of 2–5 elements at
+  these N; joint blocks for pairs of large primes sharing elements are the natural next step), or
+  ~10³–10⁴ cpu-hours with the present ledger mechanism, which parallelises trivially over
+  sub-problems.
+* **Witness at N = 60619 for n = 11 (16:56Z) ⇒ a(11) ≤ 60619.**  The first dive at 60619 (witness
+  configuration, runs `n11_N60619_run001…008`) got stuck near the bottom (2839 nodes, 680 dead
+  ends), as did the dives at 60620 and 60625.  A last round of fresh single-thread dives with other
+  configurations (`branch=4`; `nodom=1` with canonicalisation on) was started at 16:24Z for
+  60619 and 60620; the `nodom=1` dive at 60619 (run `n11_N60619_c_run001`) found a set after 1368
+  nodes (44423 elements, verifier PASS).  The next smaller candidates (60615, 60613, 60610) have
+  root gaps ≈ 12–13, where the dives get stuck, so the computations end here (16:56:24Z).
+* **Correction of an earlier remark.**  The note of 12:55Z called the failed dives "evidence"
+  that 22795 is infeasible.  The 60619 experience withdraws that: a dive that is stuck after
+  hundreds of dead ends says nothing, because another configuration found a witness in the very
+  same instance.  22795, 22796 and 22797 are simply undecided.
+* **Final state.**  n = 10: 22792, 22793, 22794 infeasible (proofs), witness at 22800:
+  22795 ≤ a(10) ≤ 22800.  n = 11: 60590, 60591 infeasible (proofs), witness at 60619:
+  60592 ≤ a(11) ≤ 60619.
+* **Unfinished ledgers in the repository.**  For `runs/n10/rr22795`, `runs/n10/rr22795w` and
+  `runs/n11/rr60592` the repository holds `state.json`, the logs, `runs.csv` and the sub-problem
+  definitions (`fix.tar.xz` + `fix.sha256`), not the per-task working models and checkpoints
+  (40–145 MB per ledger).  They document the undecided searches; nothing is claimed from them
+  (`runs/rr_verify.py` reports "LEDGER NOT COMPLETE" for each).

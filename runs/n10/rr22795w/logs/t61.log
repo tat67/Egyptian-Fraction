@@ -1,0 +1,3 @@
+# 2026-12-04T14:42:03Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22795 out=runs/n10/rr22795w/work/t61 threads=1 slimit=60.0 rootiters=1500 fixfile=runs/n10/rr22795w/fix/t61.fix nodom=1 nocanon=1
+fixfile runs/n10/rr22795w/fix/t61.fix: 16430 fixings
+target=10 K=22795 mode=witness |U|=17220 blocks=299 slots=48275 Dhi=18157819874948 (1470.495/K)

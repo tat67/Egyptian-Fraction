@@ -6,6 +6,11 @@ a(n) is the least k such that some finite set S of distinct positive integers wi
 
 OEIS lists 1, 6, 24, 65, 184, 469, 1243, 3231 for n = 1..8.
 
+> **Status 2026-12-04 (a(10), a(11) job).**  Results, proofs and witnesses of the long run are in
+> [`../RESULT.md`](../RESULT.md): 22795 ≤ a(10) ≤ 22800 and 60592 ≤ a(11) ≤ (see RESULT.md), with the
+> new solver in [`fast/`](fast/) (`ef.cpp`), notes in `../NOTES.md`, benchmarks in `../benchmarks.md`,
+> logs, ledgers and accounting under `../runs/`.
+
 This directory contains exact solvers and independent checkers for this problem.
 * `a101877_v2.cpp` is the current solver, and `a101877.cpp` (v1) is the earlier one, kept for comparison.
 * Neither solver uses floating point anywhere; all arithmetic is on 64/128-bit integers.

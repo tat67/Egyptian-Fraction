@@ -1,1 +1,2 @@
 session_id, start_utc, end_utc, wall_seconds, input_tokens, output_tokens, cache_write_tokens, cache_read_tokens, notes
+cb27c31a-9eb9-5d9c-8815-e29fbe935f85, 2026-12-04T03:04:16Z, 2026-12-04T16:59:32Z, 50116, 853, 850774, 1519698, 99968924, single session (no restart); tokens as of the moment this row was written (445 API calls; cache writes are 1-hour writes); estimated credit usage $78.35

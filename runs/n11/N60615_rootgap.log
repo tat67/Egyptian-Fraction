@@ -1,0 +1,14 @@
+target=11 K=60615 mode=witness |U|=46616 blocks=636 slots=135311 Dhi=17794298613987 (3831.962/K)
+phase A rep 0: LB-Dhi=-63179521241 newly fixed=4733 t=200.5s
+phase A rep 1: LB-Dhi=-62992674580 newly fixed=7 t=256.0s
+phase A rep 2: LB-Dhi=-62707517521 newly fixed=14 t=314.0s
+root round 0: gap=13.3025 el  free=41788  blocks=616 (list 275, options 86243, option cells 824096)  newly fixed=72 converted=275 joined=0 canon-removed=0 t=339.4s
+root round 1: gap=13.1900 el  free=41647  blocks=616 (list 275, options 23228, option cells 188424)  newly fixed=141 converted=0 joined=0 canon-removed=0 t=353.3s
+root round 2: gap=13.1219 el  free=41622  blocks=616 (list 276, options 25864, option cells 215845)  newly fixed=25 converted=1 joined=0 canon-removed=0 t=367.2s
+root round 3: gap=13.0707 el  free=41606  blocks=616 (list 276, options 23166, option cells 187514)  newly fixed=16 converted=0 joined=0 canon-removed=0 t=380.8s
+root round 4: gap=13.0254 el  free=41587  blocks=616 (list 276, options 22911, option cells 185202)  newly fixed=19 converted=0 joined=0 canon-removed=0 t=394.8s
+root round 5: gap=12.9930 el  free=41580  blocks=616 (list 276, options 22711, option cells 183389)  newly fixed=7 converted=0 joined=0 canon-removed=0 t=407.7s
+root round 6: gap=12.9640 el  free=41572  blocks=616 (list 276, options 22589, option cells 182258)  newly fixed=8 converted=0 joined=0 canon-removed=0 t=420.6s
+root round 7: gap=12.9431 el  free=41562  blocks=616 (list 276, options 22499, option cells 181453)  newly fixed=10 converted=0 joined=0 canon-removed=0 t=433.9s
+root round 8: gap=12.9226 el  free=41555  blocks=616 (list 276, options 22384, option cells 180418)  newly fixed=7 converted=0 joined=0 canon-removed=0 t=442.5s
+root round 9: gap=12.9222 el  free=41555  blocks=616 (list 276, options 22384, option cells 180418)  newly fixed=0 converted=0 joined=0 canon-removed=0 t=446.1s

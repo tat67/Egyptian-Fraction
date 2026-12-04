@@ -164,3 +164,8 @@ resumed from /home/user/Egyptian-Fraction/runs/n11/N60600.ckpt: 551 open nodes, 
   [396s] nodes=2900 closed=1165 branched=1731 maxdepth=174 passes=288312 done=4.093e-34
   [416s] nodes=2916 closed=1174 branched=1738 maxdepth=174 passes=302781 done=4.093e-34
   [436s] nodes=2928 closed=1182 branched=1742 maxdepth=174 passes=315537 done=4.093e-34
+  [456s] nodes=2940 closed=1188 branched=1748 maxdepth=174 passes=329075 done=4.093e-34
+  [477s] nodes=2956 closed=1199 branched=1753 maxdepth=174 passes=342541 done=4.093e-34
+  [497s] nodes=2970 closed=1201 branched=1765 maxdepth=174 passes=354011 done=4.093e-34
+  [517s] nodes=2985 closed=1206 branched=1775 maxdepth=178 passes=367154 done=4.093e-34
+  [537s] nodes=3001 closed=1216 branched=1782 maxdepth=179 passes=379549 done=4.093e-34

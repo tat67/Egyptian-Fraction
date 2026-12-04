@@ -4,3 +4,9 @@ resumed from runs/n10/rr22795w/work/t0.ckpt: 14 open nodes, 2912 nodes done, don
   [23s] nodes=2942 closed=1438 branched=1503 maxdepth=51 passes=27261 done=1.000e+00
   [43s] nodes=2971 closed=1454 branched=1516 maxdepth=51 passes=55219 done=1.000e+00
   [63s] nodes=2999 closed=1470 branched=1528 maxdepth=51 passes=82020 done=1.000e+00
+# 2026-12-04T14:40:04Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22795 out=runs/n10/rr22795w/work/t0 threads=1 slimit=60.0 nodom=1 nocanon=1
+resumed from runs/n10/rr22795w/work/t0.ckpt: 11 open nodes, 2999 nodes done, done fraction 1.000000
+  [23s] nodes=3043 closed=1489 branched=1553 maxdepth=47 passes=39739 done=1.000e+00
+  [43s] nodes=3092 closed=1513 branched=1578 maxdepth=54 passes=78774 done=1.000e+00
+  [63s] nodes=3135 closed=1535 branched=1599 maxdepth=54 passes=117724 done=1.000e+00
+# 2026-12-04T14:41:07Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22795 out=runs/n10/rr22795w/work/t0 dumpfix=runs/n10/rr22795w/fix/tmp_t0 dumprel=30 threads=1 quiet=1 nodom=1 nocanon=1

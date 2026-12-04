@@ -316,3 +316,29 @@ resumed from /home/user/Egyptian-Fraction/runs/n11/N60639.ckpt: 7854 open nodes,
   [485s] nodes=8347 closed=0 branched=8343 maxdepth=2235 passes=177322 done=0.000e+00
   [505s] nodes=8382 closed=0 branched=8378 maxdepth=2245 passes=190610 done=0.000e+00
   [525s] nodes=8416 closed=0 branched=8412 maxdepth=2255 passes=203934 done=0.000e+00
+# run n11_N60639_run013 start 2026-12-04T14:50:19Z
+resumed from /home/user/Egyptian-Fraction/runs/n11/N60639.ckpt: 8435 open nodes, 8434 nodes done, done fraction 0.000000
+  [44s] nodes=8438 closed=0 branched=8434 maxdepth=2261 passes=4794 done=0.000e+00
+  [64s] nodes=8445 closed=0 branched=8441 maxdepth=2264 passes=10355 done=0.000e+00
+  [84s] nodes=8455 closed=0 branched=8451 maxdepth=2266 passes=17269 done=0.000e+00
+  [104s] nodes=8472 closed=0 branched=8468 maxdepth=2271 passes=24943 done=0.000e+00
+  [124s] nodes=8487 closed=0 branched=8483 maxdepth=2276 passes=34766 done=0.000e+00
+  [144s] nodes=8509 closed=0 branched=8505 maxdepth=2282 passes=47318 done=0.000e+00
+  [164s] nodes=8535 closed=7 branched=8524 maxdepth=2288 passes=60749 done=0.000e+00
+  [184s] nodes=8558 closed=11 branched=8543 maxdepth=2295 passes=72354 done=0.000e+00
+  [204s] nodes=8578 closed=13 branched=8561 maxdepth=2301 passes=83415 done=0.000e+00
+  [224s] nodes=8602 closed=13 branched=8585 maxdepth=2308 passes=94963 done=0.000e+00
+  [244s] nodes=8630 closed=17 branched=8609 maxdepth=2315 passes=109782 done=0.000e+00
+  [264s] nodes=8656 closed=17 branched=8635 maxdepth=2322 passes=122499 done=0.000e+00
+  [284s] nodes=8686 closed=20 branched=8662 maxdepth=2330 passes=137174 done=0.000e+00
+  [304s] nodes=8723 closed=23 branched=8696 maxdepth=2340 passes=157083 done=0.000e+00
+  [324s] nodes=8758 closed=29 branched=8725 maxdepth=2349 passes=177072 done=0.000e+00
+  [345s] nodes=8794 closed=39 branched=8751 maxdepth=2355 passes=195412 done=0.000e+00
+  [365s] nodes=8824 closed=48 branched=8772 maxdepth=2363 passes=213608 done=0.000e+00
+  [385s] nodes=8851 closed=50 branched=8797 maxdepth=2373 passes=232527 done=0.000e+00
+  [405s] nodes=8883 closed=66 branched=8813 maxdepth=2378 passes=253843 done=0.000e+00
+  [425s] nodes=8923 closed=94 branched=8825 maxdepth=2381 passes=272965 done=0.000e+00
+  [445s] nodes=8952 closed=109 branched=8839 maxdepth=2390 passes=293799 done=0.000e+00
+  [465s] nodes=8988 closed=134 branched=8850 maxdepth=2394 passes=315857 done=0.000e+00
+  [485s] nodes=9015 closed=156 branched=8855 maxdepth=2394 passes=333004 done=0.000e+00
+  [505s] nodes=9036 closed=167 branched=8865 maxdepth=2394 passes=350982 done=0.000e+00

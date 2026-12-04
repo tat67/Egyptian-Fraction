@@ -1,0 +1,16 @@
+target=11 K=60613 mode=witness |U|=46615 blocks=636 slots=135308 Dhi=17789654961809 (3830.836/K)
+phase A rep 0: LB-Dhi=-59198312836 newly fixed=5006 t=178.7s
+phase A rep 1: LB-Dhi=-59108476544 newly fixed=11 t=236.3s
+phase A rep 2: LB-Dhi=-58978280535 newly fixed=12 t=294.1s
+root round 0: gap=12.6250 el  free=41568  blocks=616 (list 277, options 81689, option cells 770265)  newly fixed=16 converted=277 joined=0 canon-removed=0 t=308.4s
+root round 1: gap=12.4822 el  free=41386  blocks=616 (list 277, options 20831, option cells 165840)  newly fixed=182 converted=0 joined=0 canon-removed=0 t=321.9s
+root round 2: gap=12.3938 el  free=41352  blocks=616 (list 278, options 23410, option cells 190780)  newly fixed=34 converted=1 joined=0 canon-removed=0 t=335.1s
+root round 3: gap=12.3253 el  free=41334  blocks=616 (list 279, options 23614, option cells 193478)  newly fixed=18 converted=1 joined=0 canon-removed=0 t=349.4s
+root round 4: gap=12.2730 el  free=41313  blocks=616 (list 279, options 21147, option cells 167968)  newly fixed=21 converted=0 joined=0 canon-removed=0 t=363.0s
+root round 5: gap=12.2350 el  free=41294  blocks=616 (list 280, options 23965, option cells 196345)  newly fixed=19 converted=1 joined=0 canon-removed=0 t=376.8s
+root round 6: gap=12.2041 el  free=41287  blocks=616 (list 280, options 21412, option cells 169914)  newly fixed=7 converted=0 joined=0 canon-removed=0 t=390.0s
+root round 7: gap=12.1790 el  free=41283  blocks=616 (list 280, options 21282, option cells 168715)  newly fixed=4 converted=0 joined=0 canon-removed=0 t=402.2s
+root round 8: gap=12.1603 el  free=41277  blocks=616 (list 280, options 21181, option cells 167801)  newly fixed=6 converted=0 joined=0 canon-removed=0 t=414.4s
+root round 9: gap=12.1393 el  free=41268  blocks=616 (list 280, options 21068, option cells 166784)  newly fixed=9 converted=0 joined=0 canon-removed=0 t=426.9s
+root round 10: gap=12.1235 el  free=41266  blocks=616 (list 280, options 20994, option cells 166109)  newly fixed=2 converted=0 joined=0 canon-removed=0 t=437.1s
+root round 11: gap=12.1106 el  free=41263  blocks=616 (list 280, options 20934, option cells 165598)  newly fixed=3 converted=0 joined=0 canon-removed=0 t=445.5s

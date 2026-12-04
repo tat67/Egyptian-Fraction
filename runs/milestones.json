@@ -1,0 +1,64 @@
+{
+  "comment": "time stamps (UTC) used by runs/make_result.py for the Resource-usage section of RESULT.md",
+  "job_start": "2026-12-04T03:04:16Z",
+  "events": [
+    [
+      "Phase 1 end = Phase 2 start (n = 10 start: first formal chunk for N = 22794)",
+      "2026-12-04T05:34:46Z"
+    ],
+    [
+      "n = 11 start (first run for N = 60590)",
+      "2026-12-04T06:09:12Z"
+    ],
+    [
+      "a(11) ≥ 60592 established (N = 60591 proven infeasible)",
+      "2026-12-04T10:19:05Z"
+    ],
+    [
+      "a(10) ≥ 22795 established (N = 22794 proven infeasible)",
+      "2026-12-04T11:38:31Z"
+    ],
+    [
+      "a(10) ≤ 22800 established (witness verified)",
+      "2026-12-04T13:05:01Z"
+    ],
+    [
+      "n = 11: witness at the bound known before, 60639, verified (gate 2)",
+      "2026-12-04T14:59:25Z"
+    ],
+    [
+      "a(11) ≤ 60630 established (witness verified)",
+      "2026-12-04T15:27:03Z"
+    ],
+    [
+      "a(11) ≤ 60619 established (witness verified)",
+      "2026-12-04T16:56:13Z"
+    ],
+    [
+      "End of the computations (Phase 2 end: n = 10 and n = 11 left with bounds)",
+      "2026-12-04T16:56:24Z"
+    ]
+  ],
+  "phases": [
+    [
+      "Phase 1 (algorithms, gates, benchmarks)",
+      "2026-12-04T03:04:16Z",
+      "2026-12-04T05:34:46Z"
+    ],
+    [
+      "Phase 2, main effort on n = 10 (n = 11 interleaved)",
+      "2026-12-04T05:34:46Z",
+      "2026-12-04T13:37:00Z"
+    ],
+    [
+      "Phase 2, main effort on n = 11 (n = 10 probes interleaved)",
+      "2026-12-04T13:37:00Z",
+      "2026-12-04T16:56:24Z"
+    ],
+    [
+      "Final write-up and accounting",
+      "2026-12-04T16:56:24Z",
+      ""
+    ]
+  ]
+}

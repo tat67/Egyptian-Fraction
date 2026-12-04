@@ -19,3 +19,13 @@ root round 11: gap=2.1457 el  free=9065  blocks=254 (list 194, options 4149, opt
   [68s] nodes=51 closed=11 branched=39 maxdepth=35 passes=59545 done=6.449e-08
   [88s] nodes=113 closed=44 branched=68 maxdepth=35 passes=99600 done=1.788e-07
   [108s] nodes=154 closed=64 branched=89 maxdepth=35 passes=130959 done=2.980e-07
+# 2026-12-04T14:48:09Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22795 out=runs/n10/rr22795w/work/t38 threads=1 slimit=60.0 rootiters=1500 fixfile=runs/n10/rr22795w/fix/t38.fix nodom=1 nocanon=1
+resumed from runs/n10/rr22795w/work/t38.ckpt: 25 open nodes, 154 nodes done, done fraction 0.000000
+  [22s] nodes=227 closed=103 branched=123 maxdepth=29 passes=60699 done=1.669e-06
+  [42s] nodes=318 closed=147 branched=170 maxdepth=35 passes=117636 done=1.706e-06
+  [62s] nodes=396 closed=187 branched=208 maxdepth=35 passes=172323 done=1.818e-06
+# 2026-12-04T16:18:30Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22795 out=runs/n10/rr22795w/work/t38 threads=1 slimit=60.0 rootiters=1500 fixfile=runs/n10/rr22795w/fix/t38.fix nodom=1 nocanon=1
+resumed from runs/n10/rr22795w/work/t38.ckpt: 21 open nodes, 396 nodes done, done fraction 0.000002
+  [22s] nodes=455 closed=215 branched=239 maxdepth=30 passes=46331 done=3.356e-06
+  [42s] nodes=524 closed=252 branched=271 maxdepth=31 passes=96948 done=3.457e-06
+  [62s] nodes=583 closed=277 branched=305 maxdepth=33 passes=145722 done=3.578e-06

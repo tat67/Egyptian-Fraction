@@ -1,0 +1,4 @@
+target=11 K=60630 mode=witness UNDECIDED open=92 nodes=91 closed=0 branched=91 maxdepth=90 done=0.000000e+00 passes=44383 cpu=363.0 wall=535.1
+target=11 K=60630 mode=witness UNDECIDED open=383 nodes=382 closed=0 branched=382 maxdepth=381 done=0.000000e+00 passes=82062 cpu=726.6 wall=1071.0
+target=11 K=60630 mode=witness FOUND |S|=44554 nodes=792 passes=139449 cpu=1226.2 wall=1578.1 S=1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38
+DECIDED in chunk n11_N60630_run003

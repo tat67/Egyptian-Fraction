@@ -3,3 +3,4 @@ target=11 K=60600 mode=witness UNDECIDED open=555 nodes=1126 closed=286 branched
 target=11 K=60600 mode=witness UNDECIDED open=548 nodes=1739 closed=596 branched=1143 maxdepth=171 done=4.092601e-34 passes=494210 cpu=2891.1 wall=1614.5
 target=11 K=60600 mode=witness UNDECIDED open=555 nodes=2172 closed=809 branched=1363 maxdepth=167 done=4.092601e-34 passes=363171 cpu=3535.8 wall=2152.7
 target=11 K=60600 mode=witness UNDECIDED open=551 nodes=2552 closed=1001 branched=1551 maxdepth=169 done=4.092601e-34 passes=309022 cpu=4112.5 wall=2693.7
+target=11 K=60600 mode=witness UNDECIDED open=566 nodes=3001 closed=1218 branched=1783 maxdepth=179 done=4.092601e-34 passes=380992 cpu=4818.0 wall=3232.3

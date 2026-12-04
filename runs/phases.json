@@ -1,5 +1,5 @@
 {
-  "comment": "phase boundaries (UTC) used by token_usage.py; an empty end means 'still running'",
+  "comment": "phase boundaries (UTC) used by token_usage.py; an empty end means 'still running'.  n = 10 and n = 11 were interleaved; the split of Phase 2 follows the main effort (see RESULT.md section 6)",
   "phases": [
     {
       "name": "Phase 1 (algorithms, gates, benchmarks)",
@@ -7,8 +7,18 @@
       "end": "2026-12-04T05:34:46Z"
     },
     {
-      "name": "Phase 2, n = 10",
+      "name": "Phase 2, main effort on n = 10 (n = 11 interleaved)",
       "start": "2026-12-04T05:34:46Z",
+      "end": "2026-12-04T13:37:00Z"
+    },
+    {
+      "name": "Phase 2, main effort on n = 11 (n = 10 probes interleaved)",
+      "start": "2026-12-04T13:37:00Z",
+      "end": "2026-12-04T16:56:24Z"
+    },
+    {
+      "name": "Final write-up and accounting",
+      "start": "2026-12-04T16:56:24Z",
       "end": ""
     }
   ]

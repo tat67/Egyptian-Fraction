@@ -45,6 +45,9 @@ Speed-ups over the baseline on identical instances:
 
 ## 3. ETA for Phase 2 and what was done about it
 
+(Written at the end of Phase 1 and kept as it was; the measured outcome is in §4–§7.  The gap of 22795
+was later measured as 2.91 with the final root tightening.)
+
 Root gaps of the remaining candidates for n = 10 (after root tightening):
 
 | N | 22794 | 22795 | 22796 | 22797 | 22800 | 22802 |
@@ -122,3 +125,45 @@ level-1 sub-problems is a search of the size of the whole N = 22794 instance.  N
 gap 2.09 with 23630 free elements.  With the measured growth (≈ ×1000 work per +1.1 in the gap
 between N = 22793 and N = 22794) a full proof for either instance is out of reach on 4 cores
 (hundreds to thousands of cpu-hours); only a witness can decide them in reasonable time.
+
+## 7. Witness searches (dives)
+
+A dive is the same exhaustive search, stopped at the first exact solution.  "default" = proof
+configuration (dominance clauses and canonicalisation on); "witness configuration" =
+`nodom=1 nocanon=1` (NOTES.md §8).  Depth = number of branchings on the path to the witness.
+
+| instance | root gap | configuration | result | nodes | cpu |
+|---|---|---|---|---|---|
+| n = 10, N = 22820 | 19.7 (12 after tightening) | `nodom=1`, 3 threads | FOUND | 2039 | 602 s |
+| n = 10, N = 22816 | 13.8 | default, 4 threads (Phase-1 build) | FOUND | 742 | 212 s |
+| n = 10, N = 22803 | 10.2 | default, 4 threads (Phase-1 build) | FOUND | 8548 | 1338 s |
+| n = 10, N = 22803 | 10.2 | default, 4 threads (final build) | FOUND | 428 | 351 s |
+| n = 10, N = 22800 | 5.24 | default, 2 threads | **FOUND** (new upper bound) | 714 | 491 s |
+| n = 10, N = 22800 | 5.24 | witness configuration, 2 threads | FOUND | 214 | 150 s |
+| n = 10, N = 22802 | 4.72 | default, 2 threads | undecided | 997 | 590 s |
+| n = 10, N = 22797 | 4.23 | default / witness configuration | undecided | ≈ 2700 / 4465 | ≈ 0.4 / 0.56 cpu-h |
+| n = 10, N = 22796 | 4.3 | default / witness configuration | undecided | ≈ 2700 / 4152 | ≈ 0.4 / 0.56 cpu-h |
+| n = 10, N = 22795 | 2.91 | re-rooting ledger (proof configuration) | undecided | ≈ 10⁵ | 2.04 cpu-h |
+| n = 10, N = 22795 | 2.91 | witness configuration: in-tree + probe ledger | undecided | 2912 + 83 probes | 0.36 + 1.25 cpu-h |
+| n = 11, N = 60639 | 36.3 | `nodom=1`, 4 threads | **FOUND** (gate 2) | 9049 (depth 2394) | 3.35 cpu-h |
+| n = 11, N = 60600 | 5.21 | witness configuration, 4 threads | undecided | 3001 | 1.34 cpu-h |
+| n = 11, N = 60610 | 12.15 | witness configuration, 4 threads | undecided | ≈ 3300 (stuck at depth ≈ 363) | 1.7 cpu-h |
+| n = 11, N = 60630 | 31.18 | witness configuration, 1 thread | **FOUND** (new upper bound) | 792 (no dead end) | 0.34 cpu-h |
+| n = 11, N = 60625 | 29.49 | witness configuration, 1 thread | undecided | 3341 (408 dead ends at depth ≈ 2535) | 1.23 cpu-h |
+| n = 11, N = 60620 | 26.61 | witness configuration, 1 thread | undecided | 3550 (339 dead ends at depth ≈ 2911) | 1.23 cpu-h |
+| n = 11, N = 60619 | 25.81 | witness configuration, 1 thread | undecided | 2839 (680 dead ends at depth ≈ 1505) | 1.11 cpu-h |
+| n = 11, N = 60619 | 25.81 | `nodom=1` (canonicalisation on), 1 thread | **FOUND** (new upper bound) | 1368 (291 dead ends) | 0.53 cpu-h |
+| n = 11, N = 60619, 60620 | – | witness configuration with `branch=4`; 60620 also `nodom=1` | stopped when 60619 was found | 2600, 2400, 1460 | 0.54 cpu-h each |
+
+Observations:
+
+* A dive either reaches a witness with little backtracking or gets stuck backtracking near the
+  bottom of the tree.  Getting stuck says nothing about feasibility: at N = 60619 the first
+  dive was stuck after 680 dead ends, and a second dive with a different configuration found a
+  witness.  Changing the configuration (a different path from the top) is worth more than
+  continuing a stuck dive.  The instances where every dive got stuck (22795–22797, 22802, 60600,
+  60610, 60620, 60625) stay undecided: a proof needs the full tree.
+* At large gaps (≥ 25 at n = 11) the dive meets no dead end but is long, because reduced-cost
+  fixing does nothing and every level fixes only a handful of elements: ≈ 2400 levels at
+  ≈ 1.3 cpu-s per level for N ≈ 60600.  One thread is as fast as four here (the other threads
+  dive from top-level siblings).

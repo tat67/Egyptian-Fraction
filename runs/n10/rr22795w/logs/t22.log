@@ -18,3 +18,8 @@ root round 10: gap=1.1244 el  free=5055  blocks=237 (list 206, options 3005, opt
 root round 11: gap=1.1219 el  free=5044  blocks=237 (list 206, options 2992, option cells 9894)  newly fixed=11 converted=0 joined=0 canon-removed=0 t=36.7s
   [57s] nodes=93 closed=41 branched=51 maxdepth=21 passes=92007 done=1.465e-03
   [77s] nodes=180 closed=82 branched=97 maxdepth=23 passes=152278 done=9.827e-03
+# 2026-12-04T15:49:18Z /home/user/Egyptian-Fraction/a101877/fast/ef_b6 witness 10 22795 out=runs/n10/rr22795w/work/t22 threads=1 slimit=60.0 rootiters=1500 fixfile=runs/n10/rr22795w/fix/t22.fix nodom=1 nocanon=1
+resumed from runs/n10/rr22795w/work/t22.ckpt: 15 open nodes, 280 nodes done, done fraction 0.009888
+  [22s] nodes=459 closed=220 branched=238 maxdepth=29 passes=106373 done=9.953e-03
+  [42s] nodes=586 closed=287 branched=298 maxdepth=29 passes=197362 done=1.953e-02
+  [62s] nodes=738 closed=363 branched=375 maxdepth=29 passes=295327 done=2.259e-02

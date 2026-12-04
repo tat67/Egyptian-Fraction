@@ -1,2 +1,7 @@
 target=11 K=60610 mode=witness UNDECIDED open=45 nodes=44 closed=0 branched=44 maxdepth=13 done=0.000000e+00 passes=45322 cpu=531.2 wall=539.2
 target=11 K=60610 mode=witness UNDECIDED open=568 nodes=567 closed=0 branched=567 maxdepth=149 done=0.000000e+00 passes=149511 cpu=1215.6 wall=1076.5
+target=11 K=60610 mode=witness UNDECIDED open=1201 nodes=1256 closed=28 branched=1228 maxdepth=337 done=2.277115e-79 passes=265572 cpu=2170.1 wall=1613.3
+target=11 K=60610 mode=witness UNDECIDED open=1231 nodes=1754 closed=262 branched=1492 maxdepth=354 done=2.277115e-79 passes=457955 cpu=3246.1 wall=2151.9
+target=11 K=60610 mode=witness UNDECIDED open=1237 nodes=2404 closed=584 branched=1820 maxdepth=364 done=2.277115e-79 passes=533570 cpu=4332.3 wall=2689.7
+target=11 K=60610 mode=witness UNDECIDED open=1240 nodes=2987 closed=874 branched=2113 maxdepth=362 done=2.277115e-79 passes=488361 cpu=5474.7 wall=3228.4
+
