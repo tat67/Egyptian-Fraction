@@ -179,6 +179,7 @@ Re-check it with:
   * `witnesses/witness_n11_max60619.txt` lists 44,423 distinct integers with maximum 60619 whose reciprocals sum to exactly 11.
   * It is checked with `fractions.Fraction` and with the lcm identity Σ L/x = 11L, where L has 2073 digits. The checkers are `verify_witnesses.py`, `verify_bounds.py` and `fast/verify_witness_fractions.py`.
   * `fast/ef witness 11 60619 threads=1 nodom=1` found it after 1368 nodes and 0.53 cpu-hours (run `n11_N60619_c_run001`, log `../runs/n11/N60619c.log`). An earlier search at 60619 with other settings had got stuck after 2839 nodes.
+  * The single-threaded search is deterministic. A rerun on 2026-12-06 from the committed source took the same 1368 nodes and 640,675 passes and produced the identical set.
   * Further verified sets, in `fast/witnesses/`:
     * 60630 (44,554 elements, 792 nodes);
     * 60639 (44,432 elements, 9049 nodes, 3.35 cpu-hours). This one confirms the bound a(11) ≤ 60639 given with the task.
@@ -319,7 +320,8 @@ The mathematics above is unchanged; v2 differs only in how the search is run.
     (cd fast && g++ -O3 -march=native -fopenmp -pthread -o ef ef.cpp)
     (cd fast && ./ef witness 10 22793 threads=4)           # NONE after 22 nodes (about 22 s; uncertified)
     (cd fast && ./ef witness 10 22800 threads=2 nodom=1 nocanon=1)   # a(10) <= 22800 (about 200 nodes, 1-4 min)
-    (cd fast && ./ef witness 11 60619 threads=1 nodom=1)   # a(11) <= 60619 (about 30 min)
+    (cd fast && ./ef witness 11 60619 threads=1 nodom=1)   # a(11) <= 60619 (1368 nodes, about 30 min; deterministic,
+                                                           #   reproduces witness_n11_max60619.txt exactly)
     python3 verify_cert.py certificates/cert_n10_K22791.txt              # a(10) >= 22792
     ./a101877_v2 witness 10 22820                          # a(10) <= 22820 (860 nodes, about 22 min)
     ./a101877_v2 witness 10 22792                          # NONE after 643 nodes (about 10 min)
