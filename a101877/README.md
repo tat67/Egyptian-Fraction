@@ -6,14 +6,24 @@ a(n) is the least k such that some finite set S of distinct positive integers wi
 
 OEIS lists 1, 6, 24, 65, 184, 469, 1243, 3231 for n = 1..8.
 
-> **Status 2026-12-04 (a(10), a(11) job).**  Results, proofs and witnesses of the long run are in
-> [`../RESULT.md`](../RESULT.md): 22795 ≤ a(10) ≤ 22800 and 60592 ≤ a(11) ≤ (see RESULT.md), with the
-> new solver in [`fast/`](fast/) (`ef.cpp`), notes in `../NOTES.md`, benchmarks in `../benchmarks.md`,
-> logs, ledgers and accounting under `../runs/`.
+> **Update 2026-12-04: the a(10), a(11) job.**  The new solver in [`fast/`](fast/) (`ef.cpp`) found
+> sets with maximum 22800 (n = 10) and 60619 (n = 11). It also ran exhaustive searches that exclude
+> the maxima 22792–22794 and 60590–60591. **Neither a(10) nor a(11) is determined.** The current
+> state is:
+>
+> | n | checked independently (certificate + witness) | including the uncertified exhaustive searches |
+> |---|---|---|
+> | 10 | 22792 ≤ a(10) ≤ 22800 | 22795 ≤ a(10) ≤ 22800, i.e. a(10) ∈ {22795, 22796, 22797, 22800} |
+> | 11 | 60590 ≤ a(11) ≤ 60619 | 60592 ≤ a(11) ≤ 60619 |
+>
+> Full report: [`../RESULT.md`](../RESULT.md). Notes are in `../NOTES.md`, benchmarks in
+> `../benchmarks.md`, and logs, ledgers and accounting under `../runs/`. The sections
+> [n = 10](#n--10) and [n = 11](#n--11) below give the details.
 
 This directory contains exact solvers and independent checkers for this problem.
-* `a101877_v2.cpp` is the current solver, and `a101877.cpp` (v1) is the earlier one, kept for comparison.
-* Neither solver uses floating point anywhere; all arithmetic is on 64/128-bit integers.
+* `a101877_v2.cpp` (v2) is the solver that writes the root certificates. `a101877.cpp` (v1) is the earlier one, kept for comparison.
+* `fast/ef.cpp` (2026-12-04) is a faster branch-and-bound solver. It was used for the n = 10 and n = 11 searches and writes no certificates.
+* v1 and v2 use no floating point anywhere; all arithmetic is on 64/128-bit integers. `fast/ef.cpp` computes every bound and every check in integer arithmetic too. It uses floating point only for heuristic choices (subgradient step lengths, ordering, size limits) and for progress bookkeeping.
 * The Python scripts check results independently. They share no code with the solvers and use exact integer or `Fraction` arithmetic.
 
 ## Results
@@ -29,12 +39,12 @@ This directory contains exact solvers and independent checkers for this problem.
 | 7 | 1243 | exact | witness ([example](witnesses/witness_n7_max1243.txt)) + certificate | not completed (count stopped) |
 | 8 | **3228** (the published 3231 is wrong) | exact | witness + certificate | not completed (count stopped) |
 | 9 | **8498** | exact | witness + one certificate (`prove 9 8497`); the report uses two | not counted |
-| 10 | **22792 ≤ a(10) ≤ 22820** | bounds only; a(10) undetermined | one certificate (`prove 10 22791`) + witness at 22820 (upper bound only) | — |
-| 11 | **a(11) ≥ 60590** (certified); no upper bound verified | lower bound only | one certificate (`prove 11 60589`) | — |
+| 10 | **22792 ≤ a(10) ≤ 22800** (certified); 22795 ≤ a(10) if the exhaustive searches are accepted | bounds only; a(10) undetermined | one certificate (`prove 10 22791`) + witness at 22800 (upper bound only); exhaustive `fast/ef` searches exclude 22792, 22793, 22794 | — |
+| 11 | **60590 ≤ a(11) ≤ 60619** (certified); 60592 ≤ a(11) if the exhaustive searches are accepted | bounds only; a(11) undetermined | one certificate (`prove 11 60589`) + witness at 60619 (upper bound only); exhaustive `fast/ef` searches exclude 60590, 60591 | — |
 
 For n = 4..8 each value is exact: a root certificate for K = a(n) − 1 (`certificates/cert_n*_K*.txt`) together with a witness at a(n) (`witnesses/`). For n = 1..3 no certificate is needed: the candidates in [1..a(n) − 1] already sum to less than n (`runs/validation.txt`). The counts for n ≤ 6 come from complete enumeration and agree with the earlier `a101877_dfs.cpp`.
 
-### Example witness files (n = 1..10)
+### Example witness files (n = 1..11)
 
 Each file below lists **every** element of one set S of distinct positive integers with Σ_{x∈S} 1/x = n, comma separated and in increasing order.
 * `python3 verify_witnesses.py` re-checks all of them exactly: distinct positive integers, the stated maximum, a `fractions.Fraction` sum equal to n, and the integer identity Σ L/x = nL with L = lcm(S). The output is in `runs/verify_witnesses.txt`.
@@ -51,11 +61,16 @@ Each file below lists **every** element of one set S of distinct positive intege
 | 7 | [`witness_n7_max1243.txt`](witnesses/witness_n7_max1243.txt) | 805 | 1243 | a(7) = 1243 | `certificates/cert_n7_K1242.txt` |
 | 8 | [`witness_n8_max3228.txt`](witnesses/witness_n8_max3228.txt) | 2190 | 3228 | a(8) = 3228 (OEIS lists 3231) | `certificates/cert_n8_K3227.txt` |
 | 9 | [`witness_n9_max8498.txt`](witnesses/witness_n9_max8498.txt) | 5966 | 8498 | a(9) = 8498 | `certificates/cert_n9_K8497.txt` (also `cert_n9_K8496_v2.txt` + `cert_n9_K8497w.txt`) |
-| 10 | [`witness_n10_max22820.txt`](witnesses/witness_n10_max22820.txt) | 16343 | 22820 | **only the upper bound a(10) ≤ 22820** | none: `certificates/cert_n10_K22791.txt` proves only a(10) ≥ 22792 |
+| 10 | [`witness_n10_max22800.txt`](witnesses/witness_n10_max22800.txt) | 16332 | 22800 | **only the upper bound a(10) ≤ 22800** | none: `certificates/cert_n10_K22791.txt` proves only a(10) ≥ 22792 |
+| 11 | [`witness_n11_max60619.txt`](witnesses/witness_n11_max60619.txt) | 44423 | 60619 | **only the upper bound a(11) ≤ 60619** | none: `certificates/cert_n11_K60589.txt` proves only a(11) ≥ 60590 |
 
-**n = 10 is not settled.** The example for n = 10 establishes only the upper bound a(10) ≤ 22820. The exact value of a(10) remains undetermined: it is known only that 22792 ≤ a(10) ≤ 22820. A set with a smaller maximum may exist. No candidate maximum from 22792 to 22819 has been certified impossible; 22792 is ruled out only by an uncertified branch and bound, and the others are undecided. See [n = 10](#n--10) below.
+**n = 10 and n = 11 are not settled.** The examples for n = 10 and n = 11 establish only the upper bounds a(10) ≤ 22800 and a(11) ≤ 60619. A set with a smaller maximum may exist.
+* **n = 10.** The certified range is 22792 ≤ a(10) ≤ 22800. No maximum from 22792 to 22799 has a certificate. Exhaustive but uncertified searches rule out 22792, 22793 and 22794. 22798 and 22799 cannot be the maximum. That leaves 22795, 22796, 22797 and 22800.
+* **n = 11.** The certified range is 60590 ≤ a(11) ≤ 60619. Exhaustive but uncertified searches rule out 60590 and 60591. Fourteen candidates from 60592 to 60615 are undecided.
 
-For n = 9 there are two further, non-minimal examples, [`witness_n9_max8500.txt`](witnesses/witness_n9_max8500.txt) and [`witness_n9_max8502.txt`](witnesses/witness_n9_max8502.txt). Both are valid, but neither attains a(9).
+See [n = 10](#n--10) and [n = 11](#n--11) below.
+
+For n = 9 there are two further, non-minimal examples, [`witness_n9_max8500.txt`](witnesses/witness_n9_max8500.txt) and [`witness_n9_max8502.txt`](witnesses/witness_n9_max8502.txt). Both are valid, but neither attains a(9). For n = 10 the earlier example [`witness_n10_max22820.txt`](witnesses/witness_n10_max22820.txt) (16343 elements) is kept. Further sets with maxima 22803 and 22816 (n = 10) and 60630 and 60639 (n = 11) are in [`fast/witnesses/`](fast/witnesses/), one integer per line.
 
 ### a(9) = 8498
 
@@ -122,21 +137,33 @@ Re-check it with:
   * `certificates/cert_n10_K22791.txt` comes from v2 `prove 10 22791`, a root closure with margin 65,908,006. It shows that no S ⊆ [1..22791] has sum 10, and `verify_cert.py` checks it in about 4 s.
   * This single certificate covers the earlier `cert_n10_K22788.txt` and `cert_n10_K22789w.txt`. It also covers the new per-K root closures for K = 22790 and K = 22791, with margins 2,087,026,847 and 967,621,845. Those were checked too; see `runs/v2_n10/`.
   * Before v2, K = 22790 was undecided: v1's root bound was −6,062,645,272, and it stopped after 1500 nodes.
-* **Upper bound: a(10) ≤ 22820** (new). This confirms the value given with the task.
+* **Upper bound: a(10) ≤ 22800** (new, 2026-12-04).
+  * `witnesses/witness_n10_max22800.txt` lists 16,332 distinct integers with maximum 22800 whose reciprocals sum to exactly 10.
+  * It is checked with `fractions.Fraction` and with the lcm identity Σ L/x = 10L, where L has 864 digits. The checkers are `verify_witnesses.py` (`runs/verify_witnesses.txt`), `verify_bounds.py` (`runs/verify_bounds.txt`) and `fast/verify_witness_fractions.py`.
+  * `fast/ef witness 10 22800` (2 threads) found it after 714 nodes and 491 cpu-s (run `n10_N22800_run001`, log `../runs/n10/N22800.log`). A second search with the dominance rules switched off (`nodom=1 nocanon=1`) found a different 16,362-element set after 214 nodes.
+* **Earlier upper bound: a(10) ≤ 22820.** This confirmed the value given with the task.
   * `witnesses/witness_n10_max22820.txt` lists 16,343 distinct integers with maximum 22820 whose reciprocals sum to exactly 10.
   * It is checked with `fractions.Fraction` and with the lcm identity Σ L/x = 10L, where L has 864 digits. It also passes sympy, `verify_witness.py`, and the check modes of both C++ solvers (`runs/v2_n10/verify_witness_n10_max22820.txt`).
   * v2 found it with `witness 10 22820` after 860 nodes (maximum depth 182) in 21.5 min on one core. The root bound was −244,833,989,013. v1 had found no witness at 22820 within its time budget (`runs/log_n10.txt`).
-* **Branch and bound, without an independent certificate.** v2 `witness 10 22792` ends with NONE after 643 nodes (10.2 min, one core). So no S with max(S) = 22792 exists, if one accepts this complete but uncertified search. Its root bound is −2,741,356,479.
-* **Open.** The exact value is open: a(10) ∈ [22792, 22820], or [22793, 22820] if one accepts the branch-and-bound result for 22792. Single-core v2 runs were stopped without a decision (`runs/v2_n10/*_stopped.log`):
+* **Exhaustive searches without an independent certificate: no S with max(S) = 22792, 22793 or 22794.**
+  * The runs below are complete branch-and-bound searches, each ending in NONE. They include the dominance rules of `fast/` (only one canonical solution needs to survive; see `../NOTES.md` §2). None of them produces a certificate that `verify_cert.py` could check.
+  * They rest on the correctness of `fast/ef.cpp`. That was tested by the gates in `../runs/gates/`: a(1)..a(9) are reproduced, including infeasibility at every a(n) − 1. Brute force on random small targets, complete enumeration for n ≤ 6, differential tests between configurations and a test of the sub-problem mechanism all gave 0 mismatches.
+  * Accepting these searches gives a(10) ≥ 22795.
 
-  | run | root bound | stopped after |
-  |---|---|---|
-  | `witness 10 22793` | −6,764,866,082 | 2955 nodes, 49 min |
-  | `witness 10 22794` | −23,998,625,761 | 1980 nodes, 40 min |
-  | `witness 10 22806` | −141,806,677,316 | 923 nodes, 21 min |
+  | K | v2 root bound − D_hi | `fast/ef` result | run / log |
+  |---|---|---|---|
+  | 22792 | −2,741,356,479 | NONE, closed during root tightening (17 s, 4 threads); v2 `witness 10 22792` also ends with NONE after 643 nodes (10.2 min, one core) | `n10_N22792_proof`, `../runs/n10/N22792.log` |
+  | 22793 | −6,764,866,082 | NONE after 251 nodes (24 s, 4 threads); the final build needs 22 nodes | `n10_N22793_proof`, `../runs/n10/N22793.log` |
+  | 22794 | −23,998,625,761 | NONE after 14.8 cpu-hours. In-tree search `n10_N22794_run001…017` (160,000 nodes, 22.4 % of the tree), then the remaining 42 open nodes as 433 independent sub-problems, all NONE | ledger `../runs/n10/rr22794/`; `python3 ../runs/rr_verify.py ../runs/n10/rr22794` checks that the sub-problems cover the whole tree |
 
-  To settle a(10), every candidate K between 22793 and 22819 must be decided: either a branch and bound ending in NONE, or a witness.
-* **Candidate filter.** Of K = 22790..22830, the 16 values 22798, 22799, 22801, 22804, 22805, 22807–22813, 22817, 22818, 22821 and 22822 are excluded by the C++ filter (`runs/v2_n10/candidate_scan_K22790_22830.txt`). None of them is used in the certified bound.
+* **Open: a(10) ∈ {22795, 22796, 22797, 22800}** (with the exhaustive searches), or a(10) ∈ [22792, 22800] on certificates alone.
+  * 22795 (root gap 2.91 elements): an exhaustive search closed 0.7 % of the tree in 2.04 cpu-hours (`../runs/n10/rr22795/`). At this rate a proof needs thousands of cpu-hours. Witness searches with other settings (about 2.4 cpu-hours) found nothing.
+  * 22796 and 22797: witness searches with two settings, about 7,000 nodes each, found nothing.
+  * A search that finds no witness says nothing about feasibility. At n = 11 a second search with other settings found the witness at 60619 after the first one had got stuck.
+  * The earlier single-core v2 runs that were stopped without a decision are in `runs/v2_n10/*_stopped.log`: `witness 10 22793` (2955 nodes, 49 min), `witness 10 22794` (1980 nodes, 40 min) and `witness 10 22806` (923 nodes, 21 min).
+
+  To settle a(10), find a witness at 22795, 22796 or 22797, or rule out all three. A fully certified answer also needs independently checkable proofs for every candidate from 22792 up to the answer.
+* **Candidate filter.** Of K = 22790..22830, the 16 values 22798, 22799, 22801, 22804, 22805, 22807–22813, 22817, 22818, 22821 and 22822 are excluded by the C++ filter (`runs/v2_n10/candidate_scan_K22790_22830.txt`). For K = 22792..22800, `noncandidates.py` confirms independently that only 22798 and 22799 cannot be the maximum (`runs/noncandidates_n10_n11_check.txt`). None of them is used in the certified bound.
 
 ### n = 11
 
@@ -148,7 +175,22 @@ Re-check it with:
     * the earlier certificates for K ≤ 60578 and K = 60579.
   * Before v2, K = 60580 was undecided: v1's root bound was −695,501,196 after 20 minutes. v2 closes it in 42 s with margin 6,370,103,169.
   * K = 60590 is the first case whose root does not close (bound −1,678,478,077), so the sweep stops there.
-* **Upper bound.** No witness search was run for n = 11, so the claimed a(11) ≤ 60639 is not verified here.
+* **Upper bound: a(11) ≤ 60619** (new, 2026-12-04).
+  * `witnesses/witness_n11_max60619.txt` lists 44,423 distinct integers with maximum 60619 whose reciprocals sum to exactly 11.
+  * It is checked with `fractions.Fraction` and with the lcm identity Σ L/x = 11L, where L has 2073 digits. The checkers are `verify_witnesses.py`, `verify_bounds.py` and `fast/verify_witness_fractions.py`.
+  * `fast/ef witness 11 60619 threads=1 nodom=1` found it after 1368 nodes and 0.53 cpu-hours (run `n11_N60619_c_run001`, log `../runs/n11/N60619c.log`). An earlier search at 60619 with other settings had got stuck after 2839 nodes.
+  * Further verified sets, in `fast/witnesses/`:
+    * 60630 (44,554 elements, 792 nodes);
+    * 60639 (44,432 elements, 9049 nodes, 3.35 cpu-hours). This one confirms the bound a(11) ≤ 60639 given with the task.
+* **Exhaustive searches without an independent certificate: no S with max(S) = 60590 or 60591.** These are `fast/ef` searches of the same kind as for n = 10:
+  * 60590: closed during root tightening (304 s; run `n11_N60590_run001`, log `../runs/n11/N60590.log`);
+  * 60591: root gap 0.89; 3 sub-problems, about 430 nodes, 0.68 cpu-hours, all NONE (ledger `../runs/n11/rr60591/`).
+
+  Accepting these searches gives a(11) ≥ 60592.
+* **Open: a(11) ∈ {60592, 60593, 60598, 60599, 60600, 60602, 60604, 60605, 60606, 60608, 60609, 60610, 60613, 60615, 60619}** (with the exhaustive searches), or a(11) ∈ [60590, 60619] on certificates alone. Every other K in 60590..60619 cannot be the maximum; `noncandidates.py` confirms this independently (`runs/noncandidates_n10_n11_check.txt`).
+  * 60592 (root gap 2.09): an exhaustive search closed 3.7 % of the tree in 1.58 cpu-hours (`../runs/n11/rr60592/`).
+  * 60600 and 60610: witness searches of about 3000 nodes each found nothing.
+  * 60613 and 60615: root bounds only. The other candidates were not tried.
 
 ### The lower bounds given with the task
 
@@ -162,7 +204,10 @@ The task gave lower bounds 8492, 22788 and 60577 for n = 9, 10, 11. All three ar
   * `verify_cert.py` re-checks every certificate. It shares no code with the C++ programs: it recomputes the candidate set, the residues, Δ and every per-prime minimum with a plain residue DP in integer numpy.
   * Files `cert_n*_K*w.txt` have K forced into S, i.e. they prove "no S with max(S) = K". Check them with `--forced-in K`.
 * **Candidate filter.** Some K cannot be the maximum of any set with an integral sum (step 2 of the Method), e.g. 8499 and 8501 for n = 9. `verify_witness.py` recomputes the candidate set independently, which confirms this.
-* **Multi-node closures.** Branch and bound over several nodes gives NONE results without an independent certificate. Every lower bound stated above rests on root certificates and the candidate filter only. Earlier multi-node results (v1: n = 9 with max 8497, n = 10 with max 22789) have since been re-proved by root certificates.
+* **Multi-node closures.** Branch and bound over several nodes gives NONE results without an independent certificate. Every lower bound marked "certified" above rests on root certificates and the candidate filter only. Earlier multi-node results (v1: n = 9 with max 8497, n = 10 with max 22789) have since been re-proved by root certificates.
+  * The `fast/ef` searches of 2026-12-04 are multi-node closures of this kind: 22792, 22793, 22794 for n = 10, and 60590, 60591 for n = 11.
+  * They are kept apart from the certified bounds everywhere in this file ("if the exhaustive searches are accepted").
+  * Their record is in `../runs/` (logs, `cpu_time.csv`, and for 22794 and 60591 the sub-problem ledgers with `fix.tar.xz` and SHA-256 lists). The arguments for every pruning rule of `fast/` are in `../NOTES.md` §2 and §7.
 * **Validation.**
   * v1 (`validate.sh`) was validated on n = 1..8. It reproduces every known value except a(8), where it finds the smaller correct value, and the known witness counts 1, 1, 16 and 224 for n = 3..6.
   * v2 (`validate_v2.sh`) was validated on n = 1..9. For every n it proves a(n) − 1 with an independently checked certificate and finds a witness at a(n) (`runs/validation_v2.txt`).
@@ -239,7 +284,7 @@ The mathematics above is unchanged; v2 differs only in how the search is run.
 | `verify_cert.py`, `verify_witness.py` | independent exact checkers |
 | `verify_a9.py` | one-shot check of a(9) = 8498 (witness + the three certificates of the report) |
 | `verify_witnesses.py` | exact check of every witness file in `witnesses/` (Fraction sum and lcm identity) |
-| `verify_bounds.py` | one-shot check of the new bounds: a(9) = 8498 (one certificate), 22792 ≤ a(10) ≤ 22820, a(11) ≥ 60590 (about 20 s) |
+| `verify_bounds.py` | one-shot check of the certified bounds: a(9) = 8498 (one certificate), 22792 ≤ a(10) ≤ 22800, 60590 ≤ a(11) ≤ 60619 (about 20 s; output in `runs/verify_bounds.txt`) |
 | `noncandidates.py` | independent check that a given K cannot be the maximum (K ∉ U, step 2 of the Method) |
 | `validate_v2.sh` | v2 end to end for n = 1..9 (certificate at a(n) − 1, witness at a(n)) |
 | `rootsweep_v2.sh` | v2 root sweep: `witness n K` for K = K0, K0+1, …, until a root does not close |
@@ -251,6 +296,9 @@ The mathematics above is unchanged; v2 differs only in how the search is run.
 | `runs/` | run logs with timestamps |
 | `runs/v2_n10/`, `runs/v2_n11/` | the v2 runs for n = 10 and 11 on this branch (2026-10-05): outputs, logs, certificate checks |
 | `runs/validation_v2.txt` | output of `validate_v2.sh` |
+| `runs/noncandidates_n10_n11_check.txt` | `noncandidates.py` for K = 22792..22800 and 60590..60619 |
+| `fast/` | the 2026-12-04 branch-and-bound solver `ef.cpp` (+ `core.h`), its tests (`fast/tests/`), `verify_witness_fractions.py`, and further witnesses (`fast/witnesses/`, one integer per line) |
+| `../RESULT.md`, `../NOTES.md`, `../benchmarks.md`, `../runs/` | report, design notes, benchmarks, logs, ledgers and resource accounting of the 2026-12-04 job |
 
 ## Reproducing
 
@@ -265,8 +313,13 @@ The mathematics above is unchanged; v2 differs only in how the search is run.
     ./a101877_v2 prove 8 3227 cert=c8.txt  && python3 verify_cert.py c8.txt   # a(8) > 3227
     ./a101877_v2 witness 8 3228                            # a(8) <= 3228 (22 nodes, about 4 s)
     ./validate_v2.sh                                       # v2, n = 1..9 end to end (about 1 min)
-    python3 verify_witnesses.py                            # every example witness, n = 1..10 (about 1 s)
-    python3 verify_bounds.py                               # all new bounds for n = 9, 10, 11 (about 20 s)
+    python3 verify_witnesses.py                            # every example witness, n = 1..11 (about 2 s)
+    python3 verify_bounds.py                               # certified bounds for n = 9, 10, 11 (about 20 s)
+    python3 noncandidates.py $(seq 22792 22800)            # which K <= 22800 can be the maximum
+    (cd fast && g++ -O3 -march=native -fopenmp -pthread -o ef ef.cpp)
+    (cd fast && ./ef witness 10 22793 threads=4)           # NONE after 22 nodes (about 22 s; uncertified)
+    (cd fast && ./ef witness 10 22800 threads=2 nodom=1 nocanon=1)   # a(10) <= 22800 (about 200 nodes, 1-4 min)
+    (cd fast && ./ef witness 11 60619 threads=1 nodom=1)   # a(11) <= 60619 (about 30 min)
     python3 verify_cert.py certificates/cert_n10_K22791.txt              # a(10) >= 22792
     ./a101877_v2 witness 10 22820                          # a(10) <= 22820 (860 nodes, about 22 min)
     ./a101877_v2 witness 10 22792                          # NONE after 643 nodes (about 10 min)

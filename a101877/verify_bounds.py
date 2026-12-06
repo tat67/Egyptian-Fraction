@@ -7,8 +7,14 @@ and no code shared with the C++ solvers.  It checks:
   n = 9 :  certificates/cert_n9_K8497.txt    no S in [1..8497]  has sum 9   -> a(9)  >= 8498
            witnesses/witness_n9_max8498.txt  exact witness, max 8498        -> a(9)  <= 8498
   n = 10:  certificates/cert_n10_K22791.txt  no S in [1..22791] has sum 10  -> a(10) >= 22792
-           witnesses/witness_n10_max22820.txt exact witness, max 22820      -> a(10) <= 22820
+           witnesses/witness_n10_max22800.txt exact witness, max 22800      -> a(10) <= 22800
+           witnesses/witness_n10_max22820.txt exact witness, max 22820      (the earlier upper bound)
   n = 11:  certificates/cert_n11_K60589.txt  no S in [1..60589] has sum 11  -> a(11) >= 60590
+           witnesses/witness_n11_max60619.txt exact witness, max 60619      -> a(11) <= 60619
+
+The witnesses at 22800 and 60619 come from the solver in fast/ (2026-12-04 job, ../RESULT.md).
+The larger lower bounds of that job (a(10) >= 22795, a(11) >= 60592) rest on exhaustive branch and
+bound without an independent certificate and are therefore not part of this check.
 
 (verify_a9.py checks a(9) = 8498 with the two certificates of the original report instead.)
 Run time: about 30 seconds.
@@ -44,9 +50,11 @@ if __name__ == "__main__":
     claims = [
         ("n = 9:  a(9) = 8498",            [("cert", "certificates/cert_n9_K8497.txt", 9, 8497),
                                             ("wit", "witnesses/witness_n9_max8498.txt", 9, 8498)]),
-        ("n = 10: 22792 <= a(10) <= 22820", [("cert", "certificates/cert_n10_K22791.txt", 10, 22791),
+        ("n = 10: 22792 <= a(10) <= 22800", [("cert", "certificates/cert_n10_K22791.txt", 10, 22791),
+                                            ("wit", "witnesses/witness_n10_max22800.txt", 10, 22800),
                                             ("wit", "witnesses/witness_n10_max22820.txt", 10, 22820)]),
-        ("n = 11: a(11) >= 60590",          [("cert", "certificates/cert_n11_K60589.txt", 11, 60589)]),
+        ("n = 11: 60590 <= a(11) <= 60619", [("cert", "certificates/cert_n11_K60589.txt", 11, 60589),
+                                            ("wit", "witnesses/witness_n11_max60619.txt", 11, 60619)]),
     ]
     allok = True
     for claim, parts in claims:

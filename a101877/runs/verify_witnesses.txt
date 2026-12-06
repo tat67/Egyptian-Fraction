@@ -9,5 +9,7 @@ n= 8 K=  3228 witness_n8_max3228.txt       |S|=  2190 max=  3228 sum 1/x = 8  ->
 n= 9 K=  8498 witness_n9_max8498.txt       |S|=  5966 max=  8498 sum 1/x = 9  -> VALID
 n= 9 K=  8500 witness_n9_max8500.txt       |S|=  5960 max=  8500 sum 1/x = 9  -> VALID
 n= 9 K=  8502 witness_n9_max8502.txt       |S|=  5961 max=  8502 sum 1/x = 9  -> VALID
+n=10 K= 22800 witness_n10_max22800.txt     |S|= 16332 max= 22800 sum 1/x = 10  -> VALID
 n=10 K= 22820 witness_n10_max22820.txt     |S|= 16343 max= 22820 sum 1/x = 10  -> VALID
+n=11 K= 60619 witness_n11_max60619.txt     |S|= 44423 max= 60619 sum 1/x = 11  -> VALID
 RESULT: all witness files valid

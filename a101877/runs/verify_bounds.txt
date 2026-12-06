@@ -2,8 +2,14 @@ certificate n=9 K=8497: |U|=6327 primes=150 LB-Dhi=2380067820  -> VALID: no S in
 witness witnesses/witness_n9_max8498.txt: |S|=5966 max=8498 Fraction sum=9  lcm has 384 digits, sum L/x == 9L: True  -> VALID
   n = 9:  a(9) = 8498: verified
 certificate n=10 K=22791: |U|=17216 primes=299 LB-Dhi=65908006  -> VALID: no S in [1..K] has sum n
+witness witnesses/witness_n10_max22800.txt: |S|=16332 max=22800 Fraction sum=10  lcm has 864 digits, sum L/x == 10L: True  -> VALID
 witness witnesses/witness_n10_max22820.txt: |S|=16343 max=22820 Fraction sum=10  lcm has 864 digits, sum L/x == 10L: True  -> VALID
-  n = 10: 22792 <= a(10) <= 22820: verified
+  n = 10: 22792 <= a(10) <= 22800: verified
 certificate n=11 K=60589: |U|=46600 primes=636 LB-Dhi=324387651  -> VALID: no S in [1..K] has sum n
-  n = 11: a(11) >= 60590: verified
+witness witnesses/witness_n11_max60619.txt: |S|=44423 max=60619 Fraction sum=11  lcm has 2073 digits, sum L/x == 11L: True  -> VALID
+  n = 11: 60590 <= a(11) <= 60619: verified
 RESULT: all bounds verified
+
+real	0m15.743s
+user	0m15.082s
+sys	0m0.210s

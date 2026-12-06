@@ -15,7 +15,8 @@ Neither value was determined.  What was established, all of it exact:
 
 * **Lower bounds (exhaustive searches, no heuristics).**  No set with reciprocal sum 10 and largest
   element 22792, 22793 or 22794 exists; none with sum 11 and largest element 60590 or 60591.
-  With the bounds given at the start (nothing below 22792 resp. 60590, taken as known) this gives
+  With the bounds given at the start (nothing below 22792 resp. 60590; both are covered by root
+  certificates in `a101877/certificates/`, re-checked independently, see §5) this gives
   a(10) ≥ 22795 and a(11) ≥ 60592.
 * **Upper bounds (explicit sets, checked with exact rational arithmetic by an independent
   verifier).**  A set with sum exactly 10 and largest element 22800 (`witness_a10.txt`) and a set
@@ -39,7 +40,7 @@ element).  Run ids refer to `runs/cpu_time.csv`; logs are `runs/n10/N<N>*.log`.
 
 | N | candidate | gap | result | proof run / witness |
 |---|---|---|---|---|
-| < 22792 | – | – | infeasible | bound given at the start (taken as known, not re-verified) |
+| < 22792 | – | – | infeasible | root certificate `a101877/certificates/cert_n10_K22791.txt` (no S ⊆ [1..22791]), checked by `a101877/verify_bounds.py` |
 | 22792 | yes | 0.3 | **infeasible** | closed during root tightening; proof run `n10_N22792_proof` |
 | 22793 | yes | 0.54 | **infeasible** | exhaustive search, 251 nodes; proof run `n10_N22793_proof` |
 | 22794 | yes | 1.68 | **infeasible** | exhaustive search in two parts: in-tree runs `n10_N22794_run001…017` (160000 nodes, 22.4 % of the tree) and the re-rooting ledger `runs/n10/rr22794/` for the remaining 42 open nodes (433 sub-problems, 810 solver calls, every one ends NONE; driver runs `n10_N22794_rr001…006`).  Bookkeeping check: `python3 runs/rr_verify.py runs/n10/rr22794` |
@@ -62,7 +63,7 @@ largest element of a solution.
 
 | N | gap | result | proof run / witness |
 |---|---|---|---|
-| < 60590 | – | infeasible | bound given at the start (taken as known) |
+| < 60590 | – | infeasible | root certificate `a101877/certificates/cert_n11_K60589.txt` (no S ⊆ [1..60589]), checked by `a101877/verify_bounds.py` |
 | 60590 | < 0 after round 2 | **infeasible** | closed during root tightening; proof run `n11_N60590_run001` |
 | 60591 | 0.89 | **infeasible** | re-rooting ledger `runs/n11/rr60591/` (3 sub-problems, ≈ 430 nodes, all NONE); proof run `n11_N60591_rr001`; check with `runs/rr_verify.py` |
 | 60592 | 2.09 | **undecided** | ledger `runs/n11/rr60592/` (63 sub-problems, 14 closed, 3.7 % of the tree, 1.58 cpu-h); no witness |
@@ -198,7 +199,13 @@ sub-problems from the fix files.
 * **a(10) and a(11) are not determined.**  Open: N = 22795, 22796, 22797 (n = 10) and every
   candidate from 60592 up to the upper bound (n = 11).
 * The bounds given at the start for smaller N (nothing below 22792 for n = 10 and below 60590 for
-  n = 11) are taken as known and were not re-verified.
+  n = 11) are covered by the root certificates `a101877/certificates/cert_n10_K22791.txt` and
+  `cert_n11_K60589.txt` (written by the earlier solver `a101877_v2`).  They were re-checked on
+  2026-12-06 with the independent `a101877/verify_bounds.py`, together with the witnesses at 22800
+  and 60619 (output `a101877/runs/verify_bounds.txt`).  So 22792 ≤ a(10) ≤ 22800 and
+  60590 ≤ a(11) ≤ 60619 rest on independently checked certificates and witnesses alone.  The
+  sharper lower bounds 22795 and 60592 also need the exhaustive searches of this job, which have no
+  independent certificate (next point).
 * The infeasibility results are computer proofs.  They rest on the correctness of
   `a101877/fast/ef.cpp` and `core.h` (validated by the gates of §2, not formally verified), of the
   compiler and of the hardware (each proof was run once).  The witnesses rest on nothing but
