@@ -2,3 +2,7 @@ semiprime_reciprocals
 semiprime47
 *.o
 __pycache__/
+a006585/a006585
+a006585/a006585_check
+a006585/levels
+*.ckpt
