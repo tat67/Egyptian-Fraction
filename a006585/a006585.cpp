@@ -3,7 +3,7 @@
 //        1 = 1/x_1 + 1/x_2 + ... + 1/x_n ,      0 < x_1 < x_2 < ... < x_n          (OEIS A006585)
 //
 // Exhaustive depth-first search on exact rationals.  There is no floating point in any
-// decision or count (doubles are used only to order jobs and to print timings).
+// decision or count (doubles are used only to print timings).
 // See README.md for the mathematics behind every bound used here.
 //
 // Build:   g++ -O3 -march=native -std=c++17 -pthread -o a006585 a006585.cpp
@@ -450,6 +450,7 @@ static u64 solve2m(Ctx& c, T P, T Q, const Fac& f, T x) {
         T t = (2 * Q) / P + 1, t2;
         if (!__builtin_mul_overflow(t, t, &t2) && E >= t2) { c.pruned++; return 0; }
     }
+    if (P < 2 || (P >> 62) != 0) die("solve2m: numerator out of range");   // residues must be nonzero
     c.mitm++;
     const u64 Pm = (u64)P;
     // --- split the primes: greedy balance of the numbers of divisors prod(2e+1) --------------
@@ -1056,7 +1057,7 @@ static void usage() {
         "  --sieve         factor every term with the block sieve (test of the large-term path)\n"
         "  --force128      use 128-bit arithmetic everywhere (test of the large-denominator path)\n"
         "  --old           two-term nodes: divisor loops only, no meet in the middle (cross-check)\n"
-        "  --smallp B      two-term nodes with numerator < B use the divisor loops (default 64)\n"
+        "  --smallp B      two-term nodes with numerator < B use the divisor loops (default 64, minimum 2)\n"
         "  --kmax K        upper-half nodes: quadratic method when the bound K is <= K (default 64, 0 = off)\n");
     exit(1);
 }
@@ -1090,7 +1091,7 @@ int main(int argc, char** argv) {
         else if (a == "--force128") g_force128 = true;
         else if (a == "--old") g_old = true;
         else if (a == "--kmax") { g_kmax = strtoull(next(), 0, 10); if (g_kmax > 1023) g_kmax = 1023; }
-        else if (a == "--smallp") g_small_p = strtoull(next(), 0, 10);
+        else if (a == "--smallp") { g_small_p = strtoull(next(), 0, 10); if (g_small_p < 2) g_small_p = 2; }
         else if (a == "--shard") {
             const char* r = next();
             char* e;
