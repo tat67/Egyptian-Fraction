@@ -69,9 +69,20 @@ static void walk(Stat& s, int k, u128 p, u128 q, u128 m) {
         s.hcnt[b]++; s.hsum[b] += R;
         if (g_sampling) {
             while (g_next[b] < g_targets[b].size() && g_targets[b][g_next[b]] < g_cum[b] + R) {
-                u128 x = lo + (g_targets[b][g_next[b]] - g_cum[b]);
-                u128 xe = x + g_len - 1;
-                if (xe > hi) xe = hi;
+                // The target picks this prefix with probability proportional to R.  The window
+                // is the whole range if R <= LEN; otherwise its start is uniform in
+                // [lo-(LEN-1), hi] and the window is clipped to [lo, hi], so that every node of
+                // the prefix is covered with the same probability.
+                u128 x = lo, xe = hi;
+                if (R > g_len) {
+                    u128 t = g_targets[b][g_next[b]];
+                    u64 z = (u64)t ^ (u64)(t >> 64) ^ 0x5851f42d4c957f2dull;
+                    z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ull; z = (z ^ (z >> 27)) * 0x94d049bb133111ebull; z ^= z >> 31;
+                    u128 u = (u128)z % (R + g_len - 1);
+                    xe = lo + u;
+                    if (xe > hi) xe = hi;
+                    x = u >= g_len - 1 ? lo + u - (g_len - 1) : lo;
+                }
                 printf("S %d", b);
                 for (int i = 0; i < N - 3; i++) printf("%c%" PRIu64, i ? ',' : ' ', g_pre[i]);
                 printf(" %s %s %s %s\n", s128(x).c_str(), s128(xe).c_str(), s128(p).c_str(), s128(q).c_str());
