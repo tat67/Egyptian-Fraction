@@ -1,11 +1,134 @@
 \pdfoutput=1
 \documentclass[11pt]{article}
-\usepackage{paper}
+% ---------------------------------------------------------------- page layout and fonts
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage[a4paper,margin=2.6cm,headheight=14pt]{geometry}
+\RequirePackage{microtype}
+\RequirePackage{setspace}
+\setstretch{1.05}
+\RequirePackage[hang,flushmargin]{footmisc}
+\RequirePackage[inline]{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
 
-\newcommand{\repourl}{\url{https://github.com/tat67/Egyptian-Fraction/tree/v1.0}}
 
-\title{Integral sums of reciprocals of distinct squarefree semiprimes:\\
-forty-seven terms are necessary, and the\\ extremal representations of $1$}
+% ---------------------------------------------------------------- Unicode in the verbatim Lean code
+\RequirePackage[utf8]{inputenc}
+\DeclareUnicodeCharacter{2192}{\ensuremath{\to}}
+\DeclareUnicodeCharacter{2081}{\ensuremath{_1}}
+\DeclareUnicodeCharacter{2082}{\ensuremath{_2}}
+\DeclareUnicodeCharacter{2115}{\ensuremath{\mathbb{N}}}
+\DeclareUnicodeCharacter{211A}{\ensuremath{\mathbb{Q}}}
+\DeclareUnicodeCharacter{2208}{\ensuremath{\in}}
+\DeclareUnicodeCharacter{2209}{\ensuremath{\notin}}
+\DeclareUnicodeCharacter{2200}{\ensuremath{\forall}}
+\DeclareUnicodeCharacter{2227}{\ensuremath{\wedge}}
+\DeclareUnicodeCharacter{222A}{\ensuremath{\cup}}
+\DeclareUnicodeCharacter{220F}{\ensuremath{\prod}}
+\DeclareUnicodeCharacter{2223}{\ensuremath{\mid}}
+\DeclareUnicodeCharacter{2286}{\ensuremath{\subseteq}}
+\DeclareUnicodeCharacter{00B7}{\ensuremath{\cdot}}
+\DeclareUnicodeCharacter{00AC}{\ensuremath{\neg}}
+\DeclareUnicodeCharacter{2205}{\ensuremath{\varnothing}}
+\DeclareUnicodeCharacter{2264}{\ensuremath{\le}}
+\DeclareUnicodeCharacter{2260}{\ensuremath{\ne}}
+\DeclareUnicodeCharacter{2124}{\ensuremath{\mathbb{Z}}}
+\DeclareUnicodeCharacter{2203}{\ensuremath{\exists}}
+
+% ---------------------------------------------------------------- mathematics
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\allowdisplaybreaks[2]
+
+% ---------------------------------------------------------------- tables, figures, algorithms
+\RequirePackage{booktabs}
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{longtable}
+\RequirePackage{multirow}
+\RequirePackage{graphicx}
+\RequirePackage{caption}
+\captionsetup{font=small,labelfont=bf,margin=1em}
+\RequirePackage{placeins}
+
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,calc}
+\RequirePackage{xcolor}
+\RequirePackage{url}
+
+% ---------------------------------------------------------------- references
+\RequirePackage[numbers,sort&compress]{natbib}
+\RequirePackage[colorlinks=true,linkcolor={blue!45!black},citecolor={green!35!black},
+  urlcolor={blue!45!black},pdfusetitle,bookmarksnumbered]{hyperref}
+\RequirePackage[capitalise,nameinlink,noabbrev]{cleveref}
+
+% ---------------------------------------------------------------- theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{claim}[theorem]{Computational Claim}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{notation}[theorem]{Notation}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\crefname{maintheorem}{Theorem}{Theorems}
+\crefname{claim}{Computational Claim}{Computational Claims}
+
+\crefname{appendix}{Appendix}{Appendices}
+
+% ---------------------------------------------------------------- mathematical macros
+\newcommand{\Pset}{\mathcal{P}}                 % squarefree semiprimes
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Fp}{\mathbb{F}_p}
+\newcommand{\Sset}{\mathcal{S}}                  % small primes <= 73
+\newcommand{\Lset}{\mathcal{L}}                  % large primes > 73
+\newcommand{\Cset}{C}                            % core
+\newcommand{\Gset}{G}                            % large part
+\newcommand{\Uset}{U}                            % unsatisfied set
+\newcommand{\Nb}{N}                              % neighbourhood
+\newcommand{\nA}{n}                              % n(A)
+\newcommand{\ord}{\nu}                           % p-adic valuation
+\newcommand{\Rec}[1]{\Sigma(#1)}                 % reciprocal sum of a set
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\Pmin}{P_{\min}}
+\newcommand{\budget}{K}
+\DeclareMathOperator{\lcm}{lcm}
+\newcommand{\up}{\operatorname{up}}
+\newcommand{\lo}{\operatorname{lo}}
+\newcommand{\code}[1]{\texttt{#1}}
+% Lean identifiers and file names: typewriter, breakable at _ . / : (no escaping of _ needed)
+\DeclareUrlCommand\lean{\urlstyle{tt}\def\UrlBreaks{\do\_\do\.\do\/\do\:}}
+\DeclareUrlCommand\file{\urlstyle{tt}\def\UrlBreaks{\do\_\do\.\do\/\do\:}}
+
+% the full list of solutions (Appendix A)
+\newcommand{\solitem}[2]{\noindent\textbf{#1.}\enspace#2\par\bigskip}
+
+% ---------------------------------------------------------------- title block
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{center}
+    {\LARGE\bfseries \@title\par}
+    \vspace{1.2em}
+    {\large \@author\par}
+    \vspace{0.6em}
+    {\normalsize \@date\par}
+  \end{center}
+  \vspace{0.8em}}
+\makeatother
+
+
+
+\newcommand{\repourl}{\href{https://github.com/tat67/Egyptian-Fraction/tree/e7d2e000c493431a11809c5bae9f94bcc5c0a3b1}{\texttt{tat67/Egyptian-Fraction}, commit \texttt{e7d2e000}}}
+
+\title{Integral sums of reciprocals\\ of distinct squarefree semiprimes\\
+\large The minimum of 47 terms and all representations of 1 with 47 or 48 terms}
 \author{John Doe}
 \date{}
 
@@ -13,20 +136,9 @@ forty-seven terms are necessary, and the\\ extremal representations of $1$}
 \maketitle
 
 \begin{abstract}
-Let $\Pset=\{pq: p<q \text{ primes}\}$ be the set of squarefree semiprimes.
-We prove that if $T\subset\Pset$ is a nonempty finite set such that $\sum_{n\in T}1/n$ is an integer, then $\card{T}\ge 47$.
-Since $47$-term representations of $1$ are known, $47$ is the exact minimum; this confirms a conjecture of Watanabe.
-We also classify the extremal case: there are exactly $23$ sets $T\subset\Pset$ with $\card{T}=47$ and $\sum_{n\in T}1/n=1$.
-Seventeen of them involve only primes at most $73$, and each of the other six involves exactly one prime larger than $73$, namely $269$, $311$, $421$, $433$, $503$ or $3779$.
-The proofs are computer-assisted.
-A $p$-adic argument turns integrality into a congruence condition at every vertex of a graph on the primes.
-A decomposition into a ``core'' of small primes and a ``large-prime part'', together with value, parity and star-size lemmas and an explicit divisor equation for a single edge between two large primes, reduces the problem to a finite exhaustive computation, even though arbitrarily large prime factors are allowed.
-The enumeration of the cores uses a new pruning bound, a Lagrangian relaxation of the value condition combined with a knapsack over residues, which reduces the size of the search tree by a factor of about $3000$ for $47$ terms.
-The computation uses exact integer arithmetic and directed rounding only.
-With the same method we also determined all $48$-term representations of $1$: there are exactly $620$ of them.
-We describe independent checks: a second implementation of the completion step, two implementations of the core enumeration with identical outputs, brute-force validation on reduced instances, and exact verification of all solutions.
-The analytic reduction and the $23$ solutions are verified in Lean~4 with Mathlib. The core enumeration is written as a Lean function, and Lean proves that this search is exhaustive: its output contains the core of every solution.
-The remaining completion step enters the Lean proofs as explicitly stated hypotheses about the cores in that output; these hypotheses are established by computation and are not verified in Lean.
+We prove that a nonempty finite set of distinct squarefree semiprimes whose reciprocals sum to an integer has at least $47$ elements, confirming a conjecture of Watanabe. We classify all representations of $1$ with $47$ or $48$ terms, finding exactly $23$ and $620$, respectively. Six of the $47$-term representations contain a prime greater than $73$. The largest such prime is $3779$.
+
+The proof is computer-assisted. We represent each denominator by an edge between its prime factors and express integrality by a congruence at each vertex. A Lagrangian bound and dynamic programming over residues accelerate the enumeration of edges on small primes. We give a finite recursion for the remaining primes and use specialized searches for the cases that arise. Lean~4 verifies the reduction used for the minimum and the extremal representations, the exhaustiveness of the Lean core search, and the $23$ explicit solutions. The full-scale C++ searches and the completion computations remain outside the formal verification.
 \end{abstract}
 
 \tableofcontents
@@ -74,7 +186,11 @@ Of these $23$ sets:
 \end{maintheorem}
 
 In particular, the $17$ solutions of (i) are exactly the solutions all of whose prime factors are at most $101$.
-By \cref{thm:B}, the $17$ representations with $47$ terms constructed by Watanabe \cite{Watanabe2020} are among our $23$ sets.
+Watanabe searched with prime factors at most $101$ \cite[Sections~3--4]{Watanabe2020}. Comparing denominators, his $17$ representations in their published order correspond to entries
+\[
+9,23,8,15,16,17,20,6,14,4,18,10,21,7,19,22,13
+\]
+of \cref{app:solutions}.
 
 The method is not limited to $47$ terms. Run with budget $48$, the same search and completion determine all representations of $1$ by $48$ distinct squarefree semiprimes.
 
@@ -92,7 +208,7 @@ There are exactly $620$ sets $T\subset\Pset$ with $\card{T}=48$ and $\Rec{T}=1$ 
 
 \paragraph{Nature of the proof.}
 All three theorems are \emph{computer-assisted}.
-\cref{sec:prelim,sec:graph,sec:core,sec:stars} give a complete mathematical reduction of the statements to finite computations.
+\Cref{sec:prelim,sec:graph,sec:core,sec:stars} reduce the problem to a finite search. The actual computations in \cref{sec:proof46,sec:proof47,sec:proof48} also establish which shapes require completion.
 We state the computations for \cref{thm:A,thm:B} precisely as \cref{claim:46,claim:47}.
 The computation has two steps: the enumeration of all possible ``cores'' (Step~1) and their completion (Step~2).
 Step~1 is carried out by a depth-first search with a new pruning bound, the \emph{loss bound} (\cref{sec:lossbound}); it is written as a Lean function, and Lean proves that the search is exhaustive (\cref{sec:lean}).
@@ -107,8 +223,8 @@ An earlier implementation without the loss bound (\file{semiprime_reciprocals.cp
   box/.style={draw,rounded corners=2pt,align=center,font=\small,inner sep=5pt,text width=5.3cm,minimum height=1.25cm},
   lab/.style={font=\scriptsize\itshape,align=center},
   arr/.style={-{Stealth[length=2.2mm]},thick}]
-\node[box] (red) {Analytic reduction\\ (\cref{sec:prelim,sec:graph,sec:core,sec:stars})};
-\node[box,right=1.6cm of red] (step1) {Step 1: the core search\\ with the loss bound (\cref{sec:step1})};
+\node[box] (red) {Reduction for A and B\\ (cores, stars, single edge)};
+\node[box,right=1.6cm of red] (step1) {Step 1: the core search\\ with the loss bound (\cref{sec:lossbound})};
 \node[box,below=1.5cm of step1] (claim) {Step 2 on the cores found\\ \cref{claim:46,claim:47} (\lean{Search46'}, \lean{Search47'})};
 \node[box,below=1.5cm of red] (sols) {The $23$ explicit solutions\\ (\cref{app:solutions})};
 \node[lab,below=1pt of sols] (solslab) {verified exactly: C++, Python, Lean (unconditional)};
@@ -128,9 +244,9 @@ An earlier implementation without the loss bound (\file{semiprime_reciprocals.cp
 
 \paragraph{Why large primes are the main difficulty.}
 Only finitely many elements of $\Pset$ have both prime factors in a given finite set.
-Since $\Pset$ contains $2P$ for every prime $P$, however, no a priori bound on the prime factors of a solution is evident.
+Since $\Pset$ contains $2P$ for every odd prime $P$, however, no a priori bound on the prime factors of a solution is evident.
 The main theoretical step is to show that, once the ``small-prime'' part of a solution is fixed, the large primes are confined to an explicit finite set.
-A large prime all of whose neighbours are small must divide an explicit integer $n(A)$ (\cref{lem:star}).
+A large prime vertex all of whose neighbours are small must divide an explicit integer $n(A)$ (\cref{lem:star}).
 A single edge joining two large primes leads to a factorization identity with finitely many solutions (\cref{prop:component}).
 The solution with the prime $3779=29\cdot37+29\cdot41+37\cdot41$ shows that such large primes really occur.
 
@@ -152,7 +268,7 @@ H_k=\sum_{i=1}^{k}\frac1{a_i}\qquad(k\ge 0).
 The first $47$ elements of $\Pset$ are
 6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58, 62, 65, 69, 74, 77, 82, 85, 86, 87, 91, 93, 94, 95, 106, 111, 115, 118, 119, 122, 123, 129, 133, 134, 141, 142, 143, 145, 146, 155, 158.
 
-\begin{lemma}[Exchange lemma]\label{lem:exchange}
+\begin{lemma}[Exchange lemma]\label[lemma]{lem:exchange}
 Let $\mathcal{Q}=\{c_1<c_2<\cdots\}\subset\Z_{>0}$ be infinite. If $T\subset\mathcal{Q}$ is finite with $\card{T}\le k$, then $\Rec{T}\le\sum_{i=1}^{k}1/c_i$. In particular $\Rec{T}\le H_k$ for every $T\subset\Pset$ with $\card{T}\le k$.
 \end{lemma}
 
@@ -160,14 +276,14 @@ Let $\mathcal{Q}=\{c_1<c_2<\cdots\}\subset\Z_{>0}$ be infinite. If $T\subset\mat
 Write $T=\{t_1<\dots<t_m\}$ with $m\le k$. The elements $t_1,\dots,t_i$ are $i$ distinct elements of $\mathcal{Q}$, so $t_i\ge c_i$. Hence $\Rec{T}=\sum_{i\le m}1/t_i\le\sum_{i\le m}1/c_i\le\sum_{i\le k}1/c_i$.
 \end{proof}
 
-\begin{proposition}[Exact values]\label{prop:Hk}
+\begin{proposition}[Exact values]\label[proposition]{prop:Hk}
 The values of $H_k$ in \cref{tab:Hk} are exact reduced fractions. In particular
 \[
 H_{35}<1-\tfrac{1757}{79000},\qquad H_{37}<1<H_{38},\qquad H_{46}<H_{47}<H_{48}<2 .
 \]
 \end{proposition}
 
-\begin{table}[ht]
+\begin{table}[htbp]
 \centering
 \caption{Exact values of $H_k$. Each inequality in the last column can be read off by comparing numerator and denominator. The decimal expansions (truncated) are for orientation only.}
 \label{tab:Hk}
@@ -177,7 +293,12 @@ H_{35}<1-\tfrac{1757}{79000},\qquad H_{37}<1<H_{38},\qquad H_{46}<H_{47}<H_{48}<
 \toprule
  & $a_k$ & numerator & denominator & decimal & \\
 \midrule
-\tableinput{tables/hk_exact.tex}
+% generated by verification/verify_paper_facts.py -- do not edit by hand
+$H_{35}$ & $119$ & 14455695312142253588 & 14790464231955481839 & $0.977365\ldots$ & $< 1 - \tfrac{1757}{79000}$ \\
+$H_{37}$ & $123$ & 1793055508868583336521 & 1804436636298568784358 & $0.993692\ldots$ & $< 1$ \\
+$H_{38}$ & $129$ & 1807043389770122629423 & 1804436636298568784358 & $1.001444\ldots$ & $> 1$ \\
+$H_{46}$ & $155$ & 94992310862397653755543 & 89805923752009843120899 & $1.057751\ldots$ & $< 2$ \\
+$H_{47}$ & $158$ & 15098591040010839136496693 & 14189335952817555213102042 & $1.064080\ldots$ & $< 2$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -188,7 +309,7 @@ Lean also proves that $a_1,\dots,a_{47}$ are the $47$ smallest elements of $\Pse
 Finally $a_{48}=159$ and $H_{48}=H_{47}+1/159<1.0704$ (checked with exact rationals by \file{paper/verification/verify48_facts.py}; \file{semiprime48.cpp} checks $H_{48}<2$ exactly).
 \end{proof}
 
-\begin{corollary}\label{cor:sum-is-one}
+\begin{corollary}\label[corollary]{cor:sum-is-one}
 Let $T\subset\Pset$ be nonempty with $\card{T}\le 48$ and $\Rec{T}\in\Z$. Then $\Rec{T}=1$ and $\card{T}\ge 38$.
 \end{corollary}
 
@@ -209,7 +330,7 @@ For a finite $T\subset\Pset$ let $\Gamma(T)$ be the simple graph whose vertices 
 
 The map $T\mapsto\Gamma(T)$ is a bijection between finite subsets of $\Pset$ and finite simple graphs on the set of primes without isolated vertices. The number of edges is $\card{T}$. For a prime $p$ and an integer $m$ with $p\nmid m$ we write $m^{-1}$ for the inverse of $m$ modulo $p$.
 
-\begin{lemma}[Local criterion]\label{lem:local}
+\begin{lemma}[Local criterion]\label[lemma]{lem:local}
 For every finite $T\subset\Pset$,
 \begin{equation}\label{eq:local}
 \Rec{T}\in\Z\iff \sum_{q\in\Nb(p)}q^{-1}\equiv 0\pmod p\quad\text{for every prime }p .
@@ -229,7 +350,7 @@ Conversely, if $\ord_p(\Rec{T})\ge0$, then $\ord_p(A_p/p)=\ord_p(\Rec{T}-B_p)\ge
 For a prime $p$ that divides no element of $T$ both sides are trivially true.
 \end{proof}
 
-\begin{corollary}\label{cor:degree}
+\begin{corollary}\label[corollary]{cor:degree}
 If $\Rec{T}\in\Z$, then no vertex of $\Gamma(T)$ has degree $1$.
 \end{corollary}
 
@@ -257,7 +378,7 @@ Let $\Pset_{\Sset}=\{pq\in\Pset: p,q\in\Sset\}$, a set of $\binom{21}{2}=210$ el
 
 The primes dividing $a_1,\dots,a_{46}$ are exactly the elements of $\Sset$ (since $146=2\cdot73\le a_{46}=155<a_{47}=158=2\cdot79$). The reduction below is valid for any finite cutoff; the choice of $\Sset$ only affects the efficiency of the computation.
 
-\begin{definition}[Core, large part, residues]\label{def:core}
+\begin{definition}[Core, large part, residues]\label[definition]{def:core}
 For $T$ as in \eqref{eq:setting} define:
 \begin{itemize}
 \item the \emph{core} $C=T\cap\Pset_{\Sset}$ and the \emph{large part} $G=T\setminus C$;
@@ -272,7 +393,7 @@ Every element of $G$ is either $qP$ with $q\in\Sset$ and $P$ large, or $PP'$ wit
 In particular every element of $G$ has at most one prime factor in $\Sset$.
 The quantities $\rho$ and $U$ depend only on $C$.
 
-\begin{lemma}[Unsatisfied primes]\label{lem:U}
+\begin{lemma}[Unsatisfied primes]\label[lemma]{lem:U}
 Every $q\in U$ has a large neighbour. Hence $\card{G}\ge\card{U}$ and
 \[
 \card{C}+\card{U}\le\card{T}\le\budget .
@@ -287,7 +408,7 @@ For $x\ge0$ let $V(x)$ be the sum of the $x$ largest values of $1/n$ over the el
 $V(x)=\tfrac1{158}+\tfrac1{166}+\tfrac1{178}+\tfrac1{194}+\tfrac1{202}+\tfrac1{206}+\cdots$ ($x$ terms).
 Since every such $n$ is at least $2\cdot79=158$, we have $V(x)\le x/158$.
 
-\begin{lemma}[Value bound, general form]\label{lem:value}
+\begin{lemma}[Value bound, general form]\label[lemma]{lem:value}
 For $T$ as in \eqref{eq:setting} we have $\Rec{C}\le1$. Moreover, for \emph{every} subset $U'\subseteq U$,
 \begin{equation}\label{eq:value}
 1\ \le\ \Rec{C}+\sum_{q\in U'}\frac1{79\,q}+V\bigl(\budget-\card{C}-\card{U'}\bigr).
@@ -302,13 +423,13 @@ By \cref{lem:exchange} their reciprocal sum is at most $V(\budget-\card{C}-\card
 Now use $1=\Rec{C}+\Rec{G}$.
 \end{proof}
 
-\begin{definition}[Admissible cores]\label{def:admissible}
+\begin{definition}[Admissible cores]\label[definition]{def:admissible}
 A set $C\subseteq\Pset_{\Sset}$ is \emph{$\budget$-admissible} if $\card{C}+\card{U(C)}\le\budget$ and $\Rec{C}\le1$, and if \eqref{eq:value} holds for every upper segment $U'=U(C)\cap(p,\infty)$, $p\ge0$. (The upper segments include $U(C)$ itself, for $p=0$, and $\varnothing$, for $p\ge73$.)
 \end{definition}
 
 By \cref{lem:U,lem:value}, the core of every $T$ satisfying \eqref{eq:setting} is $\budget$-admissible.
 
-\begin{remark}[Why upper segments]\label{rem:segments}
+\begin{remark}[Why upper segments]\label[remark]{rem:segments}
 The search of \cref{sec:proof46} processes the primes of $\Sset$ in decreasing order, and at an intermediate stage it uses \eqref{eq:value} with $U'$ equal to the set of primes \emph{already known} to lie in $U$. That set is an upper segment of $U$.
 A prime that joins $U$ later, for instance $q=2$ at the last level, adds $1/(79q)$ to the right-hand side of \eqref{eq:value} but removes one term of $V$, possibly a much smaller one. So the right-hand side for $U'=U$ can be larger than for a proper upper segment.
 Thus the set of cores produced by the search is \emph{not} the set of cores satisfying \eqref{eq:value} for $U'=U$ alone, as stated in an earlier description of the method. It contains the set of admissible cores in the sense of \cref{def:admissible}, and possibly some further cores, because the bounds used at intermediate nodes are not tight.
@@ -316,8 +437,8 @@ Pruning with upper segments is sound because \eqref{eq:value} holds for every $U
 On reduced instances the difference is substantial (\cref{sec:bruteforce}).
 \end{remark}
 
-\begin{definition}[Shapes]\label{def:shape}
-Let $C$ be a core with residues $\rho$ and unsatisfied set $U$. For $q\in U$ let $\Pmin(q)$ be the least large prime $P$ with $P^{-1}\equiv-\rho(q)\pmod q$. Put
+\begin{definition}[Shapes]\label[definition]{def:shape}
+Let $C$ be a core with residues $\rho$ and unsatisfied set $U$. For $q\in U$ let $\Pmin(q)$ be the least large prime $P$ with $P^{-1}\equiv-\rho(q)\pmod q$. Define $w_q(0)$ and $w_q(d)$ for $d\ge2$ for every $q\in\Sset$, and $w_q(1)$ only for $q\in U$, as follows:
 \[
 w_q(0)=0,\qquad w_q(1)=\frac{1}{q\,\Pmin(q)},\qquad w_q(d)=\sum_{k=0}^{d-1}\frac1{q\,b_k}\quad(d\ge2).
 \]
@@ -332,7 +453,7 @@ A pair $(d,b)$, with $d=(d_q)_{q\in\Sset}$ and $b$ nonnegative integers, is a \e
 
 Dirichlet's theorem guarantees that $\Pmin(q)$ exists, but we do not need it. If no large prime lies in the required class, then $d_q=1$ is impossible by \cref{lem:shape} below. The programs compute $\Pmin(q)$ by direct search, and this search terminated for every class that occurred. The Lean formalization defines $\Pmin(q)=0$ if no such prime exists.
 
-\begin{lemma}[Shape lemma]\label{lem:shape}
+\begin{lemma}[Shape lemma]\label[lemma]{lem:shape}
 For $T$ as in \eqref{eq:setting}, the pair $(d,b)$ of \cref{def:core} is a $\budget$-feasible shape for the core $C$ of $T$.
 \end{lemma}
 
@@ -357,9 +478,9 @@ A large--large element is $PP'$ with $79\le P<P'$, so $P'\ge83$ and $1/(PP')\le1
 \begin{enumerate}[label=(\arabic*)]
 \item The core is one of finitely many admissible subsets of the $210$ elements of $\Pset_\Sset$.
 \item The shape is one of finitely many, because all $d_q$ and $b$ are bounded by \ref{S2}.
-\item The large part is then subject to the constraints of \cref{sec:stars}: a large prime whose neighbours are all small divides an explicit positive integer, and a single large--large edge is governed by a factorization identity. Both confine the large primes to explicit finite sets.
+\item The large part is then subject to the constraints of \cref{sec:stars}: a large prime vertex whose neighbours are all small divides an explicit positive integer, and a single large--large edge is governed by a factorization identity. Both confine the large primes to explicit finite sets.
 \end{enumerate}
-The only case not reduced by theory is $b\ge2$. The computation shows that no feasible shape with $b\ge2$ exists for $\budget=47$, and none with $b\ge1$ for $\budget=46$ (\cref{sec:proof46,sec:proof47}). For $\budget=48$, feasible shapes with $b=2$ do occur, and they are handled by the additional argument of \cref{sec:twobb}; no feasible shape with $b\ge3$ exists. The programs were written to report every shape they cannot handle as ``unresolved'' rather than discard it.
+The recursion in \cref{prop:ascending} proves finiteness for every $b$. The recorded searches instead use specialized completion routines for $b\le2$. The computation shows that no feasible shape with $b\ge2$ exists for $\budget=47$, and none with $b\ge1$ for $\budget=46$ (\cref{sec:proof46,sec:proof47}). For $\budget=48$, feasible shapes with $b=2$ do occur, and they are handled by the additional argument of \cref{sec:twobb}; no feasible shape with $b\ge3$ exists. The programs were written to report every shape they cannot handle as ``unresolved'' rather than discard it.
 
 % =====================================================================
 \section{Large primes: stars and the large--large component}\label{sec:stars}
@@ -373,9 +494,9 @@ For a finite set $A$ of primes put
 \]
 so that $\sum_{q\in A}1/q=\nA(A)/\prod_{r\in A}r$. For instance $\nA(\{a,b\})=a+b$ and $\nA(\{a,b,c\})=ab+ac+bc$.
 
-\begin{lemma}[Star lemma]\label{lem:star}
+\begin{lemma}[Star lemma]\label[lemma]{lem:star}
 Let $P$ be a prime with $P\notin A$. Then $\sum_{q\in A}q^{-1}\equiv0\pmod P$ if and only if $P\mid\nA(A)$.
-Consequently, if $\Rec{T}\in\Z$ and a large prime $P$ has all its neighbours in $\Sset$, then $P\mid\nA(\Nb(P))$ and in particular $P\le\nA(\Nb(P))$. Moreover $\card{\Nb(P)}\ge2$.
+Consequently, if $\Rec{T}\in\Z$ and $P>73$ is a vertex of $\Gamma(T)$ with $\Nb(P)\subseteq\Sset$, then $P\mid\nA(\Nb(P))$ and in particular $P\le\nA(\Nb(P))$. Moreover $\card{\Nb(P)}\ge2$.
 \end{lemma}
 
 \begin{proof}
@@ -386,8 +507,8 @@ We call such a pair $(P,A)$ with $A=\Nb(P)\subseteq\Sset$ a \emph{star} with \em
 For a fixed set $A$ of leaves only the finitely many prime divisors of $\nA(A)$ can be centres.
 This is the mechanism that bounds the large primes.
 
-\begin{lemma}[Star size]\label{lem:starsize}
-Suppose $T$ satisfies \eqref{eq:setting} and $P$ is a large prime all of whose neighbours lie in $\Sset$. Then $\card{\Nb(P)}\le\card{T}-36\le\budget-36$. Thus a star has at most $10$ leaves if $\budget=46$, at most $11$ if $\budget=47$ and at most $12$ if $\budget=48$.
+\begin{lemma}[Star size]\label[lemma]{lem:starsize}
+Suppose $T$ satisfies \eqref{eq:setting} and $P>73$ is a vertex of $\Gamma(T)$ with $\Nb(P)\subseteq\Sset$. Then $\card{\Nb(P)}\le\card{T}-36\le\budget-36$. Thus a star has at most $10$ leaves if $\budget=46$, at most $11$ if $\budget=47$ and at most $12$ if $\budget=48$.
 \end{lemma}
 
 \begin{proof}
@@ -397,7 +518,7 @@ If $d\ge\card{T}-35$, the other at most $35$ elements contribute at most $H_{35}
 
 The programs use the slightly sharper bound $\frac1{79}\sum_{i<d}1/p_i+H_{\budget-d}\ge1$, with $p_0<p_1<\dots$ the primes of $\Sset$. Recomputed with exact rationals, it gives the same maxima, $10$, $11$ and $12$.
 
-\begin{definition}[Candidate stars]\label{def:candidate}
+\begin{definition}[Candidate stars]\label[definition]{def:candidate}
 Let $C$ be a core and $(d,b)$ a feasible shape, and put $W=\{q\in\Sset: d_q\ge1\}$. A \emph{candidate star} for $(C,d)$ with at most $m$ leaves is a pair $(P,A)$ with $A\subseteq W$, $2\le\card{A}\le m$, $P>73$ prime, $P\mid\nA(A)$, and $P^{-1}\equiv-\rho(q)\pmod q$ for every $q\in A$ with $d_q=1$.
 \end{definition}
 
@@ -416,7 +537,7 @@ Conversely, these conditions determine $G$. So for $b=0$ the completions of a co
 In each of them $G$ consists of a single star with three leaves $a,b,c$. The core has $44$ elements, $U=\{a,b,c\}$, $d_a=d_b=d_c=1$ and all other $d_q=0$, so the excess is $E=0$ and $\card{C}+\card{U}=47$. The large prime divides $\nA(\{a,b,c\})=ab+ac+bc$.
 For $P=311$, $503$ and $3779$ the quantity $ab+ac+bc$ is itself prime and equal to $P$; for $P=269$, $421$ and $433$ it is $3P$, $11P$ and $7P$, respectively.
 
-\begin{table}[ht]
+\begin{table}[htbp]
 \centering
 \caption{The six $47$-term representations of $1$ that contain a prime $P>73$. The last column refers to the numbering of \cref{app:solutions}.}
 \label{tab:bigprimes}
@@ -425,7 +546,13 @@ For $P=311$, $503$ and $3779$ the quantity $ab+ac+bc$ is itself prime and equal 
 \toprule
 $P$ & leaves $A=\{a,b,c\}$ & $\nA(A)=ab+ac+bc$ & large elements $aP,bP,cP$ & no. \\
 \midrule
-\tableinput{tables/bigprime_table.tex}
+% generated by verification/verify_paper_facts.py -- do not edit by hand
+269 & $\{5, 11, 47\}$ & $807 = 3\cdot 269$ & 1345, 2959, 12643 & 11 \\
+311 & $\{3, 5, 37\}$ & $311$ & 933, 1555, 11507 & 2 \\
+421 & $\{29, 43, 47\}$ & $4631 = 11\cdot 421$ & 12209, 18103, 19787 & 12 \\
+433 & $\{3, 37, 73\}$ & $3031 = 7\cdot 433$ & 1299, 16021, 31609 & 1 \\
+503 & $\{3, 13, 29\}$ & $503$ & 1509, 6539, 14587 & 3 \\
+3779 & $\{29, 37, 41\}$ & $3779$ & 109591, 139823, 154939 & 5 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -439,7 +566,7 @@ The present argument bounds large primes only through divisibility: a star centr
 \subsection{One edge between two large primes}\label{sec:component}
 
 Suppose $b=1$. Then $G$ contains exactly one element $P_1P_2$ with $P_1\ne P_2$ both large.
-Every other large prime has only small neighbours, since a second large neighbour would create a second large--large element, and is therefore the centre of a star.
+Every other large prime vertex has only small neighbours, since a second large neighbour would create a second large--large element, and is therefore the centre of a star.
 For $i=1,2$ we have $\Nb(P_i)=A_i\cup\{P_{3-i}\}$ with $A_i\subseteq\Sset$, and $A_i\ne\varnothing$ by \cref{cor:degree}.
 Put
 \[
@@ -450,7 +577,7 @@ the value of the component. Finally put
 W=a_1b_2P_2+a_2b_1P_1+b_1b_2,\qquad t=Z\,b_1b_2,\qquad N=b_1b_2\,(t+a_1a_2).
 \]
 
-\begin{proposition}[The component equation]\label{prop:component}
+\begin{proposition}[The component equation]\label[proposition]{prop:component}
 Let $P_1\ne P_2$ be primes not dividing $b_1b_2$, and let $A_1,A_2$ be nonempty.
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item $Z\,b_1b_2\,P_1P_2=W$; that is, $t\,P_1P_2=W$ in $\Q$.
@@ -481,7 +608,7 @@ $(tP_1-a_1b_2)(tP_2-a_2b_1)-b_1b_2(t+a_1a_2)=t\,(tP_1P_2-W)$.
 (d) From $tP_1P_2=W$ we get $P_2X=W-a_1b_2P_2=a_2b_1P_1+b_1b_2>0$, so $X>0$, and similarly $Y>0$. Then (c) gives $XY=N$. The converse is (c) read backwards.
 \end{proof}
 
-\begin{remark}[Correction]\label{rem:component}
+\begin{remark}[Correction]\label[remark]{rem:component}
 An earlier description of the method stated that the factorization identity in (c) is itself equivalent to the local conditions at $P_1$ and $P_2$. By (a) and (c), however, the identity holds automatically for $t=Zb_1b_2$. What is equivalent to the local conditions is the \emph{integrality} of $t$, by (b). The positivity of $X$ and $Y$ and the nonemptiness of $A_1$ and $A_2$, both used by the program, are proved above.
 \end{remark}
 
@@ -493,6 +620,36 @@ All choices of $A_1$, $A_2$ and $F$ range over finite sets, so the $b=1$ complet
 Interchanging $(A_1,P_1)$ and $(A_2,P_2)$ replaces $X$ by $N/X$, so unordered pairs $\{A_1,A_2\}$ suffice.
 
 % =====================================================================
+\subsection{A finite recursion for any number of large--large edges}\label{sec:ascending}
+
+The preceding divisor equation is convenient for a single edge. A different argument proves finiteness without restricting the number of edges between large primes. It also gives a way to check the specialized routines.
+
+\begin{proposition}[Increasing order of the unknown primes]\label[proposition]{prop:ascending}
+Fix a core and a shape. All completions of reciprocal sum $1$ can be enumerated by a finite recursion, for every $b\ge0$.
+\end{proposition}
+
+\begin{proof}
+Initially let $L=73$ and $Z=1-\Rec{C}$. At any stage the primes already considered are at most $L$. All edges between these primes have been decided. Subtract their values from $1$ to obtain the residual sum $Z$. Write $d_q$ for the number of edges still needed from a known prime $q$ to primes greater than $L$, and $b$ for the number of edges with both endpoints greater than $L$. In this recursion the indices $q$ may include previously chosen large primes.
+
+If no edges remain, accept precisely when $Z=0$. Otherwise we need $Z>0$. Let $P$ be the least vertex greater than $L$ in a completion and put $W=\sum_q d_q/q$. Each remaining edge has value at most $1/(qP)$ if it meets a known prime $q$, and at most $1/P^2$ otherwise. Hence
+\begin{equation}\label{eq:nextprime}
+ Z\le\frac{W}{P}+\frac{b}{P^2},\qquad
+ P\le\frac{W+\sqrt{W^2+4bZ}}{2Z}.
+\end{equation}
+One can use the rational bound $P\le(W+b/(L+1))/Z$ and test $ZP^2\le WP+b$ by clearing denominators.
+
+For each such prime $P>L$, choose its known neighbours $A\subseteq\{q:d_q>0\}$ and its number $r$ of larger neighbours, with $0\le r\le b$ and $\card{A}+r\ge2$ by \cref{cor:degree}. In particular $A=\varnothing$ is allowed when $r\ge2$. Subtract $\sum_{q\in A}1/(qP)$ from $Z$, decrease $d_q$ by one for $q\in A$, set $d_P=r$, replace $b$ by $b-r$ and set $L=P$.
+
+Every completion follows one of these branches by taking its unknown vertices in increasing order. Conversely, a successful branch constructs distinct edges with the prescribed counts and sum. Each node has finitely many children, and the nonnegative integer $\sum_q d_q+2b$ decreases by $\card{A}+r$ at each step.
+\end{proof}
+
+\paragraph{A residue test for the recursion.}
+Write $Z=u/v$ in lowest terms. Since $Z$ equals $1$ minus the sum already decided, its denominator has only known prime factors. In a completion it is also the sum of the remaining terms. Their denominators are squarefree, so $v\mid\prod_{q:d_q>0}q$. If $d_q=1$ and $R$ is the unique remaining neighbour, the denominator of $Z-1/(qR)$ is coprime to $q$. Thus $q\mid v$, and multiplication by $vR$ gives
+\[
+ uR\equiv v/q\pmod q.
+\]
+This determines one residue class for $R$. Its least integer greater than $L$ gives a lower bound for $R$ and an upper bound for $1/(qR)$. When $b=0$, one can instead enumerate possible centres by \cref{lem:star}, using all known primes as potential leaves. The recursion proves finiteness, but its running time can grow rapidly when $Z$ is small.
+
 \section{The core search and the proof of the lower bound}\label{sec:proof46}
 % =====================================================================
 
@@ -508,7 +665,7 @@ Every core $C\subseteq\Pset_\Sset$ is determined by the sets
 \[
 L_j=\{p_i: i<j,\ p_ip_j\in C\}\qquad(j=20,19,\dots,1)
 \]
-of \emph{lower neighbours}. The search is a depth-first search that chooses $L_{20},L_{19},\dots,L_1$ in this order (\cref{alg:step1}).
+of \emph{lower neighbours}. The search is a depth-first search that chooses $L_{20},L_{19},\dots,L_1$ in this order.
 When $L_j$ is chosen, every core edge at $p_j$ is known, because the edges to larger primes were fixed at earlier levels. Hence $\rho(p_j)$ is known, and it is decided whether $p_j\in U$.
 At every stage the set of primes already known to lie in $U$ is therefore an upper segment $U\cap(p,\infty)$ of the final set $U$.
 Each core corresponds to exactly one leaf of the search tree, so each core is visited at most once.
@@ -532,7 +689,7 @@ Consider a node of the search at which the decided core edges form a set $C_0$ a
 \[
 B_{j,i}(R)=\max_{\substack{x_1+x_2\le R\\ x_1\le i}}\Bigl(M_{j,i}(x_1)+M'_j(x_2)+\mathrm{VB}(R-x_1-x_2)\Bigr).
 \]
-Here $M_{j,i}(x)$ is the sum of the $x$ largest values $\up(p_jp_k)$ with $k<i$ (possible further edges at $p_j$), and $M'_j(x)$ is the sum of the $x$ largest values $\up(p_kp_l)$ with $k<l<j$ (possible edges among smaller primes).
+The maximum ranges over nonnegative integers with $x_2\le\binom{j}{2}$. Here $M_{j,i}(x)$ is the sum of the $x$ largest values $\up(p_jp_k)$ with $k<i$ (possible further edges at $p_j$), and $M'_j(x)$ is the sum of the $x$ largest values $\up(p_kp_l)$ with $k<l<j$ (possible edges among smaller primes).
 \end{enumerate}
 Test \ref{P3} is also applied to the tentative set $U_0\cup\{p_j\}$, with $R$ replaced by $R-1$, before $p_j$ is put into $U$.
 The fourth test, \ref{P4}, is described in \cref{sec:lossbound}.
@@ -541,24 +698,13 @@ At a leaf, where the complete core $C$ and $U$ are known, the core is kept only 
 \mathrm{Val}(C):=\up(C)+\sum_{q\in U}\up(79q)+\mathrm{VB}(\budget-\card{C}-\card{U})\ge2^{96}.
 \end{equation}
 
-\begin{algorithm}[t]
-\caption{Step 1 (core enumeration), schematically}\label{alg:step1}
-\begin{algorithmic}[1]
-\Procedure{Level}{$j$, $C_0$, $U_0$} \Comment{primes $>p_j$ fully processed}
-  \If{$j=0$} \Comment{prime $2$: no lower neighbours}
-     \State decide $2\in U$ from $\rho(2)$; apply \ref{P1}; \Call{Leaf}{$C_0$, $U_0$}; \Return
-  \EndIf
-  \ForAll{$L\subseteq\{p_0,\dots,p_{j-1}\}$ not excluded by \ref{P1}--\ref{P4}} \Comment{explicit + table}
-     \State $C_1\gets C_0\cup\{p_jq:q\in L\}$; compute $\rho(p_j)$ and the residue updates at $q\in L$
-     \State $U_1\gets U_0\cup\{p_j\}$ if $\rho(p_j)\ne0$ else $U_0$ \Comment{\ref{P3} tested for $U_1$}
-     \State \Call{Level}{$j-1$, $C_1$, $U_1$}
-  \EndFor
-\EndProcedure
-\Procedure{Leaf}{$C$, $U$}
-  \If{\eqref{eq:leaftest} holds} output $C$ to Step~2 \EndIf
-\EndProcedure
-\end{algorithmic}
-\end{algorithm}
+\paragraph{Traversal of the search tree.}
+Start with $j=20$ and empty sets $C_0,U_0$. At each surviving node proceed as follows.
+\begin{enumerate}
+\item For $j>0$, enumerate the subsets $L_j$ of lower neighbours, applying \ref{P1}--\ref{P4} as the choices are made. For each surviving choice add the corresponding edges to $C_0$ and update both endpoint residues.
+\item The residue at $p_j$ is now final. Add $p_j$ to $U_0$ if its residue is nonzero, checking the budget and the value bound for this branch. Recurse at $j-1$ and undo the updates on return.
+\item At $j=0$ there is no choice of lower neighbours. Decide membership of $2$ in $U_0$ from its residue and pass the core to Step~2 precisely when the budget, lower-sum and leaf tests above are met.
+\end{enumerate}
 
 \subsection{The loss bound}\label{sec:lossbound}
 
@@ -600,7 +746,7 @@ where $k$ runs over the primes not yet decided, $X_k$ is the set of their possib
 The sum over $k$ changes by a bounded amount when an edge is added or rejected, and for the table-driven step a $256$-entry array gives it for all subsets of the $8$ smallest primes at once.
 All quantities are integers, and the shares are rounded up.
 
-\begin{proposition}[Soundness of the loss bound]\label{prop:loss}
+\begin{proposition}[Soundness of the loss bound]\label[proposition]{prop:loss}
 For every core $C$ with $\card{C}+\card{U(C)}\le\budget$ in the subtree of a node, the left-hand side of \ref{P4} is at least $\mathrm{Val}(C)$. In particular \ref{P4} never discards a node above a core that passes \eqref{eq:leaftest}.
 \end{proposition}
 
@@ -609,7 +755,7 @@ Split $C=C_0\cup C_1$ and $U=U_0\cup U_1$ into the decided and undecided parts. 
 Every edge of $C_1$ joins two undecided primes, and $w(e)\le\mathrm{sh}_a(e)+\mathrm{sh}_b(e)$. Hence $F$ is at most the sum over the undecided primes $p_k$ of the shares that $p_k$ receives from its edges in $C_1$, plus $g(p_k)$ if $p_k\in U_1$. By the choice of $\mathrm{loc}$, the contribution of $p_k$ is at most $\mathrm{loc}(k;X_k,r_k)$.
 \end{proof}
 
-\begin{lemma}[Soundness of Step 1]\label{lem:step1}
+\begin{lemma}[Soundness of Step 1]\label[lemma]{lem:step1}
 Every $\budget$-admissible core (\cref{def:admissible}) reaches a leaf of the search and is passed to Step~2.
 \end{lemma}
 
@@ -629,7 +775,7 @@ Finally \ref{P4} fails by \cref{prop:loss}.
 Because of the rounding, the search may keep a few cores that are not admissible. This is harmless: they are examined further in Step~2.
 \cref{lem:step1} is proved in Lean for the search written as a Lean function (\lean{core_mem_search}, \cref{sec:lean}).
 
-\begin{lemma}[Same output]\label{lem:sameoutput}
+\begin{lemma}[Same output]\label[lemma]{lem:sameoutput}
 The search with \ref{P1}--\ref{P4} outputs exactly the same cores as the search with \ref{P1}--\ref{P3} only.
 \end{lemma}
 
@@ -658,7 +804,7 @@ Surviving shapes with $b=1$ and $b=2$ are treated in \cref{sec:proof47,sec:twobb
 \end{enumerate}
 For budget $46$ the earlier program \file{semiprime_reciprocals.cpp} only searched for one cover satisfying \eqref{eq:local} at every $q\in W$ and reported every shape with $b>0$ as unresolved; for this budget the difference does not matter, because no candidate star and no shape with $b>0$ occurs.
 
-\begin{claim}[Budget $46$; Lean: \protect\lean{Search46}, \protect\lean{Search46'}]\label{claim:46}
+\begin{claim}[Budget $46$; Lean: \protect\lean{Search46}, \protect\lean{Search46'}]\label[claim]{claim:46}
 For every $46$-admissible core $C$:
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item $U(C)\ne\varnothing$;
@@ -667,10 +813,10 @@ For every $46$-admissible core $C$:
 \end{enumerate}
 \end{claim}
 
-\begin{table}[t]
+\begin{table}[tbp]
 \centering
 \caption{Recorded results of \protect\file{semiprime48.cpp} with $4$ threads (\protect\file{validation48/run46_output.txt}, \protect\file{validation48/run47_output.txt}, \protect\file{run48_output.txt}). For budgets $46$ and $47$ the earlier programs (\protect\file{proof_run_output.txt}, \protect\file{run47_output.txt}) printed the same values for all quantities they report; they did not report the split by $b$ (for budget $47$ it was obtained at the time with the Python program of \cref{sec:python}, with the same result). Their node counts and times are given in the last rows.}
-\label{tab:results}
+\label{tab:results}\setlength{\tabcolsep}{5pt}
 \small
 \begin{tabular}{@{}lrrr@{}}
 \toprule
@@ -682,7 +828,7 @@ cores kept by Step 1 & $178$ & $22\,382$ & $1\,491\,334$\\
 \quad of which $U=\varnothing$ & $0$ & $17$ & $414$\\
 \quad of which $U\ne\varnothing$ and $\card{C}+\card{U}=\budget$ & $111$ & $11\,287$ & $702\,715$\\
 shapes satisfying \ref{S1}--\ref{S3} & $3\,777$ & $1\,107\,702$ & $116\,874\,859$\\
-shapes satisfying \ref{S1}--\ref{S4} & $61$ & $8\,049$ & $601\,685$\\
+shapes passing the rounded tests & $61$ & $8\,049$ & $601\,685$\\
 \quad cores with at least one such shape & $61$ & $7\,432$ & $509\,055$\\
 \quad with $b=0$ & $61$ & $7\,981$ & $592\,627$\\
 \quad with $b=1$ & $0$ & $68$ & $8\,985$\\
@@ -735,7 +881,7 @@ For $\budget=47$ the program \file{semiprime48.cpp} runs Step~1 as in \cref{sec:
 \end{itemize}
 Every recorded set is then verified exactly: it has $47$ elements, they are distinct squarefree semiprimes, and their reciprocal sum is $1$ (\cref{sec:exact}).
 
-\begin{claim}[Budget $47$; Lean: \protect\lean{Search47}, \protect\lean{Search47'}]\label{claim:47}
+\begin{claim}[Budget $47$; Lean: \protect\lean{Search47}, \protect\lean{Search47'}]\label[claim]{claim:47}
 Let $\mathcal{T}_{23}$ be the family of the $23$ sets listed in \cref{app:solutions}.
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item Every $47$-admissible core $C\ne\varnothing$ with $U(C)=\varnothing$ belongs to $\mathcal{T}_{23}$.
@@ -782,7 +928,7 @@ Each solution involves between $14$ and $16$ distinct primes, and the union of t
 The largest prime in the $17$ solutions of type (i) is $71$.
 \cref{tab:solutions} lists, for each solution, its largest prime, its core size, and its elements outside the common part.
 
-\begin{table}[ht]
+\begin{table}[htbp]
 \centering
 \caption{The $23$ solutions of \cref{thm:B}. Each solution consists of the $23$ common elements listed in the text together with the $24$ elements in the last column. ``Core'' is the number of elements with both prime factors at most $73$.}
 \label{tab:solutions}
@@ -792,7 +938,30 @@ The largest prime in the $17$ solutions of type (i) is $71$.
 \toprule
 no. & max.\ prime & core & $P>73$ & remaining $24$ elements\\
 \midrule
-\tableinput{tables/solutions_table.tex}
+% generated by verification/verify_paper_facts.py -- do not edit by hand
+1 & 433 & 44 & 433 & 69, 74, 77, 82, 85, 87, 91, 111, 115, 119, 123, 143, 145, 203, 219, 221, 287, 299, 391, 481, 1299, 2117, 16021, 31609 \\
+2 & 311 & 44 & 311 & 69, 74, 77, 82, 85, 87, 91, 111, 115, 119, 123, 143, 185, 203, 221, 287, 299, 319, 391, 407, 481, 933, 1555, 11507 \\
+3 & 503 & 44 & 503 & 69, 74, 77, 82, 85, 87, 91, 111, 115, 119, 123, 145, 161, 187, 221, 253, 259, 287, 407, 629, 667, 1509, 6539, 14587 \\
+4 & 71 & 47 & -- & 69, 74, 77, 82, 85, 87, 91, 115, 119, 123, 129, 143, 145, 187, 213, 221, 287, 301, 559, 629, 781, 1247, 1591, 1633 \\
+5 & 3779 & 44 & 3779 & 69, 74, 77, 82, 86, 87, 91, 106, 111, 115, 123, 159, 161, 185, 203, 215, 253, 265, 583, 667, 731, 109591, 139823, 154939 \\
+6 & 61 & 47 & -- & 69, 74, 77, 82, 86, 91, 111, 119, 122, 123, 143, 145, 161, 183, 187, 259, 287, 299, 319, 473, 481, 559, 671, 1591 \\
+7 & 71 & 47 & -- & 69, 74, 77, 85, 86, 87, 91, 94, 111, 115, 119, 141, 142, 145, 187, 213, 517, 629, 799, 1247, 1591, 1633, 2021, 2627 \\
+8 & 59 & 47 & -- & 69, 74, 77, 86, 87, 91, 94, 111, 115, 118, 119, 129, 145, 161, 185, 187, 329, 517, 667, 851, 1073, 1357, 1363, 2537 \\
+9 & 53 & 47 & -- & 69, 74, 82, 85, 86, 87, 91, 106, 111, 123, 145, 159, 185, 203, 215, 253, 265, 287, 319, 493, 583, 731, 851, 1073 \\
+10 & 71 & 47 & -- & 69, 77, 82, 85, 86, 87, 91, 94, 111, 115, 119, 141, 142, 187, 205, 213, 235, 493, 517, 1363, 1633, 1763, 1927, 2627 \\
+11 & 269 & 44 & 269 & 69, 77, 82, 85, 86, 87, 91, 94, 115, 118, 119, 123, 129, 141, 203, 287, 319, 391, 799, 1345, 1357, 2537, 2959, 12643 \\
+12 & 421 & 44 & 421 & 69, 77, 82, 85, 86, 87, 91, 94, 115, 118, 119, 123, 143, 145, 203, 221, 287, 391, 559, 1357, 2537, 12209, 18103, 19787 \\
+13 & 71 & 47 & -- & 69, 77, 82, 85, 86, 87, 91, 94, 115, 119, 123, 129, 141, 142, 145, 187, 517, 799, 1207, 1247, 1633, 1763, 2021, 2911 \\
+14 & 71 & 47 & -- & 69, 77, 82, 85, 86, 87, 91, 94, 118, 119, 123, 129, 161, 187, 213, 287, 329, 355, 493, 497, 517, 1357, 1363, 2537 \\
+15 & 59 & 47 & -- & 69, 77, 82, 85, 86, 87, 91, 94, 118, 119, 123, 145, 161, 187, 203, 215, 287, 329, 493, 517, 1247, 1357, 1363, 2537 \\
+16 & 59 & 47 & -- & 69, 77, 82, 85, 86, 87, 94, 115, 118, 119, 123, 129, 141, 143, 145, 287, 377, 391, 551, 799, 893, 1357, 1363, 2537 \\
+17 & 59 & 47 & -- & 69, 77, 82, 85, 86, 87, 94, 115, 118, 119, 123, 129, 143, 145, 177, 287, 299, 391, 551, 611, 799, 893, 1711, 2537 \\
+18 & 71 & 47 & -- & 69, 77, 82, 85, 86, 91, 94, 115, 119, 123, 141, 142, 143, 203, 221, 235, 287, 299, 355, 377, 391, 559, 2021, 2059 \\
+19 & 71 & 47 & -- & 69, 77, 82, 85, 87, 91, 94, 111, 115, 118, 119, 123, 142, 187, 213, 287, 295, 329, 413, 493, 517, 1363, 1633, 2627 \\
+20 & 59 & 47 & -- & 69, 77, 82, 86, 87, 91, 94, 118, 119, 123, 129, 145, 161, 177, 187, 203, 287, 299, 329, 377, 517, 1363, 1711, 2537 \\
+21 & 71 & 47 & -- & 69, 77, 82, 86, 91, 94, 111, 115, 119, 123, 141, 142, 143, 145, 203, 213, 221, 235, 287, 493, 559, 1633, 2021, 2627 \\
+22 & 71 & 47 & -- & 69, 77, 82, 87, 91, 106, 111, 115, 119, 122, 123, 142, 159, 183, 187, 203, 213, 265, 287, 319, 583, 671, 1633, 2627 \\
+23 & 43 & 47 & -- & 74, 77, 82, 85, 87, 91, 111, 115, 119, 123, 129, 143, 145, 161, 221, 253, 259, 287, 299, 391, 473, 481, 1247, 1591 \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -811,6 +980,7 @@ no. & max.\ prime & core & $P>73$ & remaining $24$ elements\\
 This correspondence is an informal argument about the source code. It is \emph{not} machine-checked; see \cref{sec:lean}.
 
 % =====================================================================
+\FloatBarrier
 \section{Forty-eight terms}\label{sec:proof48}
 % =====================================================================
 
@@ -821,7 +991,7 @@ Step~2 is that of \cref{sec:proof47}, with stars of at most $12$ leaves (\cref{l
 \subsection{Two large--large elements}\label{sec:twobb}
 
 Suppose that $T$ satisfies \eqref{eq:setting} and that its shape has $b=2$.
-Every large prime that divides no large--large element is the centre of a star, as in \cref{sec:component}.
+Every large prime vertex that divides no large--large element is the centre of a star, as in \cref{sec:component}.
 The two large--large elements either share a prime, forming a path $P_0-P_1-P_2$, or they are disjoint, forming two edges $P_0P_1$ and $P_2P_3$.
 For each of these large primes $P_i$ let $A_i=\Nb(P_i)\cap\Sset$ be its set of small neighbours, and let $a_i=\nA(A_i)$ and $b_i=\prod_{q\in A_i}q$ (with $a_i=0$, $b_i=1$ if $A_i=\varnothing$).
 By \cref{cor:degree}, $A_i\ne\varnothing$ for every $P_i$ except the middle prime $P_1$ of a path.
@@ -847,16 +1017,16 @@ This argument is not formalized in Lean.
 
 The run of \file{semiprime48.cpp} with budget $48$ is summarized in the last column of \cref{tab:results}.
 Step~1 kept $1\,491\,334$ cores, $414$ of them with $U=\varnothing$.
-Step~2 examined $116\,874\,859$ shapes; $601\,685$ of them, in $509\,055$ cores, satisfy \ref{S1}--\ref{S4}: $592\,627$ with $b=0$, $8\,985$ with $b=1$, $73$ with $b=2$ (in $73$ cores), and none with $b\ge3$.
+Step~2 examined $116\,874\,859$ shapes; $601\,685$ of them, in $509\,055$ cores, pass \ref{S1}--\ref{S3} and the rounded upper-bound test for \ref{S4}: $592\,627$ with $b=0$, $8\,985$ with $b=1$, $73$ with $b=2$ (in $73$ cores), and none with $b\ge3$.
 For the $73$ shapes with $b=2$ the program solved $62\,169$ problems of the above form (choices of attachment sets and star covers); the largest bound $B$ was $1581$, and none of them yields a completion.
-No core was unresolved and no probable prime was used; primality is decided by the Miller--Rabin test with the first $13$ prime bases, which is deterministic below $3.3\cdot10^{24}$ \cite{SorensonWebster2017}, and every number tested lies below that bound.
+No core was unresolved. No accepted completion or factorization required a probable prime (\cref{sec:repro}). The counts above include any shapes retained because of rounding, so a zero count also excludes every exact feasible shape in that class.
 The run took $29$\,min\,$30$\,s with $4$ threads.
 
 Step~2 finds every completion $G$ with $\card{G}\le48-\card{C}$, so the run finds every $T$ with $\card{T}\le48$ and $\Rec{T}=1$. It found $620$ sets with $48$ elements and, as a built-in consistency check, exactly the $23$ sets of \cref{thm:B}.
 
 \begin{proof}[Proof of \cref{thm:C}, assuming the computation]
 Let $\card{T}=48$ and $\Rec{T}\in\Z$; then $\Rec{T}=1$ by \cref{cor:sum-is-one}. The core of $T$ is $48$-admissible, so it is output by Step~1 (\cref{lem:step1}). Its shape is feasible (\cref{lem:shape}), and its large part is a completion of one of the kinds enumerated by Step~2: $b\le2$, since no feasible shape with $b\ge3$ occurs, and the completions with $b=0$, $1$ and $2$ are enumerated completely by \cref{sec:stars,sec:component,sec:twobb}. Hence $T$ is one of the $620$ listed sets. Conversely, each listed set has $48$ elements and reciprocal sum $1$ (verified exactly, see below).
-The classification (i)--(iv) is read off from the list.
+The classification (i)--(iv) follows by factoring the listed denominators.
 \end{proof}
 
 \paragraph{Structure of the $620$ solutions.}
@@ -869,7 +1039,7 @@ its largest element $12\,109\cdot1\,210\,883=14\,662\,582\,247$ is the largest e
 Exactly $12$ numbers lie in every solution: $6$, $10$, $14$, $15$, $21$, $22$, $26$, $33$, $34$, $38$, $39$, $46$.
 In particular, the $48$-term representation of $1$ found by Johnson in 1978 (see \cite{Watanabe2020}) is one of the $620$ sets.
 
-\begin{table}[ht]
+\begin{table}[htbp]
 \centering
 \caption{The $620$ sets $T\subset\Pset$ with $\card{T}=48$ and $\Rec{T}=1$, by the primes larger than $73$ that they contain (\protect\file{solutions48.txt}; recomputed by \protect\file{paper/verification/verify48_facts.py}).}
 \label{tab:solutions48}
@@ -934,7 +1104,12 @@ The Python program \file{complete48.py} does the same for budget $48$, with its 
 
 \subsection{Re-executions and the budget-46 cross-check}\label{sec:rerun}
 
-\input{tables/rerun_text.tex}
+%% generated by verification/make_tables.py from verification/rerun/*.log -- do not edit by hand
+\paragraph{Re-execution.} For this paper the budget-$46$ program \file{semiprime_reciprocals.cpp} was compiled and executed again with $4$ threads (GCC~13.3.0; a cloud container with $4$ virtual CPUs, Intel Xeon 2.10\,GHz). The output is identical to the recorded \file{proof_run_output.txt}, including the node count $139\,830\,520\,211$, except for the elapsed time ($1531$\,s, with other jobs running concurrently); log: \file{paper/verification/rerun/}.
+
+\paragraph{Budget-46 cores and a second Step~2.} The engine of \file{semiprime47.cpp}, included unmodified in a small driver, was run with budget $46$; it writes every core kept by Step~1 to a file. It visited $139\,830\,520\,211$ nodes, kept $178$ cores, examined $3\,777$ shapes of which $61$ survive, found $0$ candidate stars, $0$ unresolved cores and $0$ solutions, in agreement with \cref{tab:results}. The Python Step~2 (\file{analyze47.py}, the logic of \file{complete47.py}) applied to these $178$ cores with budget $46$ likewise finds $3\,777$ shapes satisfying \ref{S1}--\ref{S3}, $61$ satisfying \ref{S1}--\ref{S4} (all with $b=0$), $0$ candidate stars (also without the bound of $10$ leaves), $0$ unresolved shapes and $0$ solutions. This archives the Python check of the budget-$46$ Step~2 mentioned in the repository documentation. Since the Step~1 code of both programs is the same, this is a second \emph{execution} of Step~1, not an independent implementation.
+
+\paragraph{Re-execution of the budget-47 search.} The program \file{semiprime47.cpp} was also executed again, with $4$ threads and the option \file{--dump}, on the same machine. All printed quantities coincide with the recorded \file{run47_output.txt}: the node count $1\,795\,181\,713\,099$, the $22\,382$ cores, the shape and candidate counts, $0$ unresolved cores and $0$ probable primes. The list of $23$ solutions is identical, and the new core dump coincides line by line (as a set of $22\,382$ lines) with \file{cores47.txt.gz}. Only the elapsed time differs ($19\,388$\,s for the search). Files: \file{paper/verification/rerun47/}.
 
 \paragraph{Old and new search.} By \cref{lem:sameoutput} the searches with and without \ref{P4} have the same output. This was checked directly (\file{validation48/}): \file{semiprime48.cpp} reproduces the archived core dumps of the earlier programs line for line, $178$ cores for budget $46$ (with $2.6\cdot10^{7}$ instead of $1.4\cdot10^{11}$ nodes) and $22\,382$ cores for budget $47$ (with $6.0\cdot10^{8}$ instead of $1.8\cdot10^{12}$ nodes). For budgets $40$--$45$ on the real instance both programs keep no core, and on $15$ reduced instances ($\Sset$ = the primes up to $13$, $17$, $19$ and $23$, with up to $21$ million cores) the two programs produce identical dumps. On these small instances \ref{P4} prunes nothing, so they test the bookkeeping of the new code rather than the pruning itself.
 
@@ -952,7 +1127,7 @@ This was confirmed in all $48$ configurations tested: $12$ pairs of cutoff and b
 A negative control, which compared a budget-$45$ search with the reference sets for budget $50$, was correctly reported as a failure.
 Representative sizes are in \cref{tab:bruteforce}. They also show that $\mathrm{FIN}$ can be much larger than $\mathrm{SEG}$, which quantifies \cref{rem:segments}.
 
-\begin{table}[ht]
+\begin{table}[htbp]
 \centering
 \caption{Brute-force validation of Step 1 on reduced instances ($\Sset$ = primes up to $s$). $D$ is the output of the search, with the default table of the $8$ smallest primes and with a table of $3$ primes. The output did not depend on the number of threads. In all cases $\mathrm{SEG}\subseteq D\subseteq\mathrm{FIN}$.}
 \label{tab:bruteforce}
@@ -963,7 +1138,19 @@ Representative sizes are in \cref{tab:bruteforce}. They also show that $\mathrm{
 \cmidrule(lr){5-6}
 $s$ & edges & budget & $\card{\mathrm{SEG}}$ & $8$ & $3$ & $\card{\mathrm{FIN}}$\\
 \midrule
-\tableinput{tables/bruteforce_table.tex}
+% generated by verification/make_tables.py from step1_bruteforce/results.txt
+13 & 15 & 40 & 13 & 13 & 13 & 140 \\
+13 & 15 & 45 & 156 & 161 & 161 & 512 \\
+13 & 15 & 50 & 539 & 586 & 586 & 1\,284 \\
+13 & 15 & 60 & 2\,083 & 2\,390 & 2\,390 & 3\,872 \\
+13 & 15 & 80 & 7\,260 & 8\,492 & 8\,492 & 10\,774 \\
+17 & 21 & 40 & 32 & 32 & 32 & 484 \\
+17 & 21 & 45 & 2\,388 & 2\,422 & 2\,422 & 10\,001 \\
+17 & 21 & 50 & 13\,111 & 13\,669 & 13\,669 & 36\,845 \\
+17 & 21 & 60 & 72\,019 & 79\,084 & 79\,083 & 139\,032 \\
+19 & 28 & 40 & 20 & 20 & 20 & 2\,535 \\
+19 & 28 & 45 & 38\,109 & 38\,109 & 38\,109 & 175\,804 \\
+19 & 28 & 50 & 475\,652 & 478\,084 & 478\,084 & 1\,146\,681 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -992,6 +1179,26 @@ The recorded self-tests (\file{selftest_output.txt}) provide further consistency
 \end{itemize}
 The engine of \file{semiprime47.cpp} also recovers a planted component with $b=1$ through the divisor equation (\file{run47_output.txt}).
 
+\subsection{Additional checks by increasing prime order}\label{sec:extra}
+
+A separate calculation used the core dumps from new two-thread runs of \file{semiprime48.cpp} for budgets $46$ and $47$. It recovered the residues from the numerator of the missing sum over the common denominator $D=\prod_{q\in\Sset}q$. Indeed, if $z=D(1-\Rec{C})$, then $\rho(q)\equiv-z(D/q)^{-1}\pmod q$. Exact rational shape tests and trial division for the star centres gave the same $61$ and $8\,049$ surviving shapes and the same $0$ and $23$ solutions, respectively.
+
+\paragraph{A direct check of the single edge at budget 47.}
+In each of the $68$ surviving shapes with $b=1$, checking all subsets of the active leaves gives no candidate for a separate star. Thus in any completion the only large vertices would be $P<Q$. Set $Z=1-\Rec{C}$ and $W=\sum_{q\in\Sset} d_q/q$. Since $Q\ge79$,
+\[
+ Z\le\frac{W+1/79}{P}.
+\]
+The maximum of $\lfloor(W+1/79)/Z\rfloor$ over the shapes with $d_q\le2$ for all $q$ was $427$. Larger multiplicities are impossible with only two large vertices. This bound applies only to the smaller endpoint.
+
+For each prime $73<P\le\lfloor(W+1/79)/Z\rfloor$, enumerate the nonempty small neighbourhoods $A$ of $P$ and $B$ of $Q$. A leaf of multiplicity two belongs to both, and a leaf of multiplicity one belongs to exactly one. The latter can belong to $A$ only if $P^{-1}\equiv-\rho(q)\pmod q$. When the denominator below is positive the remaining endpoint is forced:
+\[
+ Q=\frac{\sum_{q\in B}1/q+1/P}{Z-\sum_{q\in A}1/(qP)}.
+\]
+The $362$ evaluations of this quotient produced no prime integer greater than $P$. This check avoids factoring the integer $N$ in \cref{prop:component}.
+
+\paragraph{Two edges at budget 48.}
+The recursion of \cref{prop:ascending}, with the residue test and the star routine when $b=0$, also rejected all $68$ single-edge shapes above and all $73$ two-edge shapes in \file{validation48/cores48_two_bb.txt}. The latter check concerns the supplied $73$ cores only. The completeness of that input still depends on the full search in \cref{sec:proof48}. Neither the recursion nor these additional checks are formalized in Lean.
+
 \subsection{What is not independently verified}
 
 The following are \emph{not} independently verified:
@@ -1000,9 +1207,10 @@ The following are \emph{not} independently verified:
 \item the correctness of the compilers and the hardware;
 \item the informal correspondence of \cref{sec:claimmatch} between \cref{claim:46,claim:47} and the source code, and the corresponding correspondence for Step~2 with budget $48$.
 \end{itemize}
-The budget-$46$ Step~1 was, however, executed five times with identical results: in the recorded run, in a re-execution, through the engine of \file{semiprime47.cpp}, by \file{semiprime48.cpp}, and as the compiled Lean function. The budget-$47$ search was executed three times (twice without and once with \ref{P4}), and all runs produced identical core dumps and identical solution lists (\cref{sec:rerun}). The budget-$48$ search was executed twice, with identical core dumps (\cref{sec:proof48}).
+In the archived checks, the budget-$46$ Step~1 was executed five times with identical results: in the recorded run, in a re-execution, through the engine of \file{semiprime47.cpp}, by \file{semiprime48.cpp}, and as the compiled Lean function. The budget-$47$ search was executed three times (twice without and once with \ref{P4}), and all runs produced identical core dumps and identical solution lists (\cref{sec:rerun}). The budget-$48$ search was executed twice, with identical core dumps (\cref{sec:proof48}).
 
 % =====================================================================
+\FloatBarrier
 \section{Lean formalization}\label{sec:lean}
 % =====================================================================
 
@@ -1032,7 +1240,7 @@ In particular, the existence part of \cref{thm:A} (sharpness) is fully formally 
 \paragraph{The search, and the proof that it is exhaustive.}
 Step~1 is written as a Lean function, and its exhaustiveness is a theorem.
 \begin{itemize}
-\item \file{Search.lean} defines an \emph{instance} (the primes of $\Sset$, the budget, the least large prime, the list $v_1,v_2,\dots$ of \cref{sec:step1}, $\theta$, the share numerators and the number $8$ of primes of the final step) and the search \lean{Inst.search} as a recursive function over the levels $(j,i)$ of \cref{alg:step1}. A core is a finite set of index pairs $(a,b)$, $a<b$, standing for $p_ap_b$. The tests \ref{P1}--\ref{P4} and the final test \eqref{eq:leaftest} are Boolean functions with exact natural-number and integer arithmetic. The expensive tables ($\mathrm{VB}$, the maxima $M$ of \ref{P3}, $V_\theta$ and the local bounds of \ref{P4}) are an argument of the search.
+\item \file{Search.lean} defines an \emph{instance} (the primes of $\Sset$, the budget, the least large prime, the list $v_1,v_2,\dots$ of \cref{sec:step1}, $\theta$, the share numerators and the number $8$ of primes of the final step) and the search \lean{Inst.search} as a recursive function over the levels $(j,i)$ of \cref{sec:step1}. A core is a finite set of index pairs $(a,b)$, $a<b$, standing for $p_ap_b$. The tests \ref{P1}--\ref{P4} and the final test \eqref{eq:leaftest} are Boolean functions with exact natural-number and integer arithmetic. The expensive tables ($\mathrm{VB}$, the maxima $M$ of \ref{P3}, $V_\theta$ and the local bounds of \ref{P4}) are an argument of the search.
 \item \file{SearchTables.lean} computes these tables with the formulas of the C++ program, the local bounds by a knapsack over residues (\lean{dpRun}).
 \item \lean{mem_search} (\file{SearchCorrect.lean}): for every instance and every family of tables with the soundness properties \lean{TablesOK}, the output of the search contains every core that satisfies the rounded admissibility condition \lean{IntAdm} (the budget, $\lo(C)\le2^{96}$, and the rounded value test \eqref{eq:leaftest} for every upper segment of $U$). The proof follows the path to the core in the search tree and shows that no test fails there; for \ref{P4} it uses \lean{loss_bound} (\file{LossBound.lean}), the formal version of \cref{prop:loss}, including the rounding of the shares.
 \item \lean{mkTables_ok} (\file{SearchTablesProof.lean}): the computed tables satisfy \lean{TablesOK}; in particular the knapsack computes upper bounds of the local maxima.
@@ -1066,17 +1274,19 @@ None of the C++ programs uses a floating-point type (\code{float}, \code{double}
 \begin{itemize}
 \item Congruences are computed with machine integers modulo primes at most $73$.
 \item Exact rational comparisons (the values $H_k$, the verification of solutions, the exact value tests of covers) use either a small arbitrary-precision natural-number type or $128$-bit integers over the common denominator $D=\prod_{p\in\Sset}p\approx4.0\cdot10^{28}$.
-\item Bounds on sums of reciprocals use the $96$-bit fixed-point numbers $\up$ and $\lo$ of \cref{sec:step1}. Upper bounds are always formed from $\up$ and lower bounds from $\lo$. Every pruning decision compares an upper bound of a quantity that must be at least $1$ with $2^{96}$, or a lower bound of a quantity that must be at most $1$ with $2^{96}$.
+\item Bounds on sums of reciprocals use the $96$-bit fixed-point numbers $\up$ and $\lo$ of \cref{sec:step1}. Upper bounds are always formed from $\up$ and lower bounds from $\lo$. Each fixed-point value test in Step~1 compares an upper bound of a quantity that must be at least $1$ with $2^{96}$, or a lower bound of a quantity that must be at most $1$ with $2^{96}$.
 \item The loss bound \ref{P4} uses signed $128$-bit integers; the shares are rounded up and the knapsack tables are exact maxima, so it is an upper bound as in \cref{prop:loss}.
 \end{itemize}
 Rounding can therefore only make a test \emph{weaker}. It may keep a core or shape that exact arithmetic would discard, and this costs only time; it can never discard an admissible core or a feasible shape. All fixed-point sums are below $3\cdot2^{96}<2^{128}$.
 The Python program uses exact rationals throughout.
+The archived C++ logs print a six-decimal truncation of a fixed-point upper estimate of $H_K$ after a less-than sign. The displayed decimal is only an approximation. For example, $H_{47}=1.0640801719\ldots$ exceeds the printed $1.064080$. The separate integer comparison with $2$ uses the full numerator and denominator.
 
 \paragraph{Primality and factorization.}
 The earlier programs decide primality of $64$-bit integers with the Miller--Rabin test \cite{Rabin1980} to the bases $2,3,5,\dots,37$ (the first $12$ primes).
 This test is deterministic for all $n<\psi_{12}=318\,665\,857\,834\,031\,151\,167\,461\approx3.2\cdot10^{23}$ \cite{SorensonWebster2017}, and in particular for all $n<2^{64}$.
-The $b=1$ branch of \file{semiprime47.cpp} contains a probabilistic test for integers of at least $2^{64}$. It was never used: the run reports $0$ probable primes.
-\file{semiprime48.cpp} uses the first $13$ prime bases, which give a deterministic test below $\psi_{13}\approx3.3\cdot10^{24}$ \cite{SorensonWebster2017}, and counts every number above that bound that passes the test as a probable prime; all its runs report $0$ probable primes.
+The $b=1$ branch of \file{semiprime47.cpp} contains a probabilistic test for integers of at least $2^{64}$. The recorded run reports no reliance on a probable prime.
+\file{semiprime48.cpp} uses the first $13$ prime bases for larger inputs. This certifies primality below $\psi_{13}\approx3.3\cdot10^{24}$ \cite{SorensonWebster2017}. A Miller--Rabin witness proves compositeness even beyond this threshold. A factorization or accepted pair relying on an uncertified prime would increment a counter or leave a case unresolved. Both counts were zero. These counts do not bound the sizes of all rejected inputs.
+
 Factorizations use trial division and Pollard's rho method \cite{Pollard1975}. The correctness of the result does not depend on the heuristics of the method, because every returned factor is certified prime and the factors multiply to the input by construction; only termination does, and the runs terminated.
 The inverses modulo $p$ are computed as $a^{p-2}\bmod p$.
 
@@ -1106,8 +1316,11 @@ The resident memory of the search is only a few megabytes; the virtual size of a
 The recorded outputs do not state the processor model.
 The re-executions of \cref{sec:rerun} used a cloud container with $4$ virtual CPUs (Intel Xeon, 2.10\,GHz) and GCC~13.3.0. There the budget-$47$ search took $19\,388$\,s with $4$ threads.
 
+\paragraph{Sensitivity to the search parameters.}
+The main results in \cref{tab:results} use the original parameters. In a separate experiment we reduced the number of low primes handled by the subset table from eight to four and changed the parallel split prime from $43$ to $59$. This reduces the largest table traversal from $256$ to $16$ subsets and allows earlier pruning in the explicit recursion. For budgets $46$ and $47$ the two configurations produced identical sets of cores and residues after sorting the edges within each core. With two threads on an Intel Xeon Platinum 8573C and GCC~14.2.0, the three wall times at budget $46$ without writing core dumps were $2.877$, $2.818$, $2.780$ seconds for the original settings and $0.642$, $0.644$, $0.785$ seconds for the modified settings. The ratio of medians was $4.38$. The modified search visited more nodes, so node counts alone do not measure runtime across table sizes. We have no corresponding timing comparison for budget $48$.
+
 \paragraph{Files.}
-The repository (\repourl) contains the following files.
+The archived implementation and data are at \repourl. The list below refers to that snapshot, including the earlier manuscript. The supplementary files for the present revision include \file{audit.py}, \file{ordered_stars.py}, \file{compare.py} and \file{speed.patch} for the additional checks and timing experiment.
 \begin{itemize}
 \item Programs: \file{semiprime48.cpp}, \file{complete48.py} and \file{verify48.py}; the earlier programs \file{semiprime_reciprocals.cpp}, \file{semiprime47.cpp} and \file{complete47.py}.
 \item Recorded outputs:
@@ -1130,8 +1343,8 @@ We have shown that at least $47$ distinct squarefree semiprimes are needed to ob
 The minimality result confirms Watanabe's conjecture \cite{Watanabe2020}.
 
 The main mathematical point is the finite reduction. The local criterion (\cref{lem:local}) turns integrality into a condition at each vertex of a graph. The core decomposition bounds the number of unsatisfied small primes. The star lemma and the component equation bound the large primes by divisibility, not by size.
-That large primes occur, for example $3779$, shows that a bound of this kind is unavoidable.
-A single large--large edge is handled by an explicit factorization identity, and two such edges by a size argument that bounds one of the large primes (\cref{sec:twobb}). Configurations with three or more such edges are excluded here only by the computation: no feasible shape with $b\ge3$ exists for budget $48$. For larger budgets this case would need further ideas.
+The example with $3779$ illustrates why a search restricted to the first few primes can miss extremal solutions.
+A single large--large edge is handled by an explicit factorization identity, and two such edges by a size argument that bounds one of the large primes (\cref{sec:twobb}). The computation excludes shapes with $b\ge3$ for budget $48$. For larger budgets \cref{prop:ascending} still guarantees a finite search. The practical question is how to prune it efficiently.
 On the computational side, the loss bound (\cref{sec:lossbound}) makes Step~1 thousands of times faster. It combines a Lagrangian relaxation of the budget constraint with the congruences that every prime not yet processed must eventually satisfy, and it leaves the output of the search unchanged.
 
 \paragraph{Limitations.}
@@ -1163,36 +1376,150 @@ Under the direction of the author, the AI tool developed the mathematical reduct
 The exploratory mathematical reasoning was also carried out with the tool.
 The two corrections of \cref{rem:segments,rem:component} were found during the AI-assisted formalization and a later audit of the code.
 
-All mathematical claims in this article were checked by the verification procedures described in \cref{sec:proof48,sec:verification,sec:lean}:
+The original verification procedures are described in \cref{sec:proof48,sec:verification,sec:lean}:
 \begin{itemize}
 \item exact computation;
 \item second implementations of Step~2;
 \item brute-force validation of Step~1 on reduced instances, and the comparison of the two generations of the search;
 \item a Lean~4 formalization of the analytic reduction, of the exhaustiveness of Step~1 and of the $23$ solutions, and the execution of the verified Lean search for budgets $40$ to $46$.
 \end{itemize}
-These checks were themselves designed and executed with the assistance of the same tool.
+Claude Code assisted with the original checks. OpenAI Codex assisted with the subsequent review and revision, including the recursion in \cref{sec:ascending}, the additional verification scripts and computations in \cref{sec:extra}, and the parameter experiment in \cref{sec:repro}.
 The extent of the computer-assisted part and of the formally verified part, and the exact status of every result, are stated explicitly in \cref{fig:status} and \cref{sec:proof46,sec:proof47,sec:proof48,sec:verification,sec:lean}.
-No independent review of the code by other people has been carried out.
+The computational cross-checks do not constitute an independent human review of the code.
 No AI system is an author of this work. The author takes full responsibility for its content.
 
-\bibliographystyle{plainnat}
-\bibliography{references}
+\begingroup\small\setlength{\bibsep}{3pt}
+\begin{thebibliography}{13}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
 
-% =====================================================================
+\bibitem[Butler et~al.(2015)Butler, Erd{\H o}s, and
+  Graham]{ButlerErdosGraham2015}
+Steve Butler, Paul Erd{\H o}s, and Ron Graham.
+\newblock Egyptian fractions with each denominator having three distinct prime
+  divisors.
+\newblock \emph{Integers}, 15:\penalty0 Paper No.~A51, 2015.
+
+\bibitem[Czenky et~al.(2025)Czenky, McGovern, Plavnik, Rowell, and
+  Watkins]{Czenky2025}
+Agustina Czenky, Emily McGovern, Julia Plavnik, Eric Rowell, and Abigail
+  Watkins.
+\newblock Egyptian fractions for few primes, 2025.
+\newblock arXiv:2507.03727 [math.NT], preprint.
+
+\bibitem[de~Moura and Ullrich(2021)]{Lean4}
+Leonardo de~Moura and Sebastian Ullrich.
+\newblock The {L}ean 4 theorem prover and programming language.
+\newblock In \emph{Automated Deduction -- CADE 28}, volume 12699 of
+  \emph{Lecture Notes in Computer Science}, pages 625--635. Springer, 2021.
+
+\bibitem[Erd{\H o}s and Graham(1980)]{ErdosGraham1980}
+P.~Erd{\H o}s and R.~L. Graham.
+\newblock \emph{Old and New Problems and Results in Combinatorial Number
+  Theory}, volume~28 of \emph{Monographies de L'Enseignement Math{\'e}matique}.
+\newblock Universit{\'e} de Gen{\`e}ve, Geneva, 1980.
+
+\bibitem[Graham(1964)]{Graham1964}
+R.~L. Graham.
+\newblock On finite sums of unit fractions.
+\newblock \emph{Proc. London Math. Soc. (3)}, 14\penalty0 (2):\penalty0
+  193--207, 1964.
+\newblock \doi{10.1112/plms/s3-14.2.193}.
+
+\bibitem[Graham(2013)]{Graham2013}
+Ronald~L. Graham.
+\newblock Paul {E}rd{\H o}s and {E}gyptian fractions.
+\newblock In L{\'a}szl{\'o} Lov{\'a}sz, Imre~Z. Ruzsa, and Vera~T. S{\'o}s,
+  editors, \emph{Erd{\H o}s Centennial}, volume~25 of \emph{Bolyai Society
+  Mathematical Studies}. Springer, Berlin, Heidelberg, 2013.
+\newblock \doi{10.1007/978-3-642-39286-3_9}.
+
+\bibitem[Guy(2004)]{Guy2004}
+Richard~K. Guy.
+\newblock \emph{Unsolved Problems in Number Theory}.
+\newblock Problem Books in Mathematics. Springer, New York, third edition,
+  2004.
+
+\bibitem[Li(2026)]{Li2026}
+Shisheng Li.
+\newblock Every natural number is a sum of distinct semiprime unit fractions,
+  2026.
+\newblock arXiv:2606.15159 [math.NT], preprint.
+
+\bibitem[Pollard(1975)]{Pollard1975}
+J.~M. Pollard.
+\newblock A {M}onte {C}arlo method for factorization.
+\newblock \emph{BIT}, 15:\penalty0 331--334, 1975.
+
+\bibitem[Rabin(1980)]{Rabin1980}
+Michael~O. Rabin.
+\newblock Probabilistic algorithm for testing primality.
+\newblock \emph{J. Number Theory}, 12:\penalty0 128--138, 1980.
+
+\bibitem[Sorenson and Webster(2017)]{SorensonWebster2017}
+Jonathan Sorenson and Jonathan Webster.
+\newblock Strong pseudoprimes to twelve prime bases.
+\newblock \emph{Math. Comp.}, 86\penalty0 (304):\penalty0 985--1003, 2017.
+\newblock arXiv:1509.00864.
+
+\bibitem[{The mathlib Community}(2020)]{Mathlib2020}
+{The mathlib Community}.
+\newblock The {L}ean mathematical library.
+\newblock In \emph{Proceedings of the 9th ACM SIGPLAN International Conference
+  on Certified Programs and Proofs (CPP 2020)}, pages 367--381. ACM, 2020.
+\newblock \doi{10.1145/3372885.3373824}.
+
+\bibitem[Watanabe(2020)]{Watanabe2020}
+Tatsuru Watanabe.
+\newblock New examples of the representation of 1 by the sum of reciprocals of
+  semiprime numbers, 2020.
+\newblock arXiv:2009.03275 [math.NT].
+
+\end{thebibliography}\endgroup
+
+\clearpage
 \appendix
-\section{The 23 representations of 1 with 47 terms}\label{app:solutions}
+\section{The 23 representations of 1 with 47 terms}\label[appendix]{app:solutions}
 % =====================================================================
 
 The $23$ sets $T\subset\Pset$ with $\card{T}=47$ and $\Rec{T}=1$, in the order of \file{solutions47.txt}. Solutions $1$, $2$, $3$, $5$, $11$ and $12$ contain a prime larger than $73$ (\cref{tab:bigprimes}).
 
 \medskip
-\input{tables/full_solutions.tex}
+% generated by verification/verify_paper_facts.py -- do not edit by hand
+\solitem{1}{6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58, 62, 65, 69, 74, 77, 82, 85, 87, 91, 93, 95, 111, 115, 119, 123, 133, 143, 145, 155, 203, 219, 221, 287, 299, 391, 481, 1299, 2117, 16021, 31609}
+\solitem{2}{6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58, 62, 65, 69, 74, 77, 82, 85, 87, 91, 93, 95, 111, 115, 119, 123, 133, 143, 155, 185, 203, 221, 287, 299, 319, 391, 407, 481, 933, 1555, 11507}
+\solitem{3}{6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58, 62, 65, 69, 74, 77, 82, 85, 87, 91, 93, 95, 111, 115, 119, 123, 133, 145, 155, 161, 187, 221, 253, 259, 287, 407, 629, 667, 1509, 6539, 14587}
+\solitem{4}{6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58, 62, 65, 69, 74, 77, 82, 85, 87, 91, 93, 95, 115, 119, 123, 129, 133, 143, 145, 155, 187, 213, 221, 287, 301, 559, 629, 781, 1247, 1591, 1633}
+\solitem{5}{6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58, 62, 65, 69, 74, 77, 82, 86, 87, 91, 93, 95, 106, 111, 115, 123, 133, 155, 159, 161, 185, 203, 215, 253, 265, 583, 667, 731, 109591, 139823, 154939}
+\solitem{6}{6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58, 62, 65, 69, 74, 77, 82, 86, 91, 93, 95, 111, 119, 122, 123, 133, 143, 145, 155, 161, 183, 187, 259, 287, 299, 319, 473, 481, 559, 671, 1591}
+\solitem{7}{6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58, 62, 65, 69, 74, 77, 85, 86, 87, 91, 93, 94, 95, 111, 115, 119, 133, 141, 142, 145, 155, 187, 213, 517, 629, 799, 1247, 1591, 1633, 2021, 2627}
+\solitem{8}{6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58, 62, 65, 69, 74, 77, 86, 87, 91, 93, 94, 95, 111, 115, 118, 119, 129, 133, 145, 155, 161, 185, 187, 329, 517, 667, 851, 1073, 1357, 1363, 2537}
+\solitem{9}{6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58, 62, 65, 69, 74, 82, 85, 86, 87, 91, 93, 95, 106, 111, 123, 133, 145, 155, 159, 185, 203, 215, 253, 265, 287, 319, 493, 583, 731, 851, 1073}
+\solitem{10}{6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58, 62, 65, 69, 77, 82, 85, 86, 87, 91, 93, 94, 95, 111, 115, 119, 133, 141, 142, 155, 187, 205, 213, 235, 493, 517, 1363, 1633, 1763, 1927, 2627}
+\solitem{11}{6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58, 62, 65, 69, 77, 82, 85, 86, 87, 91, 93, 94, 95, 115, 118, 119, 123, 129, 133, 141, 155, 203, 287, 319, 391, 799, 1345, 1357, 2537, 2959, 12643}
+\newpage\noindent\textbf{47-term representations (continued)}\par\bigskip
+\solitem{12}{6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58, 62, 65, 69, 77, 82, 85, 86, 87, 91, 93, 94, 95, 115, 118, 119, 123, 133, 143, 145, 155, 203, 221, 287, 391, 559, 1357, 2537, 12209, 18103, 19787}
+\solitem{13}{6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58, 62, 65, 69, 77, 82, 85, 86, 87, 91, 93, 94, 95, 115, 119, 123, 129, 133, 141, 142, 145, 155, 187, 517, 799, 1207, 1247, 1633, 1763, 2021, 2911}
+\solitem{14}{6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58, 62, 65, 69, 77, 82, 85, 86, 87, 91, 93, 94, 95, 118, 119, 123, 129, 133, 155, 161, 187, 213, 287, 329, 355, 493, 497, 517, 1357, 1363, 2537}
+\solitem{15}{6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58, 62, 65, 69, 77, 82, 85, 86, 87, 91, 93, 94, 95, 118, 119, 123, 133, 145, 155, 161, 187, 203, 215, 287, 329, 493, 517, 1247, 1357, 1363, 2537}
+\solitem{16}{6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58, 62, 65, 69, 77, 82, 85, 86, 87, 93, 94, 95, 115, 118, 119, 123, 129, 133, 141, 143, 145, 155, 287, 377, 391, 551, 799, 893, 1357, 1363, 2537}
+\solitem{17}{6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58, 62, 65, 69, 77, 82, 85, 86, 87, 93, 94, 95, 115, 118, 119, 123, 129, 133, 143, 145, 155, 177, 287, 299, 391, 551, 611, 799, 893, 1711, 2537}
+\solitem{18}{6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58, 62, 65, 69, 77, 82, 85, 86, 91, 93, 94, 95, 115, 119, 123, 133, 141, 142, 143, 155, 203, 221, 235, 287, 299, 355, 377, 391, 559, 2021, 2059}
+\solitem{19}{6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58, 62, 65, 69, 77, 82, 85, 87, 91, 93, 94, 95, 111, 115, 118, 119, 123, 133, 142, 155, 187, 213, 287, 295, 329, 413, 493, 517, 1363, 1633, 2627}
+\solitem{20}{6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58, 62, 65, 69, 77, 82, 86, 87, 91, 93, 94, 95, 118, 119, 123, 129, 133, 145, 155, 161, 177, 187, 203, 287, 299, 329, 377, 517, 1363, 1711, 2537}
+\solitem{21}{6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58, 62, 65, 69, 77, 82, 86, 91, 93, 94, 95, 111, 115, 119, 123, 133, 141, 142, 143, 145, 155, 203, 213, 221, 235, 287, 493, 559, 1633, 2021, 2627}
+\solitem{22}{6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58, 62, 65, 69, 77, 82, 87, 91, 93, 95, 106, 111, 115, 119, 122, 123, 133, 142, 155, 159, 183, 187, 203, 213, 265, 287, 319, 583, 671, 1633, 2627}
+\solitem{23}{6, 10, 14, 15, 21, 22, 26, 33, 34, 35, 38, 39, 46, 51, 55, 57, 58, 62, 65, 74, 77, 82, 85, 87, 91, 93, 95, 111, 115, 119, 123, 129, 133, 143, 145, 155, 161, 221, 253, 259, 287, 299, 391, 473, 481, 1247, 1591}
 
 % =====================================================================
-\section{The computational hypotheses in Lean}\label{app:lean}
+\clearpage
+\section{The computational hypotheses in Lean}\label[appendix]{app:lean}
 % =====================================================================
 
-The exhaustiveness theorem of the search and the hypotheses of \cref{sec:lean}, verbatim from \file{lean/SemiprimeEgypt/SearchReal.lean}, \file{MainSearch.lean} and \file{Main.lean}.
+\small The following statements are from \file{SearchReal.lean}, \file{MainSearch.lean} and \file{Main.lean} in the directory \file{lean/SemiprimeEgypt/} (\cref{sec:lean}).\par
 The primed hypotheses \lean{Search46'} and \lean{Search47'} are obtained from \lean{Search46} and \lean{Search47} by restricting every quantifier over cores \code{C} to the cores in \code{searchCores K}, the output of the verified search; \lean{Search46'} is shown below, and \lean{Search47'} is \lean{Search47} with \code{∀ C ∈ searchCores 47,} in place of \code{∀ C : Finset ℕ,} in each of its four parts.
 \begin{itemize}
 \item \code{CoreSet C} says that every element of $C$ lies in $\Pset_\Sset$.
@@ -1203,7 +1530,7 @@ The primed hypotheses \lean{Search46'} and \lean{Search47'} are obtained from \l
 \item \lean{compN} and \lean{compP\(_1\)}, \lean{compP\(_2\)} are $N$, $P_1$ and $P_2$ of \cref{prop:component}.
 \item \lean{Sol23} is the family of \cref{app:solutions}.
 \end{itemize}
-\fontsize{8.3}{9.6}\selectfont
+\setstretch{1}\fontsize{8.3}{9.1}\selectfont
 \begin{verbatim}
 theorem core_mem_search {K : ℕ} (hK : K ≤ 48) {C : Finset ℕ} (hC : CoreSet C)
     (hA : Admissible K C) : edgesOf C ∈ (inst73 K).search (inst73 K).mkTables

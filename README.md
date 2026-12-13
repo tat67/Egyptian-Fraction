@@ -1,5 +1,11 @@
 # Integral reciprocal sums of squarefree semiprimes
 
+[Revised paper](paper/paper.pdf) · [Standalone TeX](paper/main.tex) · [Abstract](paper/abstract.txt) · [Submission source](paper/arxiv/arxiv_source.tar.gz)
+
+The [full rerun](fullcheck/README.md) recovered [23 solutions with 47 terms](fullcheck/found47.txt) and [620 with 48 terms](fullcheck/found48.txt). All cores and residues matched the archived lists. The [initial review](review/review.md) predates the [full verification report](fullcheck/report.md). Both reports are in Japanese. The [additional checks](paper/supplement/) accompany the revised manuscript. Downloadable copies of all three packages are in [artifacts](artifacts/).
+
+The manuscript still uses John Doe as a placeholder. Replace the author and rebuild before submission.
+
 **Problem.** Let
 
     P = { p·q : p < q primes } = { 6, 10, 14, 15, 21, 22, 26, 33, 34, 35, ... }.

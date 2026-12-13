@@ -1,0 +1,20 @@
+--- a/semiprime48.cpp
++++ b/semiprime48.cpp
+@@ -256,7 +256,7 @@
+     // parameters
+     int SB;          // S = primes <= SB
+     int KT;          // budget: T has at most KT elements, so |C| + |U| <= KT
+-    int LOWN = 8;    // smallest LOWN primes handled through precomputed residue tables
++    int LOWN = 4;    // smallest LOWN primes handled through precomputed residue tables
+     u64 thetaDen;    // Lagrange multiplier theta = 1/thetaDen of the loss bound
+     int AD = 12;     // edge {pr[a],pr[b]}, a < b: the larger endpoint receives the share SHN[a]/AD of the
+     vector<int> SHN; // weight, the smaller one the rest (tuned values; any values in [0,AD] are valid)
+@@ -975,7 +975,7 @@
+ 
+ int main(int argc, char** argv) {
+     int threads = (int)thread::hardware_concurrency(); if (threads <= 0) threads = 4;
+-    int splitPrime = 43, K = 48;
++    int splitPrime = 59, K = 48;
+     bool selftest = false, runMain = true;
+     const char* dumpPath = nullptr;
+     for (int a = 1; a < argc; ++a) {

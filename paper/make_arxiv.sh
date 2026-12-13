@@ -1,25 +1,21 @@
-#!/bin/bash
-# Build the arXiv source package arxiv/arxiv_source.tar.gz and test-compile it the way arXiv does
-# (pdfLaTeX only, no BibTeX: the bibliography comes from main.bbl).
-set -e
+#!/usr/bin/env bash
+# The revised manuscript embeds its tables, formatting and bibliography.
+set -euo pipefail
 cd "$(dirname "$0")"
-latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex > /dev/null
-rm -rf arxiv/src && mkdir -p arxiv/src/tables
-cp main.tex paper.sty main.bbl arxiv/src/
-cp tables/*.tex arxiv/src/tables/
-( cd arxiv/src && tar czf ../arxiv_source.tar.gz main.tex paper.sty main.bbl tables )
-rm -rf arxiv/src
-# test compile in a clean directory
-T=$(mktemp -d)
-tar xzf arxiv/arxiv_source.tar.gz -C "$T"
-( cd "$T" && for i in 1 2 3; do pdflatex -interaction=nonstopmode -halt-on-error main.tex > /dev/null; done )
-if grep -q "undefined\|Overfull\|Underfull\|^!" "$T/main.log"; then
-  grep -n "undefined\|Overfull\|Underfull\|^!" "$T/main.log"; echo "TEST COMPILE: PROBLEMS"; exit 1
-fi
-python3 - "$T/main.pdf" <<'PY'
-import sys
-data = open(sys.argv[1], 'rb').read()
-print('test compile OK:', data.count(b'/Type /Page\n') + data.count(b'/Type/Page\n') or 'pages: see PDF', 'bytes', len(data))
-PY
-tar tzf arxiv/arxiv_source.tar.gz
-rm -rf "$T"
+build=$(mktemp -d)
+trap 'rm -rf "$build"' EXIT
+tar -czf "$build/arxiv_source.tar.gz" main.tex
+tar -xzf "$build/arxiv_source.tar.gz" -C "$build"
+(
+  cd "$build"
+  for i in 1 2 3; do
+    pdflatex -interaction=nonstopmode -halt-on-error main.tex > /dev/null || { tail -40 main.log; exit 1; }
+  done
+  if grep -nE 'undefined|Overfull|Underfull|^!|Rerun to get' main.log; then
+    exit 1
+  fi
+  grep 'Output written on' main.log
+)
+mkdir -p arxiv
+cp "$build/arxiv_source.tar.gz" arxiv/
+cp "$build/main.pdf" main.pdf

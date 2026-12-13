@@ -1,0 +1,6 @@
+Linux x86_64
+g++ (Debian 14.2.0-19) 14.2.0
+Python 3.12.14
+sympy 1.14.0
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+200000 100000

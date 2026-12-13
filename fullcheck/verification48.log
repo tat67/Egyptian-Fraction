@@ -1,0 +1,5 @@
+budget 48 size 47 computed 23 archive 23 missing 0 extra 0
+classes (large primes, large-large edges) Counter({(0, 0): 17, (1, 0): 6})
+budget 48 size 48 computed 620 archive 620 missing 0 extra 0
+classes (large primes, large-large edges) Counter({(0, 0): 397, (1, 0): 187, (2, 1): 18, (2, 0): 18})
+exact checks and congruences passed, SHA256 b8fd8eeaa9b7ba16c7404aebc05b24393cd0cbc879428ba49d0244ec4816d24b

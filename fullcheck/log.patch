@@ -1,0 +1,22 @@
+--- a/semiprime48.cpp
++++ b/semiprime48.cpp
+@@ -1006,9 +1006,9 @@
+             return BigNat::cmp(num, rhs);
+         };
+         u128 h = 0; for (int i = 0; i < K; ++i) h += recipUp(SP.val[i]);
+-        printf("H_%d (sum of the reciprocals of the %d smallest elements of P) < %s ; exact check H_%d < 2: %s\n",
++        printf("H_%d (sum of the reciprocals of the %d smallest elements of P) approximately %s ; exact check H_%d < 2: %s\n",
+                K, K, fpToString(h).c_str(), K, Hcmp(K, 2) < 0 ? "yes" : "NO");
+-        printf("=> every T with |T| <= %d has 0 < sum < 2, so 'sum = 1' <=> 'sum is an integer' <=> (*) at every prime\n", K);
++        printf("=> every nonempty T with |T| <= %d has 0 < sum < 2, so 'sum = 1' <=> 'sum is an integer' <=> (*) at every prime\n", K);
+         if (!(Hcmp(K, 2) < 0)) return 1;
+     }
+ 
+@@ -1153,5 +1153,5 @@
+     else printf("The completeness proof did NOT close (see above).\n");
+     long long ms = msecs();
+     printf("start: %s\nend:   %s\ntotal elapsed: %lld.%03lld s\n", startStr.c_str(), utcNow().c_str(), ms / 1000, ms % 1000);
+-    return 0;
+-}
++    return complete ? 0 : 1;
++}
