@@ -1,0 +1,34 @@
+Build time 12.464 s
+PASS  first witness  n=10  terms=16346  max=22795  sum=10  LCM digits=864  0.111 s
+PASS  alternate witness  n=10  terms=16332  max=22795  sum=10  LCM digits=864  0.107 s
+Fixed 2432 shared choices, slack 1.550851560, 0.025 s
+seed 1, left 43781, right 5504, match 5102789821, 0.053 s
+Wrote 16332 denominators with maximum 22795 in 0.054 s
+PASS  byte-identical reconstruction for n=10
+Fixed 2432 shared choices, slack 1.550851560, 0.286 s
+seed 1, left 43781, right 5504, match 5102789821, 0.316 s
+Wrote 16332 denominators with maximum 22795 in 0.317 s
+PASS  new search  n=10  terms=16332  max=22795  sum=10  LCM digits=864  0.110 s
+cap 22794, 3124 shared terms, 2344 still free. Root slack 1.71887207 t=0.385 s
+visits 5000 leaves 625 completed weight 0.854355 t=9.434 s
+visits 8561 leaves 957 fixes 662530 price records 14864 t=17.718 s
+PASS  a(10) > 22794   splits=4280 bounds=14864 fixed=662530 cuts=3324 leaves=957 residuals=941 sums=24000
+check time 2.951 s
+VERIFIED  a(10) = 22795
+PASS  first witness  n=11  terms=44480  max=60593  sum=11  LCM digits=2069  0.634 s
+PASS  alternate witness  n=11  terms=44422  max=60593  sum=11  LCM digits=2069  0.603 s
+Fixed 9272 shared choices, slack 1.161570871, 0.052 s
+seed 1, left 566056, right 20929, match 50362074449, 0.187 s
+Wrote 44422 denominators with maximum 60593 in 0.192 s
+PASS  byte-identical reconstruction for n=11
+Fixed 9272 shared choices, slack 1.161570871, 1.223 s
+seed 1, left 566056, right 20929, match 50362074449, 1.438 s
+Wrote 44422 denominators with maximum 60593 in 1.442 s
+PASS  new search  n=11  terms=44422  max=60593  sum=11  LCM digits=2069  0.585 s
+cap 60592, 9271 shared terms, 6916 still free. Root slack 1.86012554 t=1.468 s
+visits 5000 leaves 1 completed weight 0.747734 t=92.818 s
+visits 8269 leaves 4 fixes 3022439 price records 22072 t=145.787 s
+PASS  a(11) > 60592   splits=4134 bounds=22072 fixed=3022439 cuts=4131 leaves=4 residuals=4 sums=11098
+check time 19.549 s
+VERIFIED  a(11) = 60593
+Total wall time including builds 202.678 s

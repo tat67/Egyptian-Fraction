@@ -1,0 +1,9 @@
+PASS  64 shared omissions round-trip in 198 digits
+PASS  133 shared omissions round-trip in 432 digits
+PASS  n=7, feasible cap 1243, 23 local minima and conditional costs, witness residual
+PASS  n=8, feasible cap 3228, 46 local minima and conditional costs, witness residual
+PASS  n=9, feasible cap 8498, 73 local minima and conditional costs, witness residual
+PASS  n=10, feasible cap 22795, 129 local minima and conditional costs, witness residual
+PASS  n=11, feasible cap 60593, 233 local minima and conditional costs, witness residual
+PASS  rejected 9 invalid proof streams
+PASS  rejected 5 invalid witness files

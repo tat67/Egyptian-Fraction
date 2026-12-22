@@ -1,0 +1,12 @@
+Build time 2.493 s
+PASS  first witness  n=10  terms=16346  max=22795  sum=10  LCM digits=864  0.105 s
+PASS  alternate witness  n=10  terms=16332  max=22795  sum=10  LCM digits=864  0.105 s
+PASS  a(10) > 22794   splits=4280 bounds=14864 fixed=662530 cuts=3324 leaves=957 residuals=941 sums=24000
+check time 2.817 s
+VERIFIED  a(10) = 22795
+PASS  first witness  n=11  terms=44480  max=60593  sum=11  LCM digits=2069  0.707 s
+PASS  alternate witness  n=11  terms=44422  max=60593  sum=11  LCM digits=2069  0.622 s
+PASS  a(11) > 60592   splits=4134 bounds=22072 fixed=3022439 cuts=4131 leaves=4 residuals=4 sums=11098
+check time 26.869 s
+VERIFIED  a(11) = 60593
+Total wall time including builds 35.779 s

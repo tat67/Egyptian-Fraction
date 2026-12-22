@@ -1,6 +1,9 @@
 """verify_bounds.py -- independent exact verification of the bounds for n = 9, 10, 11 obtained with
 a101877_v2 on this branch (OEIS A101877).
 
+This script preserves the earlier v2 checks. Run python3 exact/run.py to check
+the subsequent exact results a(10) = 22795 and a(11) = 60593.
+
 Uses only Python integers, fractions.Fraction and verify_cert.py (integer numpy); no floating point
 and no code shared with the C++ solvers.  It checks:
 

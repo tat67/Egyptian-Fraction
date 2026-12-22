@@ -1,0 +1,12 @@
+GCC 14.2.0, Intel Xeon Platinum 8573C
+Replayed both raw AE2 streams after confirming byte equality with the unpacked archives.
+Equivalent commands from a101877/
+
+g++ -std=c++17 -O3 -march=native -Wall -Wextra -fsanitize=signed-integer-overflow,shift,bounds,integer-divide-by-zero -fno-sanitize-recover=all exact/check.cpp -o /tmp/check-sanitize
+xz -dc exact/proofs/a10-22794.ae2.xz | /tmp/check-sanitize 10
+xz -dc exact/proofs/a11-60592.ae2.xz | /tmp/check-sanitize 11
+
+PASS  a(10) > 22794   splits=4280 bounds=14864 fixed=662530 cuts=3324 leaves=957 residuals=941 sums=24000
+check time 6.612 s
+PASS  a(11) > 60592   splits=4134 bounds=22072 fixed=3022439 cuts=4131 leaves=4 residuals=4 sums=11098
+check time 59.525 s

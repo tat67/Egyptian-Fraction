@@ -1,5 +1,7 @@
 # RESULT — OEIS A101877, a(10) and a(11)
 
+> **2026-12-22 update.** The [later computation](a101877/README.md) proves **a(10) = 22795** and **a(11) = 60593**. See the [proofs, witnesses and replay instructions](a101877/exact/README.md). The report below records the 2026-12-04 job.
+
 a(n) = least N such that some subset of {1, …, N} has reciprocal sum exactly n.
 Job of 2026-12-04 (start 03:04:16Z); details of every decision in `NOTES.md`, measurements in
 `benchmarks.md`, accounting in `runs/usage.md`.
