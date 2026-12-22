@@ -14,10 +14,10 @@ design notes and the working log: [`NOTES.md`](NOTES.md); benchmarks: [`runs/ben
 
 | | |
 |---|---|
-| **Upper bound** | **43.** Explicit 43-element sets are in [`solutions_min.txt`](solutions_min.txt) (40,052 sets; the first twelve found are in `solutions43.txt`); each is verified exactly by three independent programs. |
+| **Upper bound** | **43.** Explicit 43-element sets are in [`solutions_min.txt`](solutions_min.txt) (42,148 sets; the first twelve found are in `solutions43.txt`); each is verified exactly by three independent programs. |
 | **Lower bound** | **43.** No set with at most 42 elements exists: `K ≤ 37` by a value bound, `K = 38..42` by exhaustive searches over all shapes (table in `RESULT.md`). The lower bound 42 of the problem statement is re-proved, not assumed. |
 | **Hence** | **the minimum is 43.** |
-| All 43-element solutions | Proved: a 43-element solution has 2, 3, 4 or 5 elements `> 1140` (none with `≤ 1`, none with `≥ 6`). The complete list for these four shapes is **open** (`RESULT.md` §5); `solutions_min.txt` lists the 40,052 solutions known (17 found here, 40,046 from an external list, 11 in both); the true number is at least that and unknown, and the list should not be expected to be complete. |
+| All 43-element solutions | Proved: a 43-element solution has 2, 3, 4 or 5 elements `> 1140` (none with `≤ 1`, none with `≥ 6`). The complete list for these four shapes is **open** (`RESULT.md` §5); `solutions_min.txt` lists the 42,148 solutions known (40,046 from an external list; 17 + 2,096 found here, 11 of the 17 also in the external list); the true number is at least that and unknown, and the list should not be expected to be complete. |
 
 One of the sets:
 
@@ -162,6 +162,7 @@ listed inside the search (M-first) or enumerated completely at the root (`--root
 | `run_chunk.sh`, `tests/` | checkpointed chunk runner; gate suite (`tests/run_gates.sh`: brute force, 48-term list, planted solutions, mutation tests) |
 | `verify_antichain.py`, `verify_antichain.cpp`, `verify_crt.cpp` | independent exact verifiers (gate: `tests/verifier_gate.py`); `tests/classify_solutions.py` tabulates the shapes of the listed solutions |
 | `plain_search.cpp`, `run_plain.sh` | constructive search (found the 43-element sets) and its checkpointed slice runner; `tests/mitm_gate.sh` is the gate of its exact fixer solver, `tests/sol_to_sets.py` builds `runs/solutions_plain_search.txt` (17 sets) from the run outputs |
+| `more_search.py`, `mitm2.cpp`, `reseed.py`, `reseed_loop.sh`, `parts_gen.py`, `parts_neighbors.py` | search for more 43-element solutions (NOTES §11): structured completion of one small part with an exact C++ two-term step (`libmitm2.so`); siblings of known solutions; generators of new small parts. Gate `tests/more_search_gate.sh`; the 2,096 new sets are in `runs/solutions_more_search.txt` |
 | `complete_search.cpp` | exhaustive search over `M ∪ R` shapes with arbitrary `R`, optional non-semiprime set `X` (`XFILE`) |
 | `xsets.py` | enumeration of the admissible non-semiprime sets `X` |
 | `resolve_two.py` | exact big-integer solver for two-term boundary cases |

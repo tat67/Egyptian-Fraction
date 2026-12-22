@@ -325,7 +325,7 @@ Value bounds for K = 43 (`UBTABLE=1 ./padic_search 1140 43 0`, `runs/ubtable.log
 | 1 | 0.03056 | 0.03144 | searched (below) |
 | 2 | 0.02352 | 0.02527 | not decided by the value bound |
 | 3 | 0.01643 | 0.01906 | not decided by the value bound |
-| 4 | 0.00896 | 0.01247 | not decided by the value bound (39,456 of the 40,052 known sets have this shape; section 10) |
+| 4 | 0.00896 | 0.01247 | not decided by the value bound (41,529 of the 42,148 known sets have this shape; sections 10, 11) |
 | 5 | 0.00144 | 0.00583 | not decided by the value bound |
 | >= 6 | <= -0.00631 | <= -0.00105 | **impossible** (`ub_37 + 6/1141 < 1`, and `ub_m + (43-m)/1141` decreases further for `m < 37`) |
 
@@ -525,7 +525,8 @@ Nothing about that search is known or assumed here; the list is used only as a l
 *Verification.* All 40,046 lines are valid and pairwise different (`verify_antichain.py`, `verify_antichain.cpp`,
 `verify_crt.cpp`). `solutions_min.txt` is the union with the 17 sets of section 9: 11 are common, 6 are only in ours
 (`runs/solutions_not_in_external.txt`), total **40,052**. The external file is recovered byte for byte by
-`grep -vxFf runs/solutions_not_in_external.txt solutions_min.txt`.
+`grep -vxFf runs/solutions_not_in_external.txt solutions_min.txt` (this still holds after section 11: that file now
+also contains the 2,096 sets found there, 2,102 sets in all).
 
 *The old C++ verifier was not adequate.* Elements of the external list have up to 51 digits. `verify_antichain.cpp` (128-bit
 at that time) rejected 18,705 of the 40,046 valid lines: 18,624 with "lcm does not fit in 120 bits", and 81 with "one element
@@ -541,15 +542,16 @@ all three verifiers accept exactly the valid lines (log in `runs/gates.log`).
 `N = 0`. This is a proof, not a probabilistic test.
 
 *Cross-checks of our own statements* (`tests/classify_solutions.py`, output `runs/solutions_min_shapes.log`). The list is
-independent evidence, because one counterexample in it would refute a proved or exhausted statement:
+independent evidence, because one counterexample in it would refute a proved or exhausted statement (numbers updated for
+the 42,148 sets after section 11; the checks were also passed by the 40,052 sets of this section):
 
 | statement | sets of the merged list | agrees |
 |---|---|---|
-| a 43-element solution has 2..5 elements > 1140 (section 7) | 2 / 202 / 39,456 / 392 sets with 2 / 3 / 4 / 5 | yes |
-| no element is a prime power (L1) | 99,749 different elements | yes |
+| a 43-element solution has 2..5 elements > 1140 (section 7) | 2 / 202 / 41,529 / 415 sets with 2 / 3 / 4 / 5 | yes |
+| no element is a prime power (L1) | 104,189 different elements (99,749 in the 40,052 sets) | yes |
 | `F(101,3000,4)`, `F(61,285,4)`, `F(101,228,5)` contain only the 17 known sets (9.4) | 17 sets in these families, all known | yes |
 
-*What the list shows.*
+*What the list shows* (the 40,052 sets of this section; section 11 adds 2,096).
 
 * All four open shapes J = 2, 3, 4, 5 do occur, so none of them can be excluded by a better bound.
 * The families of section 9 miss almost everything: in 39,990 sets a large element does not divide the denominator `D` of
@@ -559,3 +561,80 @@ independent evidence, because one counterexample in it would refute a proved or 
   fraction as a sum of few unit fractions, so a long list says little about how many small parts have solutions.
 * The list is not complete (it lacks 6 sets of section 9), and the merged list is not claimed to be. The number of
   43-element solutions is at least 40,052; the exact number is unknown.
+
+## 11. Search for more 43-element solutions (2026-12-22): new small parts, siblings of known sets
+
+*Goal.* More explicit 43-element solutions; the complete list stays open (section 8). Everything here is a *search*: the
+programs may miss solutions, and every set they print was checked afterwards by the three verifiers of section 10 before
+it entered `solutions_min.txt`. Result: **2,096 new sets** (2,073 with `J = 4`, 23 with `J = 5`; list
+`runs/solutions_more_search.txt`), total **42,148**, all valid by `verify_antichain.py`, `verify_antichain.cpp` and
+`verify_crt.cpp`; the cross-checks of section 10 (shapes, prime powers, exhausted families) hold for all of them.
+
+Notation: `T = S u {n_1..n_J}`, `S` = the elements `<= 1140` (the *small part*), `rho = 1 - sum_S 1/s = a/b` in lowest
+terms, `sum 1/n_i = rho`.
+
+### 11.1 `more_search.py` + `mitm2.cpp`: one small part, structured prefix + exact two-term step
+
+* *Prefix elements* (all but the last two): `n = d*q`, `d` a divisor of the current denominator `b` whose primes are
+  independent in the graph of `S` (edge `p - q` iff `pq` in `S`), `q = q0 + t`, `q0 = floor(b/(d a)) + 1`, `t < TMAX`
+  (`t < TLAST` for the last prefix element). The remainder `a/b - 1/n` is reduced *before* it is compared with the bounds
+  `EMID` (middle elements) and `EMAX` (last prefix element). Coincidental cancellation is frequent: comparing the
+  unreduced numerator lost more than half of the solutions (79 known parts: 5,987 sets before the change, 12,586 after).
+* *Two-term step* `e/M = 1/x + 1/y`: `x = (M+u)/e`, `y = (M+v)/e`, `uv = M^2`, `u < M`, `u = -M (mod e)`. Every prime of
+  `u` divides `x`, every prime of `v` divides `y`, so both prime sets must be independent. `mitm2.cpp` (`libmitm2.so`,
+  called through ctypes) splits the primes of `M` into two halves, enumerates the exponent vectors of each half with the
+  independence pruning, joins on the residue mod `e`, decides `u < M` exactly (512-bit products) and screens `s | x`,
+  `s | y` for every `s` in `S` exactly via residues mod `s e`. Range: at most 63 primes, `M < 2^255`, `e max(S) < 2^62`;
+  outside it the pure-Python solver is used. Each survivor is re-checked in Python (`uv = M^2`, divisibility) and the
+  whole 43-set for the antichain property before it is printed. No floating point.
+* Gate `tests/more_search_gate.sh` (log in `runs/gates.log`): on the most frequent part (`EMAX = 30000`, `TMAX = 2`) the C++
+  and the Python two-term solvers print the same 9,585 sets, all valid by the three verifiers; `reseed.py` depth 0
+  reproduces all of them from the sets themselves.
+* Batch mode (`--batch w/W`) runs a list of parts with a time limit per part and records each finished part in
+  `OUT.w<w>.done` (resumable).
+
+### 11.2 New small parts
+
+* `parts_gen.py`: the 23 smallest squarefree semiprimes plus semiprimes from `(82, 1140]`, `0 < rho <= EPS`, optionally
+  with the primes 2, 3, 5, 7 cancelled from the denominator (floating point only to prune the enumeration; every part is
+  checked exactly). `parts_neighbors.py`: one element of a known part swapped, dropped or added, `rho <= 1/1200` and
+  numerator of `rho` at most `AMAX` (exact).
+* Productive parts are rare. Of 1,994 parts with `J = 4` (`rho <= 10^-4`, 2, 3, 5, 7 cancelled) 9 have solutions (24
+  sets, 31 after reseeding); 5,999 parts with `J = 3`, 1,231 neighbour parts and 19,521 parts with `J = 2`
+  (`rho <= 10^-7`) gave none. Reason (measured): what makes the known parts rich is not a small `rho` but a denominator
+  with many primes *and* a first element after which the remainder again has a smooth denominator (the richest prefix,
+  `n_1 = 117323189` on the most frequent part, carries 20,404 sets; its remainder numerator is 30,226,095 with 14 primes
+  in the denominator). The known parts were found from solutions, so they are a biased sample; random parts near them are
+  mostly empty.
+
+### 11.3 `reseed.py`, `reseed_loop.sh`: siblings of known solutions
+
+For a known `T`, keep `J - 2 - depth` of its large elements as a fixed prefix `P` and solve the rest completely:
+depth 0 = all two-term solutions of `rho - sum_P 1/p` (C++ range only), depth 1 = one structured element and then the
+two-term step, depth 2 = two structured elements. Seeds `(S, P)` are deduplicated; `reseed_loop.sh` iterates (the new
+sets of one generation are the seeds of the next) until a generation finds nothing new. Logs `runs/more/reseed_loop1.log`,
+`runs/more/reseed_loop2.log`.
+
+### 11.4 Runs and yield (each new set counted once, at the first step that found it)
+
+| step | new sets |
+|---|---|
+| `more_search` on the 79 known parts (`EMAX 1e5`, `TMAX 2`, `EMID 1e12`, at most 60 s per part) | 392 |
+| `more_search` on 1,994 generated parts with `J = 4` (11.2) | 24 |
+| `more_search` with deeper parameters on two known parts (`EMAX 1e6` or `TMAX 8` or `TLAST 4`) | 96 |
+| `reseed.py` depth 0 on all sets (222,439 seeds, 93 s on 4 cores) | 1,299 |
+| `reseed.py` depth 1 tests on a 2,000-set sample (`EMAX 1e5`/`1e6`, `TLAST 1`/`3`/`10`) | 43 |
+| `reseed_loop.sh` depth 0 + 1 (`EMAX 1e6`) on the whole pool, generations 1-3 (its log: 188, 6, 0 new against its pool; 2 of these are credited to the sample row, whose `TLAST 10` test ran later) | 192 |
+| `J = 5`: depth 2 on the 404 `J = 5` sets; one `J = 5` part on 4 workers | 8 |
+| richest prefix: depth 1 with `EMAX` up to `1e11` and `TLAST` up to 100 (1,600 thread-s) | 30 |
+| depth 1 with `TLAST 10` on the whole pool (stopped after 30 min on 4 cores) and 2 generations after it | 12 |
+| **total** | **2,096** |
+
+The yield fell steeply: after the first depth-0 pass, every further hour of 4-core time gave tens of sets, not
+thousands. This says only that the neighbourhood of the known sets is nearly exhausted *for these methods* (structured
+prefix elements, exact two-term step); it says nothing about how many 43-element solutions exist elsewhere. CPU time of
+all runs of this section: about 6.5 thread-hours.
+
+*Decisions.* (1) The external sets were used as seeds; the new sets are counted as found here because no external list
+contains them, but they are siblings of external sets in most cases (2,065 of the 2,096 lie on one of the 79 small parts
+of section 10). (2) Runs were stopped when their yield fell to a few sets per 10 minutes of 4-core time.

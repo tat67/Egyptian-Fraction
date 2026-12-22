@@ -9,7 +9,7 @@ Benchmarks: [`runs/benchmarks.md`](runs/benchmarks.md). Logs and checkpoints: [`
 |---|---|
 | **Minimum size** | **43** (proved: no solution with at most 42 elements; explicit 43-element solutions) |
 | Lower bound 42 of the problem statement | **not assumed**: re-proved (no solution with `K ≤ 41`, §3) |
-| 43-element solutions known | **40,052** (at least this many exist), all in [`solutions_min.txt`](solutions_min.txt), each verified by three exact programs; 17 from `plain_search`, 40,046 from an external list, 11 in both (§5) |
+| 43-element solutions known | **42,148** (at least this many exist), all in [`solutions_min.txt`](solutions_min.txt), each verified by three exact programs; 17 from `plain_search`, 40,046 from an external list (11 in both), 2,096 new from `more_search.py` / `reseed.py` (§5) |
 | **Exact number of 43-element solutions** | **not determined** — see §5. Proved: every 43-element solution has exactly 2, 3, 4 or 5 elements `> 1140`; there is none with at most one, and none with six or more. |
 
 One minimal solution:
@@ -51,7 +51,7 @@ of the `k = K − J` elements `≤ L` ("main set"). Lemmas (proofs in NOTES §1,
 | 43 | ≥ 6 | value bound (`ub_37 + 6/1141 < 1`) | `runs/ubtable.log` |
 | 43 | 0 | exhaustive search (engine): 1,612 nodes; `--noloss`: 86,988 nodes | `runs/k43_J0*.log` |
 | 43 | 1 | exhaustive search (engine, root-list mode): 286,844 candidates `n`, 1,742,124 nodes, 0 solutions | `runs/k43_J1_rootlist.log` |
-| 43 | 2, 3, 4, 5 | **open as far as completeness is concerned**; 40,052 solutions known: 2 with `J = 2`, 202 with `J = 3`, 39,456 with `J = 4`, 392 with `J = 5` | `solutions_min.txt` |
+| 43 | 2, 3, 4, 5 | **open as far as completeness is concerned**; 42,148 solutions known: 2 with `J = 2`, 202 with `J = 3`, 41,529 with `J = 4`, 415 with `J = 5` | `solutions_min.txt` |
 
 Hence no solution has `K ≤ 42` elements, and 43 is attained: **the minimum is 43.**
 
@@ -122,16 +122,22 @@ new engine fast is specific to a single large element (NOTES §8 gives the estim
 hard blocker of the job.
 
 `solutions_min.txt` therefore contains **all 43-element solutions known**, one per line, elements ascending, lines
-sorted lexicographically (as integer sequences): **40,052** sets. They come from two sources:
+sorted lexicographically (as integer sequences): **42,148** sets. They come from three sources:
 
 * 17 sets from the constructive search `plain_search` of this repository (`runs/solutions_plain_search.txt`);
 * 40,046 sets from an external list supplied by the repository owner on 2026-12-22 (not produced by the programs here;
-  the search method is not documented here). 11 of the 17 sets above are in it, 6 are not
-  (`runs/solutions_not_in_external.txt`). NOTES §10 has the checks and the provenance.
+  the search method is not documented here). 11 of the 17 sets above are in it, 6 are not. NOTES §10 has the checks
+  and the provenance;
+* 2,096 new sets from the searches `more_search.py` (structured completion of a fixed small part, exact C++
+  two-term step) and `reseed.py` (all siblings of a known set: its last one or two large elements re-solved completely),
+  NOTES §11; list in `runs/solutions_more_search.txt`.
+
+`runs/solutions_not_in_external.txt` holds the 2,102 sets that are not in the external list; removing them from
+`solutions_min.txt` gives back the external file byte for byte.
 
 | elements `> 1140` | 0, 1 | 2 | 3 | 4 | 5 | ≥ 6 |
 |---|---|---|---|---|---|---|
-| known sets | 0 (proved: none exist) | 2 | 202 | 39,456 | 392 | 0 (proved: none exist) |
+| known sets | 0 (proved: none exist) | 2 | 202 | 41,529 | 415 | 0 (proved: none exist) |
 
 The external list is an independent test of the results above, and it agrees with them: no set has a shape that was proved
 impossible, no element is a prime power, and every set of it that lies in one of the exhausted families below was already
@@ -150,11 +156,13 @@ at least three prime factors that divide the denominator `D` of the residue `ρ 
 533,181 + 33,855 cores for `B = 101`; the 12 cores on which the standard fixer solver hit its work cap were re-solved
 with a new exact meet-in-the-middle solver (NOTES §9.2; gate `tests/mitm_gate.sh`), so no core is left unexhausted.
 
-**The list should not be expected to be complete.** These families are only a tiny part of the solutions: in 39,990 of the
-40,052 sets some large element does not divide `D`, i.e. the large elements share prime powers that cancel in their sum,
-which `plain_search` does not cover. The external list is itself not complete (it lacks 6 of the 17), and it is very
-unevenly spread: 38,029 of its sets have the same 39 elements `≤ 1140`, and only 79 different sets of small elements
-occur in the whole merged list. The true number of 43-element solutions is therefore **at least 40,052 and unknown**.
+**The list should not be expected to be complete.** These families are only a tiny part of the solutions: in 42,084 of the
+42,148 sets some large element does not divide `D`, i.e. the large elements share prime powers that cancel in their sum,
+which `plain_search` does not cover. The external list is itself not complete (it lacks the 6 sets and the 2,096 sets
+above), and the list is very unevenly spread: 39,979 sets have the same 39 elements `≤ 1140`, and only 88 different sets
+of small elements occur (9 of them are new, with 31 sets). The new searches found fewer and fewer sets the longer they ran
+(NOTES §11.4), which says only that the neighbourhood of the known sets is nearly exhausted *for these methods*, not that
+few solutions remain. The true number of 43-element solutions is therefore **at least 42,148 and unknown**.
 
 ## 6. What is still assumed / not independently re-proved
 
@@ -178,6 +186,7 @@ Nothing else is assumed; in particular neither the lower bound 42 nor the semipr
 | K = 43, J = 0 | 1 s |
 | K = 43, J = 1 (root list, 11 chunks) | 5,427 s×4 = 6.0 thread-h |
 | constructive searches (`plain_search`) | 20,673 s×4 = 23.0 thread-h for the runs of NOTES §9.3, plus ≈ 3 thread-h (locating/re-solving capped cores, solver gates) |
+| search for more 43-element solutions (`more_search.py`, `reseed.py`, NOTES §11), 2026-12-22 | ≈ 6.5 thread-h |
 | abandoned/auxiliary runs (K = 43 M-first attempt, cross-check `k42_J1_noprune`, root list v1) | ≈ 2.5 thread-h |
 | gates, mutation tests, benchmarks during development | several thread-hours (not all logged) |
 
@@ -194,6 +203,7 @@ All logged runs together: about 45 thread-hours.
     g++ -O2 -pthread -o ac complete_search.cpp
     g++ -O2 -o verify_antichain verify_antichain.cpp
     g++ -O2 -o verify_crt verify_crt.cpp
+    g++ -O2 -shared -fPIC -o libmitm2.so mitm2.cpp      # two-term solver used by more_search.py / reseed.py
 
     # verification of every listed solution (all three must print ALL OK)
     python3 verify_antichain.py solutions_min.txt 43 -q
@@ -228,3 +238,8 @@ All logged runs together: about 45 thread-hours.
     HYBRID=20000000 ./run_plain.sh ps97_J5 4 97 43 5 228 ; NEWP=97 HYBRID=20000000 ./run_plain.sh ps101_J5_new 1 101 43 5 228   # none
     tests/mitm_gate.sh ; ALT="HYBRID=2000" tests/mitm_gate.sh            # gates of the exact fixer solver
     python3 tests/sol_to_sets.py --size 43 solutions43.txt runs/ps*.sol  # = runs/solutions_plain_search.txt (17 sets)
+
+    # search for more solutions (NOTES §11; search only, outputs verified with the three verifiers above)
+    tests/more_search_gate.sh                                            # C++ = Python two-term solver; outputs valid
+    python3 more_search.py PARTS --batch w/4 --out runs/more/NAME --emax 100000 --tmax 2 --emid 1000000000000   # w = 0..3
+    ./reseed_loop.sh DIR 30 1000000          # DIR/pool.sorted = DIR/front.txt = the sets to reseed (LC_ALL=C sorted)

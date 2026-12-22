@@ -1,0 +1,28 @@
+gen 1: 188 new, pool 42083, 1170 s, 2026-12-22T10:51:29Z
+gen 2: 6 new, pool 42089, 11 s, 2026-12-22T10:51:40Z
+gen 3: 0 new, pool 42089, 0 s, 2026-12-22T10:51:40Z
+done: gen 3, frontier 0
+worker 3/4 depth 0: 229812 seeds total, {'seeds': 45783, 'skipped': 11670, 'timeouts': 0, 'sols': 34709}
+worker 1/4 depth 0: 229812 seeds total, {'seeds': 45871, 'skipped': 11582, 'timeouts': 0, 'sols': 34683}
+worker 0/4 depth 0: 229812 seeds total, {'seeds': 45865, 'skipped': 11588, 'timeouts': 0, 'sols': 34974}
+worker 2/4 depth 0: 229812 seeds total, {'seeds': 45756, 'skipped': 11697, 'timeouts': 0, 'sols': 34631}
+worker 2/4 depth 1: 105302 seeds total, {'seeds': 26319, 'skipped': 6, 'timeouts': 0, 'sols': 9771}
+worker 3/4 depth 1: 105302 seeds total, {'seeds': 26318, 'skipped': 7, 'timeouts': 0, 'sols': 10761}
+worker 1/4 depth 1: 105302 seeds total, {'seeds': 26317, 'skipped': 9, 'timeouts': 0, 'sols': 15932}
+worker 0/4 depth 1: 105302 seeds total, {'seeds': 26323, 'skipped': 3, 'timeouts': 0, 'sols': 12444}
+worker 0/4 depth 0: 1105 seeds total, {'seeds': 268, 'skipped': 9, 'timeouts': 0, 'sols': 191}
+worker 2/4 depth 0: 1105 seeds total, {'seeds': 266, 'skipped': 10, 'timeouts': 0, 'sols': 187}
+worker 3/4 depth 0: 1105 seeds total, {'seeds': 268, 'skipped': 8, 'timeouts': 0, 'sols': 188}
+worker 1/4 depth 0: 1105 seeds total, {'seeds': 268, 'skipped': 8, 'timeouts': 0, 'sols': 187}
+worker 0/4 depth 1: 657 seeds total, {'seeds': 165, 'skipped': 0, 'timeouts': 0, 'sols': 403}
+worker 1/4 depth 1: 657 seeds total, {'seeds': 164, 'skipped': 0, 'timeouts': 0, 'sols': 1242}
+worker 3/4 depth 1: 657 seeds total, {'seeds': 164, 'skipped': 0, 'timeouts': 0, 'sols': 2917}
+worker 2/4 depth 1: 657 seeds total, {'seeds': 164, 'skipped': 0, 'timeouts': 0, 'sols': 5215}
+worker 3/4 depth 0: 34 seeds total, {'seeds': 8, 'skipped': 0, 'timeouts': 0, 'sols': 7}
+worker 0/4 depth 0: 34 seeds total, {'seeds': 8, 'skipped': 1, 'timeouts': 0, 'sols': 6}
+worker 2/4 depth 0: 34 seeds total, {'seeds': 7, 'skipped': 1, 'timeouts': 0, 'sols': 6}
+worker 1/4 depth 0: 34 seeds total, {'seeds': 8, 'skipped': 1, 'timeouts': 0, 'sols': 7}
+worker 1/4 depth 1: 20 seeds total, {'seeds': 5, 'skipped': 0, 'timeouts': 0, 'sols': 1}
+worker 0/4 depth 1: 20 seeds total, {'seeds': 5, 'skipped': 0, 'timeouts': 0, 'sols': 3}
+worker 3/4 depth 1: 20 seeds total, {'seeds': 5, 'skipped': 0, 'timeouts': 0, 'sols': 7}
+worker 2/4 depth 1: 20 seeds total, {'seeds': 5, 'skipped': 0, 'timeouts': 0, 'sols': 30}

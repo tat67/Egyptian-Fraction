@@ -1,12 +1,12 @@
-sets: 40052 (distinct: 40052); of these in runs/solutions_plain_search.txt: 17
-number of elements > 1140: 2: 2 sets, 3: 202 sets, 4: 39456 sets, 5: 392 sets
-largest element: 51 digits; sets with an element >= 2^64: 28259, >= 2^128: 333
+sets: 42148 (distinct: 42148); of these in runs/solutions_plain_search.txt: 17
+number of elements > 1140: 2: 2 sets, 3: 202 sets, 4: 41529 sets, 5: 415 sets
+largest element: 51 digits; sets with an element >= 2^64: 29367, >= 2^128: 333
 sets with an element <= 1140 that is not a product of two distinct primes: 3
- 39990  some prime power of the large elements cancels in their sum (large element not dividing D)
-    62  every large element divides the denominator D of 1 - sum(small part)
-distinct small parts (elements <= 1140): 79; sets per part, largest first: [38029, 380, 248, 247, 222, 178, 173, 152] ...
-the most frequent small part (38029 sets, 39 elements), 1 - sum = 1717626718/201517442948998187:
+ 42084  some prime power of the large elements cancels in their sum (large element not dividing D)
+    64  every large element divides the denominator D of 1 - sum(small part)
+distinct small parts (elements <= 1140): 88; sets per part, largest first: [39979, 401, 252, 248, 231, 188, 186, 158] ...
+the most frequent small part (39979 sets, 39 elements), 1 - sum = 1717626718/201517442948998187:
   6 10 14 15 21 22 26 33 34 35 38 39 46 51 55 57 58 62 65 69 74 77 82 85 86 87 91 93 94 95 106 111 115 119 122 133 145 155 489
 A. 2..5 elements > 1140 in every set: True
-B. no prime powers among the 99749 distinct elements: True
+B. no prime powers among the 104189 distinct elements: True
 C. sets inside the exhausted families: 17, all in the plain_search list: True
