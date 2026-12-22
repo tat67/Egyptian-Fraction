@@ -1,4 +1,4 @@
-# OEIS A101877 · Least possible largest denominator
+# OEIS A101877: the least largest denominator of a sum of distinct unit fractions equal to n
 
 **a(10) = 22795 and a(11) = 60593.** The computer-assisted proofs below pair an explicit set at each maximum with an independently checked exclusion of every smaller maximum.
 
