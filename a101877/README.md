@@ -2,6 +2,8 @@
 
 **a(10) = 22795 and a(11) = 60593.** The computer-assisted proofs below pair an explicit set at each maximum with an independently checked exclusion of every smaller maximum.
 
+**Model attribution.** According to the project maintainer, **Claude** was used for the computations through **a(9)**, and **GPT-6.3** was used to determine the exact values of **a(10)** and **a(11)**.
+
 [OEIS A101877](https://oeis.org/A101877) asks for the least integer $k$ for which a set $S$ of distinct positive integers satisfies
 
 $$
