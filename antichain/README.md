@@ -14,10 +14,10 @@ design notes and the working log: [`NOTES.md`](NOTES.md); benchmarks: [`runs/ben
 
 | | |
 |---|---|
-| **Upper bound** | **43.** Explicit 43-element sets are in [`solutions_min.txt`](solutions_min.txt) (17 sets; twelve of them also in `solutions43.txt`); each is verified exactly by two independent programs. |
+| **Upper bound** | **43.** Explicit 43-element sets are in [`solutions_min.txt`](solutions_min.txt) (40,052 sets; the first twelve found are in `solutions43.txt`); each is verified exactly by three independent programs. |
 | **Lower bound** | **43.** No set with at most 42 elements exists: `K ≤ 37` by a value bound, `K = 38..42` by exhaustive searches over all shapes (table in `RESULT.md`). The lower bound 42 of the problem statement is re-proved, not assumed. |
 | **Hence** | **the minimum is 43.** |
-| All 43-element solutions | Proved: a 43-element solution has 2, 3, 4 or 5 elements `> 1140` (none with `≤ 1`, none with `≥ 6`). The complete list for these four shapes is **open** (`RESULT.md` §5); `solutions_min.txt` lists the 17 solutions known; the true number is at least 17 and unknown, and the list should not be expected to be complete. |
+| All 43-element solutions | Proved: a 43-element solution has 2, 3, 4 or 5 elements `> 1140` (none with `≤ 1`, none with `≥ 6`). The complete list for these four shapes is **open** (`RESULT.md` §5); `solutions_min.txt` lists the 40,052 solutions known (17 found here, 40,046 from an external list, 11 in both); the true number is at least that and unknown, and the list should not be expected to be complete. |
 
 One of the sets:
 
@@ -28,12 +28,13 @@ One of the sets:
 with `578495 = 5·37·53·59`, `869159 = 17·29·41·43`, `47071321 = 11·29·41·59·61`, `180891067 = 7·17·23·29·43·53`; the first 39 elements
 are squarefree semiprimes, the last four are products of several primes that repair the `p`-adic defects of the first 39.
 
-Verification (exact arithmetic, two independent programs):
+Verification (exact arithmetic, three independent programs):
 
-    python3 verify_antichain.py solutions43.txt                    # Python fractions
-    g++ -O2 -o verify_antichain verify_antichain.cpp && ./verify_antichain solutions43.txt   # 128-bit integers, no floating point
+    python3 verify_antichain.py solutions_min.txt 43 -q            # Python fractions
+    g++ -O2 -o verify_antichain verify_antichain.cpp && ./verify_antichain solutions_min.txt 43 -q   # lcm, integers of any size
+    g++ -O2 -o verify_crt verify_crt.cpp && ./verify_crt solutions_min.txt 43                        # modulo many 61-bit primes
 
-Both check, for every listed set: the elements are distinct and `≥ 2`, no element divides another, and the
+All check, for every listed set (no floating point; controls: `tests/verifier_gate.py`): the elements are distinct and `≥ 2`, no element divides another, and the
 reciprocal sum equals `1` exactly.
 
 ## How the 43-element sets were found (`plain_search.cpp`)
@@ -141,7 +142,7 @@ listed inside the search (M-first) or enumerated completely at the root (`--root
 | 38..41 | `J ≤ 1`: `padic_search`; `J ≥ 2`: value bound or `complete_search` (`runs/run40_*`, `runs/run41_*`) | no solution |
 | 42 | `J ≥ 5`: value bound; `J = 2, 3, 4`: `complete_search` (table above); `J = 0, 1`: `padic_search` | **no solution** |
 | 43 | `J ≥ 6`: value bound; `J = 0, 1`: `padic_search` | no solution with these shapes |
-| 43 | `J = 2, 3, 4, 5` | solutions exist (`J = 4`); complete enumeration open |
+| 43 | `J = 2, 3, 4, 5` | solutions exist for each of the four shapes; complete enumeration open |
 
 ## What is not covered
 
@@ -159,8 +160,8 @@ listed inside the search (M-first) or enumerated completely at the root (`--root
 | `solutions43.txt` | the first twelve 43-element antichains with reciprocal sum 1 (one per line) |
 | `padic_search.cpp` | exact prime-by-prime engine for shapes with at most one large element (`J ∈ {0, 1}`) |
 | `run_chunk.sh`, `tests/` | checkpointed chunk runner; gate suite (`tests/run_gates.sh`: brute force, 48-term list, planted solutions, mutation tests) |
-| `verify_antichain.py`, `verify_antichain.cpp` | independent exact verifiers |
-| `plain_search.cpp`, `run_plain.sh` | constructive search (found the 43-element sets) and its checkpointed slice runner; `tests/mitm_gate.sh` is the gate of its exact fixer solver, `tests/sol_to_sets.py` builds `solutions_min.txt` from the run outputs |
+| `verify_antichain.py`, `verify_antichain.cpp`, `verify_crt.cpp` | independent exact verifiers (gate: `tests/verifier_gate.py`); `tests/classify_solutions.py` tabulates the shapes of the listed solutions |
+| `plain_search.cpp`, `run_plain.sh` | constructive search (found the 43-element sets) and its checkpointed slice runner; `tests/mitm_gate.sh` is the gate of its exact fixer solver, `tests/sol_to_sets.py` builds `runs/solutions_plain_search.txt` (17 sets) from the run outputs |
 | `complete_search.cpp` | exhaustive search over `M ∪ R` shapes with arbitrary `R`, optional non-semiprime set `X` (`XFILE`) |
 | `xsets.py` | enumeration of the admissible non-semiprime sets `X` |
 | `resolve_two.py` | exact big-integer solver for two-term boundary cases |

@@ -3,3 +3,4 @@ ac
 padic_search
 plain_search
 verify_antichain
+verify_crt

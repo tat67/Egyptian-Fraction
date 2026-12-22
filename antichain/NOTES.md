@@ -325,7 +325,7 @@ Value bounds for K = 43 (`UBTABLE=1 ./padic_search 1140 43 0`, `runs/ubtable.log
 | 1 | 0.03056 | 0.03144 | searched (below) |
 | 2 | 0.02352 | 0.02527 | not decided by the value bound |
 | 3 | 0.01643 | 0.01906 | not decided by the value bound |
-| 4 | 0.00896 | 0.01247 | not decided by the value bound (all 17 known sets have this shape) |
+| 4 | 0.00896 | 0.01247 | not decided by the value bound (39,456 of the 40,052 known sets have this shape; section 10) |
 | 5 | 0.00144 | 0.00583 | not decided by the value bound |
 | >= 6 | <= -0.00631 | <= -0.00105 | **impossible** (`ub_37 + 6/1141 < 1`, and `ub_m + (43-m)/1141` decreases further for `m < 37`) |
 
@@ -394,8 +394,8 @@ be re-examined.
      strong element) looks feasible in principle, but it is a new engine with new completeness proofs and gates, and
      J = 3, 4, 5 would still be open.
 3. *Decision.* The complete enumeration is proved for the shapes with at most one large element (none exists) and for
-   J >= 6 (none exists). For J = 2..5 the list `solutions_min.txt` contains **all solutions known to me**, each verified
-   by both verifiers; it is **not** proved complete, and `RESULT.md` says so explicitly. The constructive search
+   J >= 6 (none exists). For J = 2..5 the list `solutions_min.txt` contains **all solutions known** (section 10), each verified
+   exactly; it is **not** proved complete, and `RESULT.md` says so explicitly. The constructive search
    (`plain_search.cpp`) was widened as far as the time allowed in order to make the list as long as possible; every run
    and its parameters are listed in section 9.
 
@@ -403,7 +403,8 @@ be re-examined.
 
 Nothing in this section is used for the minimum (43), and nothing here is a completeness statement about *all*
 43-element solutions (section 8). The constructive search is exhaustive only inside explicitly defined families; it was
-widened to make `solutions_min.txt` as long as the time allowed.
+widened to make the list of known solutions as long as the time allowed (`runs/solutions_plain_search.txt`; since 2026-12-22
+`solutions_min.txt` also contains an external list, section 10).
 
 ### 9.1 The family `F(B, W, J)` and why the search inside it is exhaustive
 
@@ -484,7 +485,7 @@ the capped cores, the exact re-solving and the gates of 9.2.
 
 * `F(101, 3000, 4)` contains **exactly 17** sets (16 with all primes <= 83, one with the prime 97), and `F(61, 285, 4)`
   exactly 12; `F(101, 228, 5)` is **empty**. Exhaustive inside these families (no capped core is left).
-* The 17 sets are the content of `solutions_min.txt`. All have shape 39 + 4 at L = 1140 (39 semiprimes <= 1140 and four
+* The 17 sets are the content of `runs/solutions_plain_search.txt`. All have shape 39 + 4 at L = 1140 (39 semiprimes <= 1140 and four
   squarefree elements > 1140 with at least 3 prime factors); their residues `rho` satisfy 4,704 <= 1/rho <= 5.4*10^7.
   Largest prime of the 5 new sets: 67, 71, 79, 83, 97.
 * **The list is not complete and should not be expected to be**: new solutions kept appearing when the prime bound was
@@ -514,3 +515,47 @@ the capped cores, the exact re-solving and the gates of 9.2.
   again (slices are recorded in `runs/NAME.slices` after completion; solutions are de-duplicated by `sort -u`).
 * *Binaries.* `ac`, `padic_search`, `plain_search`, `verify_antichain` were removed from version control (`.gitignore`);
   build commands are in the README / RESULT.md.
+
+## 10. External list of 43-element solutions (2026-12-22)
+
+*What.* The repository owner supplied a list of 40,046 sets of 43 integers (sha256 of the file
+`bb40787b1685e6db8563be8afb1f849486059b9e255ec51ae334712e457fd487`), found by a search that is not part of this repository.
+Nothing about that search is known or assumed here; the list is used only as a list of candidates, each checked exactly.
+
+*Verification.* All 40,046 lines are valid and pairwise different (`verify_antichain.py`, `verify_antichain.cpp`,
+`verify_crt.cpp`). `solutions_min.txt` is the union with the 17 sets of section 9: 11 are common, 6 are only in ours
+(`runs/solutions_not_in_external.txt`), total **40,052**. The external file is recovered byte for byte by
+`grep -vxFf runs/solutions_not_in_external.txt solutions_min.txt`.
+
+*The old C++ verifier was not adequate.* Elements of the external list have up to 51 digits. `verify_antichain.cpp` (128-bit
+at that time) rejected 18,705 of the 40,046 valid lines: 18,624 with "lcm does not fit in 120 bits", and 81 with "one element
+divides another", which was false: the parser wrapped modulo 2^128. The same defect could make it *accept* an invalid set
+(all 12 sets of `solutions43.txt` with 2^128 added to one element were accepted). The 17 sets it had certified for this repository
+have elements of at most 16 digits, so no earlier statement is affected. It was rewritten with arbitrary-size integers (`--selftest` checks the long
+division on extreme operands), `verify_crt.cpp` was added as a second method, and `tests/verifier_gate.py` plants 14 kinds of
+defects (among them +2^32, +2^64, +2^128, and sets with sum 1 that are not antichains) in small and very large solutions:
+all three verifiers accept exactly the valid lines (log in `runs/gates.log`).
+
+*Method of `verify_crt.cpp`.* With `P = prod t` and `N = sum P/t - P`: `sum 1/t = 1` iff `N = 0`; `|N| < K P`. `N` is computed modulo
+`m` distinct primes above 2^60 with `2^(60 m) > K P`; if all residues are 0 then `prod p_j` divides `N` and `|N| < prod p_j`, so
+`N = 0`. This is a proof, not a probabilistic test.
+
+*Cross-checks of our own statements* (`tests/classify_solutions.py`, output `runs/solutions_min_shapes.log`). The list is
+independent evidence, because one counterexample in it would refute a proved or exhausted statement:
+
+| statement | sets of the merged list | agrees |
+|---|---|---|
+| a 43-element solution has 2..5 elements > 1140 (section 7) | 2 / 202 / 39,456 / 392 sets with 2 / 3 / 4 / 5 | yes |
+| no element is a prime power (L1) | 99,749 different elements | yes |
+| `F(101,3000,4)`, `F(61,285,4)`, `F(101,228,5)` contain only the 17 known sets (9.4) | 17 sets in these families, all known | yes |
+
+*What the list shows.*
+
+* All four open shapes J = 2, 3, 4, 5 do occur, so none of them can be excluded by a better bound.
+* The families of section 9 miss almost everything: in 39,990 sets a large element does not divide the denominator `D` of
+  `1 - sum(small part)`, i.e. the large elements share prime powers that cancel in their sum. Only 62 sets are free of this.
+* The sets are concentrated: 79 different small parts (elements <= 1140) occur, and 38,029 sets have the same small part (39
+  elements, `1 - sum = 1717626718/201517442948998187`). For one small part, the solutions are the ways to write one
+  fraction as a sum of few unit fractions, so a long list says little about how many small parts have solutions.
+* The list is not complete (it lacks 6 sets of section 9), and the merged list is not claimed to be. The number of
+  43-element solutions is at least 40,052; the exact number is unknown.

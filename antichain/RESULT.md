@@ -9,7 +9,7 @@ Benchmarks: [`runs/benchmarks.md`](runs/benchmarks.md). Logs and checkpoints: [`
 |---|---|
 | **Minimum size** | **43** (proved: no solution with at most 42 elements; explicit 43-element solutions) |
 | Lower bound 42 of the problem statement | **not assumed**: re-proved (no solution with `K ≤ 41`, §3) |
-| 43-element solutions known | **17**, all in [`solutions_min.txt`](solutions_min.txt), each verified by both verifiers |
+| 43-element solutions known | **40,052** (at least this many exist), all in [`solutions_min.txt`](solutions_min.txt), each verified by three exact programs; 17 from `plain_search`, 40,046 from an external list, 11 in both (§5) |
 | **Exact number of 43-element solutions** | **not determined** — see §5. Proved: every 43-element solution has exactly 2, 3, 4 or 5 elements `> 1140`; there is none with at most one, and none with six or more. |
 
 One minimal solution:
@@ -51,7 +51,7 @@ of the `k = K − J` elements `≤ L` ("main set"). Lemmas (proofs in NOTES §1,
 | 43 | ≥ 6 | value bound (`ub_37 + 6/1141 < 1`) | `runs/ubtable.log` |
 | 43 | 0 | exhaustive search (engine): 1,612 nodes; `--noloss`: 86,988 nodes | `runs/k43_J0*.log` |
 | 43 | 1 | exhaustive search (engine, root-list mode): 286,844 candidates `n`, 1,742,124 nodes, 0 solutions | `runs/k43_J1_rootlist.log` |
-| 43 | 2, 3, 4, 5 | **open as far as completeness is concerned**; 17 solutions known (all of shape `J = 4`: 39 semiprimes ≤ 1140 and four elements > 1140) | `solutions_min.txt` |
+| 43 | 2, 3, 4, 5 | **open as far as completeness is concerned**; 40,052 solutions known: 2 with `J = 2`, 202 with `J = 3`, 39,456 with `J = 4`, 392 with `J = 5` | `solutions_min.txt` |
 
 Hence no solution has `K ≤ 42` elements, and 43 is attained: **the minimum is 43.**
 
@@ -86,7 +86,12 @@ congruences (states modulo `q^{E_q}`) plus a window argument (NOTES 2.3).
   exhaustive inside its families `F(B, W, J)` (§5), used to find solutions, not for the minimum. Its fixer step has two
   exact solvers: the classical bounded recursion (with a work cap; capped cores are reported) and a new
   meet-in-the-middle solver without cap (NOTES §9.2), gated against each other (`tests/mitm_gate.sh`).
-* **Verifiers**: `verify_antichain.py` (Python fractions) and `verify_antichain.cpp` (128-bit integers).
+* **Verifiers**: `verify_antichain.py` (Python fractions), `verify_antichain.cpp` (C++, lcm with arbitrary-size integers)
+  and `verify_crt.cpp` (C++, a different method: the integer `Σ P/t − P`, `P = Π t`, is shown to be 0 modulo enough
+  61-bit primes that their product exceeds its size). Control suite: `tests/verifier_gate.py` (15 kinds of cases, 7,823 lines).
+  *Correction (2026-12-22):* `verify_antichain.cpp` used 128-bit integers before, and its parser wrapped silently modulo
+  `2^128`; with an element `≥ 2^128` it could reject a valid set or accept an invalid one. No earlier result is affected
+  (the 17 sets it had certified have elements of at most 16 digits); it now has no size limit.
 
 Gates passed by the final engine binary (`runs/gates.log`, NOTES §3): exact agreement with plain brute force on small
 analogues in every mode (0 mismatches in all runs); the independent list of 48-term semiprime solutions
@@ -117,24 +122,39 @@ new engine fast is specific to a single large element (NOTES §8 gives the estim
 hard blocker of the job.
 
 `solutions_min.txt` therefore contains **all 43-element solutions known**, one per line, elements ascending, lines
-sorted lexicographically (as integer sequences): 17 sets. They come from the constructive search
-`plain_search` (NOTES §9), which is exhaustive inside explicitly defined families: *cores* of `43 − J` squarefree
+sorted lexicographically (as integer sequences): **40,052** sets. They come from two sources:
+
+* 17 sets from the constructive search `plain_search` of this repository (`runs/solutions_plain_search.txt`);
+* 40,046 sets from an external list supplied by the repository owner on 2026-12-22 (not produced by the programs here;
+  the search method is not documented here). 11 of the 17 sets above are in it, 6 are not
+  (`runs/solutions_not_in_external.txt`). NOTES §10 has the checks and the provenance.
+
+| elements `> 1140` | 0, 1 | 2 | 3 | 4 | 5 | ≥ 6 |
+|---|---|---|---|---|---|---|
+| known sets | 0 (proved: none exist) | 2 | 202 | 39,456 | 392 | 0 (proved: none exist) |
+
+The external list is an independent test of the results above, and it agrees with them: no set has a shape that was proved
+impossible, no element is a prime power, and every set of it that lies in one of the exhausted families below was already
+among the 17 (`tests/classify_solutions.py`).
+
+The search `plain_search` is exhaustive inside explicitly defined families: *cores* of `43 − J` squarefree
 semiprimes `p·q` with `p < q ≤ B` whose reciprocal sum lies in `[1 − 1/W, 1)`, completed by `J` squarefree *fixers* with
 at least three prime factors that divide the denominator `D` of the residue `ρ = 1 − Σ_core` (fixers `≤ 10^30`).
 
 | family | result (exhaustive inside the family) |
 |---|---|
 | `B = 61`, `J = 4`, full window `W = 285` | exactly the 12 sets known before (`solutions43.txt`) |
-| `B = 101`, `J = 4`, window `ρ ≤ 1/3000` | exactly **17** sets: the 12 and 5 new ones (largest prime 67, 71, 79, 83, 97) |
+| `B = 101`, `J = 4`, window `ρ ≤ 1/3000` | exactly 17 sets: the 12 and 5 new ones (largest prime 67, 71, 79, 83, 97) |
 | `B = 101`, `J = 5`, full window `W = 228` | none |
 
 533,181 + 33,855 cores for `B = 101`; the 12 cores on which the standard fixer solver hit its work cap were re-solved
 with a new exact meet-in-the-middle solver (NOTES §9.2; gate `tests/mitm_gate.sh`), so no core is left unexhausted.
 
-**This list should not be expected to be complete.** New solutions kept appearing when the prime bound was raised
-(61 → 97), the window `1/3000 < ρ ≤ 1/285` was searched only for `B = 61` (and 9/64 of `B = 83`), and solutions outside these families
-(non-squarefree elements, fixers that do not divide `D`, primes above 101, two or three large elements) were not
-searched constructively at all. The true number of 43-element solutions is therefore **at least 17 and unknown**.
+**The list should not be expected to be complete.** These families are only a tiny part of the solutions: in 39,990 of the
+40,052 sets some large element does not divide `D`, i.e. the large elements share prime powers that cancel in their sum,
+which `plain_search` does not cover. The external list is itself not complete (it lacks 6 of the 17), and it is very
+unevenly spread: 38,029 of its sets have the same 39 elements `≤ 1140`, and only 79 different sets of small elements
+occur in the whole merged list. The true number of 43-element solutions is therefore **at least 40,052 and unknown**.
 
 ## 6. What is still assumed / not independently re-proved
 
@@ -173,10 +193,14 @@ All logged runs together: about 45 thread-hours.
     g++ -O2 -pthread -o plain_search plain_search.cpp
     g++ -O2 -pthread -o ac complete_search.cpp
     g++ -O2 -o verify_antichain verify_antichain.cpp
+    g++ -O2 -o verify_crt verify_crt.cpp
 
-    # verification of every listed solution (both must print ALL OK)
-    python3 verify_antichain.py solutions_min.txt
-    ./verify_antichain solutions_min.txt
+    # verification of every listed solution (all three must print ALL OK)
+    python3 verify_antichain.py solutions_min.txt 43 -q
+    ./verify_antichain solutions_min.txt 43 -q
+    ./verify_crt solutions_min.txt 43
+    python3 tests/verifier_gate.py                                       # controls: defects planted in known solutions
+    python3 tests/classify_solutions.py solutions_min.txt runs/solutions_plain_search.txt    # shapes, cross-checks
 
     # gates
     tests/run_gates.sh                      # appends to runs/gates.log
@@ -203,4 +227,4 @@ All logged runs together: about 45 thread-hours.
     NEWP=97 HYBRID=20000000 ./run_plain.sh ps101_J4_w3000_new 4 101 43 4 3000    # +0
     HYBRID=20000000 ./run_plain.sh ps97_J5 4 97 43 5 228 ; NEWP=97 HYBRID=20000000 ./run_plain.sh ps101_J5_new 1 101 43 5 228   # none
     tests/mitm_gate.sh ; ALT="HYBRID=2000" tests/mitm_gate.sh            # gates of the exact fixer solver
-    python3 tests/sol_to_sets.py --size 43 solutions43.txt runs/ps*.sol > solutions_min.txt
+    python3 tests/sol_to_sets.py --size 43 solutions43.txt runs/ps*.sol  # = runs/solutions_plain_search.txt (17 sets)

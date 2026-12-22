@@ -68,3 +68,10 @@ ok   plain_search 61 43 4 600 SLICE=1/8 : 1 solutions, identical (done cores=498
 ok   plain_search 43 44 4 300 SLICE=0/1 : 0 solutions, identical (done cores=25724 sols=0 capped=0) hybrid: 480 cores solved by the meet-in-the-middle solver
 ok   plain_search 43 44 3 300 SLICE=0/60 : 0 solutions, identical (done cores=3423742 sols=0 capped=0) hybrid: 7 cores solved by the meet-in-the-middle solver
 GATE PASSED (HYBRID=2000)
+=== 2026-12-22T09:38:24Z tests/verifier_gate.py
+selftest: 3223561 divisions correct, correction branch taken 5723 times
+ok   verify_antichain.py   7820 lines: 597 valid accepted, 7223 invalid rejected
+ok   verify_antichain.cpp  7823 lines: 597 valid accepted, 7226 invalid rejected
+ok   verify_crt.cpp        7823 lines: 597 valid accepted, 7226 invalid rejected
+kinds: largest element + 1: 600, largest element - 1: 600, element + 2^128 (128-bit wrap): 600, element + 2^64: 600, element + 2^32: 600, largest element * c: 600, repeated element: 600, 42 elements: 600, 44 elements: 600, element 1: 600, element 0: 600, sum 1, but not an antichain: 600, valid set (shuffled): 597, same set again: 23, not integers: 3
+VERIFIER GATE PASSED
