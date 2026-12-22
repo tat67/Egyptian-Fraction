@@ -1,4 +1,4 @@
-# Computer-assisted proofs for A101877(10) and A101877(11)
+# Computer-assisted proofs for a(10) and a(11) of A101877
 
 The values are **22795** and **60593**. Each upper bound comes from an exact reciprocal sum. Each lower bound excludes every subset of the entire preceding interval. The two arguments are independent.
 
