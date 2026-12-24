@@ -1,5 +1,7 @@
 # Integral reciprocal sums of sphenic numbers
 
+See [the minimum-size search](sphenic_minimum/README.md) for two verified 4628-term examples and the lower bound of 4599.
+
 **Problem.** Let `P = { p·q·r : p < q < r primes } = { 30, 42, 66, 70, … }` (sphenic numbers).
 Is there a nonempty `T ⊆ P` with `|T| ≤ B` such that `Σ_{n∈T} 1/n` is an integer?
 
