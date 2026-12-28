@@ -1,0 +1,9 @@
+571 factors 643 rows 11317796778565500583657487190 max lcm
+use221 0 cells 12141 sum 6914748081471126 strict gap 3060137706934 ratio 45.04467801052124
+use221 1 cells 12141 sum 13850113896494408 strict gap 688806040795 ratio 45.01005656819561
+Generated and checked 109 primes 571 factors 643 rows 11 chunks
+use221 0 cells 12141 sum 6914748081471126 strict gap 3060137706934 ratio 45.04467801052124
+use221 1 cells 12141 sum 13850113896494408 strict gap 688806040795 ratio 45.01005656819561
+EXACT SET EQUALITY VERIFIED
+100 Lean files scanned; 271 axiom reports checked.
+All package checks passed.

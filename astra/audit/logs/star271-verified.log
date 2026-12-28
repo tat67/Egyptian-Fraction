@@ -1,0 +1,95 @@
+571 factors 643 rows 11317796778565500583657487190 max lcm
+use221 0 cells 12141 sum 6914748081471126 strict gap 3060137706934 ratio 45.04467801052124
+use221 1 cells 12141 sum 13850113896494408 strict gap 688806040795 ratio 45.01005656819561
+Generated and checked 109 primes 571 factors 643 rows 11 chunks
+use221 0 cells 12141 sum 6914748081471126 strict gap 3060137706934 ratio 45.04467801052124
+use221 1 cells 12141 sum 13850113896494408 strict gap 688806040795 ratio 45.01005656819561
+EXACT SET EQUALITY VERIFIED
+100 Lean files scanned; 271 axiom reports checked.
+All package checks passed.
+t 79 processed 110262 total 110262 raw length 643 chunks 13783 distinct 643
+raw 107238 31b172cf145f25dbeb134e0341bb23d3cce43c00e5299cfc998706091cf2471b
+normalized 107238 b8fd8eeaa9b7ba16c7404aebc05b24393cd0cbc879428ba49d0244ec4816d24b
+full byte comparison passed length 47 23 length 48 620 ledger sha256 1f56301c4cdaafab8fcaf12311ee07539f9ab0993802ec2415d6b0a9ae5b7f6d
+checked Observed79.lean 13783 records 299 spans 110262 jobs
+t 83 processed 112485 total 112485 raw length 617 chunks 14061 distinct 617
+t 83 processed 29872 total 29880 raw length 26 chunks 3734 distinct 26
+merge prefix 617 rows with original jobs 8 through 29879
+merged raw length 643 all distinct
+raw 107238 dd878593d3390aff6afefd67b8c12a207f115f19815143affd1a0d907b79d8a6
+normalized 107238 b8fd8eeaa9b7ba16c7404aebc05b24393cd0cbc879428ba49d0244ec4816d24b
+full byte comparison passed length 47 23 length 48 620 ledger sha256 99d1635c7d02d895db8c766e172684de6900a7c9b2e2f1683799fbc523c1926d
+checked ObservedMerged.lean 17795 records 321 spans 142357 jobs
+checked Raw79.lean rows 643 terms 30841 maxD 11317796778565500583657487190 sha256 31b172cf145f25dbeb134e0341bb23d3cce43c00e5299cfc998706091cf2471b
+checked Raw83.lean rows 643 terms 30841 maxD 11317796778565500583657487190 sha256 dd878593d3390aff6afefd67b8c12a207f115f19815143affd1a0d907b79d8a6
+Both raw orders, all 31578 interval records and both count distributions checked.
+108 project Lean sources scanned.
+271 archived axiom reports checked.
+⚠ [1276/1378] Replayed SemiprimeEgypt.Basic
+warning: SemiprimeEgypt/Basic.lean:85:22: Variable name `r` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _r
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SemiprimeEgypt/Basic.lean:132:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [1354/1378] Replayed Audit.Sieve
+warning: Audit/Sieve.lean:81:46: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+warning: Audit/Sieve.lean:81:69: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: Audit/Sieve.lean:84:20: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+warning: Audit/Sieve.lean:84:28: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+⚠ [1366/1378] Replayed Audit.RowAlign
+warning: Audit/RowAlign.lean:13:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [1368/1378] Replayed Audit.CoreRow
+warning: Audit/CoreRow.lean:52:38: This simp argument is unused:
+  add_left_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [takeMove, add_assoc, add_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Build completed successfully (1378 jobs).
+⚠ [1275/2612] Replayed SemiprimeEgypt.Basic
+warning: SemiprimeEgypt/Basic.lean:85:22: Variable name `r` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _r
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SemiprimeEgypt/Basic.lean:132:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+Build completed successfully (2628 jobs).
+271 new axiom reports checked.
+OK. The closed evaluation of the entire search is not certified by this script.

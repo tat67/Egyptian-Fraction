@@ -1,0 +1,10 @@
+b27fc89479fa271b4ee1c7f1a143382c46f8cbb2bcff4452c0116c2a6e95e353  Audit.lean
+d9df9578f5faeb3cab42c22d7e6b339395ae5391342a3999e2787b5d5154860d  Axioms.lean
+Sun Dec 27 06:53:54 UTC 2026
+replaying Audit with --fresh
+
+real	4m1.340s
+user	3m52.648s
+sys	0m5.423s
+kernel checker exit 0
+Sun Dec 27 06:57:55 UTC 2026

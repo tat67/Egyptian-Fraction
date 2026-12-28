@@ -1,0 +1,18 @@
+import Audit.Result
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 60000
+theorem numericalTrial : (Audit.Exec.solve 83).length = 643 := by decide +kernel
+#print axioms numericalTrial
+
+Command ['lean', '-M', '6450', '-s', '65536', '-j1', '--stdin'] timeout 210s
+exit 1 <stdin>:4:66: error: Tactic `decide` failed to reduce
+  @decide (List.length (Audit.Exec.solve 83) = 643) (instDecidableEqNat (List.length (Audit.Exec.solve 83)) 643)
+to `true` or `false`.
+
+Reduction got stuck at
+  (List.length (Audit.Exec.solve 83)).beq 643
+'numericalTrial' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+ 
+no certification from this experiment
+elapsed seconds 25.651
+max child RSS (KiB) 6606308

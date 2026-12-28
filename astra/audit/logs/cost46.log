@@ -1,0 +1,15 @@
+Copy SHA-256 0f63ff582d6cae325039cee4df9f9a0556daa3bb7ed245e923685aac25d02111
+Start time: 2026-12-27 16:09:30
+Cap 46. Row calls 900949, core leaves 65
+79:1 73:56 71:144 67:124 61:146 59:255 53:447 47:590 43:1274 41:2905 37:4255 31:8149 29:6789 23:5482 19:1752 17:924 13:237 11:111 7:98 5:98 3:92 2:68 
+End time:   2026-12-27 16:09:30
+Elapsed time: 0.065 s
+Core nodes 33997, tail nodes 193, direct nodes 0, largest direct upper bound 0, star calls 102
+Total: 0
+Start time: 2026-12-27 16:09:30
+Cap 46. Row calls 985816, core leaves 98
+73:1 71:85 67:72 61:102 59:194 53:398 47:551 43:1341 41:2929 37:4457 31:9743 29:7909 23:6754 19:2345 17:1311 13:373 11:169 7:144 5:144 3:137 2:106 
+End time:   2026-12-27 16:09:30
+Elapsed time: 0.145 s
+Core nodes 39265, tail nodes 287, direct nodes 0, largest direct upper bound 0, star calls 146
+Total: 0

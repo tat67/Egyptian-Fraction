@@ -1,0 +1,12 @@
+Raw rows and distinct rows: 643 643 643
+47 old: 23 new: 23 intersection: 23 old only: 0 new only: 0
+47 old canonical SHA-256 233420bb0088c38d4968203d4af96219a766e9d1ad1a831382b9cde3766d3a84
+47 new canonical SHA-256 233420bb0088c38d4968203d4af96219a766e9d1ad1a831382b9cde3766d3a84
+48 old: 620 new: 620 intersection: 620 old only: 0 new only: 0
+48 old canonical SHA-256 d0e5946fa9da7672eba86e38c789155ac8e98f38b381418ff381a550f15fe67d
+48 new canonical SHA-256 d0e5946fa9da7672eba86e38c789155ac8e98f38b381418ff381a550f15fe67d
+All rows have distinct squarefree semiprime denominators and exact reciprocal sum 1.
+old canonical SHA-256 b8fd8eeaa9b7ba16c7404aebc05b24393cd0cbc879428ba49d0244ec4816d24b
+new canonical SHA-256 b8fd8eeaa9b7ba16c7404aebc05b24393cd0cbc879428ba49d0244ec4816d24b
+old only total: 0 new only total: 0
+EXACT SET EQUALITY VERIFIED

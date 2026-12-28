@@ -1,0 +1,29 @@
+⚠ [1275/1314] Replayed SemiprimeEgypt.Basic
+warning: SemiprimeEgypt/Basic.lean:85:22: Variable name `r` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _r
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: SemiprimeEgypt/Basic.lean:132:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [2608/2625] Built Audit.Prepared:c.o (257ms)
+✔ [2611/2627] Built Runner (1.4s)
+✔ [2614/2628] Built Runner:c.o (239ms)
+✔ [2616/2628] Built Expanded (1.4s)
+✔ [2618/2628] Built Enumerate (1.2s)
+✔ [2619/2628] Built Expanded:c.o (308ms)
+✔ [2620/2628] Built runner:exe (1.7s)
+✔ [2622/2628] Built Enumerate:c.o (127ms)
+✔ [2623/2628] Built Probe (1.4s)
+✔ [2625/2628] Built expanded:exe (690ms)
+✔ [2626/2628] Built Probe:c.o (356ms)
+✔ [2627/2628] Built enumerate:exe (733ms)
+✔ [2628/2628] Built probe:exe (919ms)
+Build completed successfully (2628 jobs).

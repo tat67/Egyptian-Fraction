@@ -1,0 +1,12 @@
+ready table 83 batches 73
+2026-12-27T01:44:52+00:00 threshold 83 total 29880 remaining chunks 3735 RSS MB 1429 max workers 4 exe sha256 d4075836c9d5c488307ee424f502fa947535669073e4397d6d39377306b44d9c
+ready table 83 batches 73
+ready table 83 batches 73
+ready table 83 batches 73
+2026-12-27T01:45:37+00:00 84.8 s 8 / 29880 raw 0 recent 24 808 ms RSS MB 1434
+2026-12-27T01:45:39+00:00 87.4 s 16 / 29880 raw 0 recent 8 4440 ms RSS MB 1425
+2026-12-27T01:45:39+00:00 87.6 s 24 / 29880 raw 0 recent 40 164 ms RSS MB 1425
+2026-12-27T01:45:40+00:00 88.4 s 32 / 29880 raw 0 recent 48 847 ms RSS MB 1425
+2026-12-27T01:45:40+00:00 88.4 s 40 / 29880 raw 0 recent 56 24 ms RSS MB 1425
+2026-12-27T01:46:02+00:00 110.5 s 872 / 29880 raw 8 recent 888 2147 ms RSS MB 1426
+2026-12-27T01:46:22+00:00 130.5 s 4608 / 29880 raw 21 recent 4624 16 ms RSS MB 1425

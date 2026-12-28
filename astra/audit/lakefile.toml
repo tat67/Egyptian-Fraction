@@ -1,0 +1,45 @@
+name = "Audit"
+defaultTargets = ["Audit"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "3cb72cfd416d1b5ec4b930d67648ef036a5df24f"
+
+[[lean_lib]]
+name = "Audit"
+
+[[lean_lib]]
+name = "SemiprimeEgypt"
+
+[[lean_exe]]
+name = "bench"
+root = "Bench"
+
+[[lean_exe]]
+name = "enumerate"
+root = "Enumerate"
+
+[[lean_exe]]
+name = "probe"
+root = "Probe"
+
+[[lean_exe]]
+name = "slices"
+root = "Slices"
+
+[[lean_exe]]
+name = "runner"
+root = "Runner"
+
+[[lean_exe]]
+name = "expanded"
+root = "Expanded"
+
+[[lean_exe]]
+name = "prefixRunner"
+root = "PrefixRunner"

@@ -1,0 +1,11 @@
+import Audit.Result
+set_option maxHeartbeats 1000000
+set_option maxRecDepth 5000
+example : (Audit.Exec.parallel 83 1).length = 643 := by decide +kernel
+
+Command ['lake', 'env', 'lean', '-M', '1200', '-j1', '--stdin']
+exit 1 <stdin>:4:56: error: (kernel) excessive memory consumption detected
+ 
+no kernel certification in this trial
+elapsed seconds 39.999
+max child RSS (KiB) 1230020

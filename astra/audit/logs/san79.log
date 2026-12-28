@@ -1,0 +1,9 @@
+Start time: 2026-12-27 00:39:25
+End time:   2026-12-27 00:44:48
+Elapsed time: 323.672 s
+Core nodes 336331273, tail nodes 4072820, direct nodes 1895, largest direct upper bound 472804, star calls 1732481
+47 terms: 23
+48 terms: 620
+Total: 643
+
+exit 0 bytes 107238 sha256 b8fd8eeaa9b7ba16c7404aebc05b24393cd0cbc879428ba49d0244ec4816d24b equal True

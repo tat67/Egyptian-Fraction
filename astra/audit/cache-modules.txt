@@ -1,0 +1,13 @@
+Mathlib.Data.ZMod.Basic
+Mathlib.Algebra.Field.ZMod
+Mathlib.Data.Nat.PrimeFin
+Mathlib.Algebra.BigOperators.Associated
+Mathlib.Algebra.BigOperators.Field
+Mathlib.Tactic.FieldSimp
+Mathlib.Tactic.Linarith
+Mathlib.Tactic.Qify
+Mathlib.Tactic.Ring
+Mathlib.Tactic.LinearCombination
+Mathlib.Data.Nat.Cast.Field
+Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+Mathlib.Data.Finset.Sort

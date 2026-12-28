@@ -1,0 +1,13 @@
+52:lean_object* lp_Audit_Audit_Exec_tailBatches(lean_object*, lean_object*);
+86:LEAN_EXPORT lean_object* lp_Audit_Audit_Exec_afterCore(lean_object*, lean_object*, lean_object*);
+1034:LEAN_EXPORT lean_object* lp_Audit_Audit_Exec_afterCore(lean_object* v_t_286_, lean_object* v_a_287_, lean_object* v_a_288_){
+1042:v___x_292_ = lp_Audit_Audit_Exec_tailBatches(v___x_291_, v_t_286_);
+19:lean_object* lp_Audit_Audit_Exec_tailBatches(lean_object*, lean_object*);
+41:v___x_3_ = lp_Audit_Audit_Exec_tailBatches(v___x_2_, v___x_1_);
+59:v___x_7_ = lp_Audit_Audit_Exec_tailBatches(v___x_6_, v___x_5_);
+87:v___x_16_ = lp_Audit_Audit_Exec_tailBatches(v___x_15_, v_t_9_);
+160:lean_mark_persistent(lp_Audit_Audit_Exec_table83);
+162:lean_mark_persistent(lp_Audit_Audit_Exec_table79);
+42:lean_object* lp_Audit_Audit_Exec_table(lean_object*);
+112:lean_closure_set(v___x_9_, 1, v_pre_2_);
+830:v_pre_198_ = lp_Audit_Audit_Exec_table(v___y_192_);

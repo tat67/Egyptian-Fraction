@@ -1,0 +1,12 @@
+import Audit.Raw79
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 60000
+theorem numericalTrial : Audit.Output.testRows Audit.Output.common79 Audit.Output.rows79 = true := by decide +kernel
+#print axioms numericalTrial
+
+Command ['lean', '-M', '6450', '-s', '65536', '-j1', '--stdin'] timeout 210s
+exit 0 'numericalTrial' depends on axioms: [propext]
+ 
+kernel trial succeeded
+elapsed seconds 3.413
+max child RSS (KiB) 2465180

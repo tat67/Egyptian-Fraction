@@ -1,0 +1,13 @@
+ready table 83 batches 73
+runner exe d4075836c9d5c488307ee424f502fa947535669073e4397d6d39377306b44d9c total 29880
+checked runner 1952 8 0
+checked runner 2256 8 1
+initialized 83 batches 73
+prefix exe 454f55b5b11ad1b0bec883c6b4cefe7cb035b3767ec3c44c2f0003bee089019c total 112485
+checked prefix 120 8 0
+checked prefix 66336 8 1
+initialized 79 batches 74
+expanded exe 3b9a098221c60deae329c169f4289671ad6aed7c8c42efd6943cc9c787d5406d total 110262
+checked expanded 104 8 0
+checked expanded 64752 8 1
+CLI samples passed.

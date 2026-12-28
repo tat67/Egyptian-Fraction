@@ -1,0 +1,154 @@
+compiler g++ (Debian 14.2.0-19) 14.2.0 -std=c++20 -O3 -march=native -D_GLIBCXX_ASSERTIONS -ftrapv
+original a96943460852f9139f1b35e4ca1fcabf9e3c77f68d4d8846ba1afcafd7f20da7 instrumented 134fc67e49dfc5f19eba10a063692a74256cbf8dcc77847365acda384617de43
+threshold 83
+Start time: 2026-12-27 05:56:06
+reportCalls 643
+reportHit 643
+isPrimeCalls 4682
+inverseCalls 6369650
+starUnsorted 0
+starLastNotMax 0
+starSplit 1253538
+starEmpty 207
+starSingleton 0
+starExtend 63164168
+starPossible 4684
+starResidueReject 0
+starSeenReject 2
+starPrimeReject 2852
+starRecurse 1830
+directCalls 1253894
+directPrune 0
+directEmpty 2
+directStar 1251708
+directPositive 2184
+directShort 289
+directQ 458179
+visitCalls 3638539
+visitDelta 74883
+visitEmit 93632
+visitR 3011845
+visitFull 0
+visitBreak 722643
+visitSkip 4101082
+visitDesc 3180360
+tailCalls 3759178
+tailPrune 840791
+tailEmpty 434
+tailToDirect 1160262
+tailNegative 277895
+tailRowCalls 74216063
+tailRowPrune 14095161
+tailRowLeaf 3196773
+tailRowFull 41111991
+transferCalls 159390
+transferAccept 159390
+coreCalls 316744893
+corePrune 196316
+coreEnd 562405
+coreNegative 115913413
+coreRowCalls 6679971049
+coreRowPrune 3123151362
+coreRowLeaf 316744892
+coreRowFull 251300
+largestInverse 472799
+largestIsPrime 6700351
+largestLcm 11317796778565500583657487190
+largestNumerator 11317796778565500583657487190
+largestD 2507405178226421
+largestStarVector 11
+largestDepth 2
+largestS 1985999453810139
+largestCenter 6700351
+largestStarProduct 14662582247
+largestList 589
+largestQ 472799
+largestLowIndex 39427
+largestDemandSize 11
+largestReportTerm 14662582247
+minDirectNeed 12250164254
+minDirectLast 284
+End time:   2026-12-27 06:00:53
+Elapsed time: 286.685 s
+Core nodes 315986172, tail nodes 2917953, direct nodes 1895, largest direct upper bound 472804, star calls 1251708
+47 terms: 23
+48 terms: 620
+Total: 643
+
+passed balances, guard assertions and byte comparison 83 107238 b8fd8eeaa9b7ba16c7404aebc05b24393cd0cbc879428ba49d0244ec4816d24b
+threshold 79
+Start time: 2026-12-27 06:00:53
+reportCalls 643
+reportHit 643
+isPrimeCalls 7408
+inverseCalls 6369650
+starUnsorted 0
+starLastNotMax 0
+starSplit 1735566
+starEmpty 223
+starSingleton 0
+starExtend 96483818
+starPossible 7410
+starResidueReject 0
+starSeenReject 2
+starPrimeReject 4323
+starRecurse 3085
+directCalls 1734667
+directPrune 0
+directEmpty 2
+directStar 1732481
+directPositive 2184
+directShort 289
+directQ 458179
+visitCalls 3638539
+visitDelta 74883
+visitEmit 93632
+visitR 3011845
+visitFull 0
+visitBreak 722643
+visitSkip 4101082
+visitDesc 3180360
+tailCalls 5177260
+tailPrune 1104022
+tailEmpty 418
+tailToDirect 1641035
+tailNegative 501471
+tailRowCalls 92854462
+tailRowPrune 19784411
+tailRowLeaf 4387251
+tailRowFull 46441452
+transferCalls 138600
+transferAccept 138600
+coreCalls 337359397
+corePrune 238115
+coreEnd 790009
+coreNegative 116651056
+coreRowCalls 6927306108
+coreRowPrune 3235992259
+coreRowLeaf 337359396
+coreRowFull 283015
+largestInverse 472799
+largestIsPrime 6700351
+largestLcm 11317796778565500583657487190
+largestNumerator 11317796778565500583657487190
+largestD 4803342449855433
+largestStarVector 11
+largestDepth 2
+largestS 3307114755617591
+largestCenter 6700351
+largestStarProduct 14662582247
+largestList 589
+largestQ 472799
+largestLowIndex 39427
+largestDemandSize 11
+largestReportTerm 14662582247
+minDirectNeed 12250164254
+minDirectLast 284
+End time:   2026-12-27 06:06:24
+Elapsed time: 331.128 s
+Core nodes 336331273, tail nodes 4072820, direct nodes 1895, largest direct upper bound 472804, star calls 1732481
+47 terms: 23
+48 terms: 620
+Total: 643
+
+passed balances, guard assertions and byte comparison 79 107238 b8fd8eeaa9b7ba16c7404aebc05b24393cd0cbc879428ba49d0244ec4816d24b

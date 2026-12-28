@@ -1,0 +1,18 @@
+import Audit.SpreadProof
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 60000
+theorem numericalTrial : (Audit.Exec.frontier 79).length = 110262 := by decide +kernel
+#print axioms numericalTrial
+
+Command ['lean', '-M', '6450', '-s', '65536', '-j1', '--stdin'] timeout 210s
+exit 1 <stdin>:4:72: error: Tactic `decide` failed to reduce
+  @decide ((Audit.Exec.frontier 79).length = 110262) (instDecidableEqNat (Audit.Exec.frontier 79).length 110262)
+to `true` or `false`.
+
+Reduction got stuck at
+  (Audit.Exec.frontier 79).length.beq 110262
+'numericalTrial' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+ 
+no certification from this experiment
+elapsed seconds 35.955
+max child RSS (KiB) 6609912

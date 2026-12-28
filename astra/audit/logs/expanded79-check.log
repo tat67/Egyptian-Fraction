@@ -1,0 +1,4 @@
+t 79 processed 110262 total 110262 raw length 643 chunks 13783 distinct 643
+raw 107238 31b172cf145f25dbeb134e0341bb23d3cce43c00e5299cfc998706091cf2471b
+normalized 107238 b8fd8eeaa9b7ba16c7404aebc05b24393cd0cbc879428ba49d0244ec4816d24b
+full byte comparison passed length 47 23 length 48 620 ledger sha256 1f56301c4cdaafab8fcaf12311ee07539f9ab0993802ec2415d6b0a9ae5b7f6d
