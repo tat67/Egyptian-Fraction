@@ -1594,19 +1594,29 @@ def Search47 : Prop :=
 \clearpage
 \pdfbookmark[1]{Independent accelerated computation}{accelerated}
 \section*{Independent accelerated computation}
+\setstretch{1.0}
 
 A separate search reproduced the classifications in
 \cref{thm:A,thm:B,thm:C}. It takes no list of known solutions as input.
-The implementation and the accompanying Lean audit are separate from
-the repository snapshot cited in \cref{sec:repro}.
-The C++ source, Lean project, data and verification logs are available
-in \file{astra/} at commit
-\href{https://github.com/tat67/Egyptian-Fraction/tree/3e1462a83829792162b54d0e364511cdd2d86acd/astra}{\texttt{3e1462a83829}}.
+The new code and Lean audit are separate from the snapshot in \cref{sec:repro}.
+Paths are relative to
+\href{https://github.com/tat67/Egyptian-Fraction/tree/3e1462a83829792162b54d0e364511cdd2d86acd/astra}{\texttt{astra/} in commit \texttt{3e1462a83829}}.
+See \href{https://github.com/tat67/Egyptian-Fraction/blob/3e1462a83829792162b54d0e364511cdd2d86acd/astra/README.md#L22}{\texttt{README.md}} to \href{https://github.com/tat67/Egyptian-Fraction/blob/3e1462a83829792162b54d0e364511cdd2d86acd/astra/README.md#L22}{check the results} or \href{https://github.com/tat67/Egyptian-Fraction/blob/3e1462a83829792162b54d0e364511cdd2d86acd/astra/README.md#L34}{rerun the searches}.
+
+\smallskip
+\noindent{\small\setlength{\tabcolsep}{4pt}%
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+C++ and comparison & \texttt{comparison/} & \href{https://github.com/tat67/Egyptian-Fraction/blob/3e1462a83829792162b54d0e364511cdd2d86acd/astra/comparison/solve_gpt.cpp}{\texttt{solve\_gpt.cpp}}, \href{https://github.com/tat67/Egyptian-Fraction/blob/3e1462a83829792162b54d0e364511cdd2d86acd/astra/comparison/comparison_result.txt}{\texttt{comparison\_result.txt}} \\
+Lean search & \texttt{audit/Audit/} & \href{https://github.com/tat67/Egyptian-Fraction/blob/3e1462a83829792162b54d0e364511cdd2d86acd/astra/audit/Audit/Jobs.lean#L50}{\texttt{Jobs.lean}} (\texttt{parallel}) \\
+Exhaustiveness & \texttt{audit/Audit/} & \href{https://github.com/tat67/Egyptian-Fraction/blob/3e1462a83829792162b54d0e364511cdd2d86acd/astra/audit/Audit/Result.lean#L13-L14}{\texttt{Result.lean}, lines 13--14} \\
+Output lists and counts & \texttt{audit/Audit/} & \href{https://github.com/tat67/Egyptian-Fraction/blob/3e1462a83829792162b54d0e364511cdd2d86acd/astra/audit/Audit/Raw79.lean#L709}{\texttt{Raw79.lean}}, \href{https://github.com/tat67/Egyptian-Fraction/blob/3e1462a83829792162b54d0e364511cdd2d86acd/astra/audit/Audit/Raw83.lean#L709}{\texttt{Raw83.lean}}, \href{https://github.com/tat67/Egyptian-Fraction/blob/3e1462a83829792162b54d0e364511cdd2d86acd/astra/audit/Audit/Verdict.lean#L23-L27}{\texttt{Verdict.lean}} \\
+Verification logs & \texttt{audit/logs/} & \href{https://github.com/tat67/Egyptian-Fraction/blob/3e1462a83829792162b54d0e364511cdd2d86acd/astra/audit/logs/axioms.log}{\texttt{axioms.log}}, \href{https://github.com/tat67/Egyptian-Fraction/blob/3e1462a83829792162b54d0e364511cdd2d86acd/astra/audit/logs/star271-verified.log}{\texttt{star271-verified.log}}, \href{https://github.com/tat67/Egyptian-Fraction/blob/3e1462a83829792162b54d0e364511cdd2d86acd/astra/audit/logs/star271-fresh.log}{\texttt{star271-fresh.log}}
+\end{tabular*}}\par
 
 \paragraph{Search.}
 By the local criterion \eqref{eq:local}, the neighbours still to be
 chosen at $p$ must contribute a prescribed residue $r_p$ modulo $p$.
-The program \file{solve_gpt.cpp} branches on edges between primes below
+The program \href{https://github.com/tat67/Egyptian-Fraction/blob/3e1462a83829792162b54d0e364511cdd2d86acd/astra/comparison/solve_gpt.cpp}{\texttt{comparison/solve\_gpt.cpp}} branches on edges between primes below
 a threshold $t$. For $U=10^{16}$ it rounds $U/d$ upwards to
 $\lfloor U/d\rfloor+1$ and subtracts a fixed charge per edge.
 It splits the resulting score of each undecided internal edge between
@@ -1634,29 +1644,24 @@ At $t=83$ the original reported time was $70.865$\,s and an independent
 rerun took $58.990$\,s. The $1770$\,s in \cref{sec:repro} refer to the
 earlier four-thread budget-$48$ run. The environments and run conditions
 differ, so these times do not establish a controlled speed ratio.
-The rerun gave $643$ sets. Both compiled Lean searches ($t=79,83$)
-also returned $643$ distinct sets before deduplication, with none of size
-at most $46$, $23$ of size $47$ and $620$ of size $48$. Comparing the sets in both
-directions with \file{solutions47.txt} and \file{solutions48.txt} at
-the cited commit gave empty differences.
+The rerun and both compiled Lean searches ($t=79,83$) gave the same $643$ sets
+as \file{solutions47.txt} and \file{solutions48.txt} in \cref{sec:repro}.
+Each Lean run returned $643$ distinct rows before deduplication, with none
+of size at most $46$, $23$ of size $47$ and $620$ of size $48$.
 
 \paragraph{Scope of the Lean audit.}
 The audit proves finiteness, the validity of the pruning bounds and
 duplicate-free exhaustiveness of the executable Lean searches
-(\lean{Audit.Exec.exhaustive79} and \lean{Audit.Exec.exhaustive83}).
+(\href{https://github.com/tat67/Egyptian-Fraction/blob/3e1462a83829792162b54d0e364511cdd2d86acd/astra/audit/Audit/Result.lean#L14}{\texttt{Audit.Exec.exhaustive79}} and \href{https://github.com/tat67/Egyptian-Fraction/blob/3e1462a83829792162b54d0e364511cdd2d86acd/astra/audit/Audit/Result.lean#L13}{\texttt{Audit.Exec.exhaustive83}}).
 It also checks the two explicit output lists as Lean literals,
 including their validity, agreement up to permutation and counts.
 The $271$ dependency checks used only the standard axioms
 \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
 A fresh replay with \file{leanchecker-paranoid} succeeded.
-The remaining link is the closed evaluation
-\[
-  \texttt{(Audit.Exec.parallel 83 1).length} = 643 .
-\]
-The compiled runs supply this numerical evidence. The kernel has not
-established this equality or excluded $46$ terms unconditionally.
-The audit covers selected C++ operations and does not establish
-equivalence with the full C++ program.
+
+The compiled runs give \mbox{\texttt{(Audit.Exec.parallel 83 1).length} $=643$}
+(see \href{https://github.com/tat67/Egyptian-Fraction/blob/3e1462a83829792162b54d0e364511cdd2d86acd/astra/audit/Audit/Result.lean#L39-L42}{\texttt{Result.lean}, lines 39--42}). The kernel has not proved this equality or ruled out $46$ terms unconditionally.
+The audit models selected C++ operations. Equivalence with the full C++ program remains unproved.
 
 \paragraph{AI disclosure.}
 OpenAI GPT-6.3 Astra assisted with the accelerated method, its implementation,
