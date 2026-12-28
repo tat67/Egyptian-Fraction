@@ -2,7 +2,7 @@
 
 [Read the PDF](semiprime_astra.pdf) or [download the complete TeX source](semiprime_astra.tex). Page 37 links to the [immutable source and evidence tree](https://github.com/tat67/Egyptian-Fraction/tree/3e1462a83829792162b54d0e364511cdd2d86acd/astra). The code and its verification status are described in [the accompanying README](../README.md).
 
-The starting text is [arXiv:2612.20843v2](https://arxiv.org/abs/2612.20843v2), whose self-contained source differs from the older repository manuscript. The addendum preserves the original 36 pages and explains the independent computation, the limits of the Lean audit and the role of GPT-6.3 Astra. This is a repository revision. The arXiv record is unchanged.
+The starting text is [arXiv:2612.20843v2](https://arxiv.org/abs/2612.20843v2), whose self-contained source differs from the older repository manuscript. The revision retains the 36-page main text and appendices, with the initial and revision dates on page 1, an additional AI disclosure on page 33 and corrected subscripts for the Lean identifiers on page 36. The addendum on page 37 explains the independent computation, the limits of the Lean audit and the role of GPT-6.3 Astra. This is a repository revision. The arXiv record is unchanged.
 
 ## Finding the evidence
 

@@ -130,7 +130,7 @@
 \title{Integral sums of reciprocals\\ of distinct squarefree semiprimes\\
 \large The minimum of 47 terms and all representations of 1 with 47 or 48 terms}
 \author{Tatsuru Watanabe}
-\date{December 13, 2026}
+\date{First version December 13, 2026 \quad Revised December 28, 2026}
 
 \begin{document}
 \maketitle
@@ -1384,6 +1384,7 @@ The original verification procedures are described in \cref{sec:proof48,sec:veri
 \item a Lean~4 formalization of the analytic reduction, of the exhaustiveness of Step~1 and of the $23$ solutions, and the execution of the verified Lean search for budgets $40$ to $46$.
 \end{itemize}
 Claude Code assisted with the original checks. OpenAI Codex assisted with the subsequent review and revision, including the recursion in \cref{sec:ascending}, the additional verification scripts and computations in \cref{sec:extra}, and the parameter experiment in \cref{sec:repro}.
+OpenAI GPT-6.3 Astra assisted with the accelerated search method, its implementation, the Lean audit and the drafting of the addendum.
 The extent of the computer-assisted part and of the formally verified part, and the exact status of every result, are stated explicitly in \cref{fig:status} and \cref{sec:proof46,sec:proof47,sec:proof48,sec:verification,sec:lean}.
 The computational cross-checks do not constitute an independent human review of the code.
 No AI system is an author of this work. The author takes full responsibility for its content.
@@ -1534,7 +1535,7 @@ The primed hypotheses \lean{Search46'} and \lean{Search47'} are obtained from \l
 \item \code{ShapeOK K C d b} is \cref{def:shape}.
 \item \code{StarCand m C d P A} is \cref{def:candidate}.
 \item \lean{mult}, \lean{starEdges} and \lean{starVal} are the multiplicities, elements and value of a star family.
-\item \lean{compN} and \lean{compP\(_1\)}, \lean{compP\(_2\)} are $N$, $P_1$ and $P_2$ of \cref{prop:component}.
+\item \lean{compN} and \lean{compP}\(_1\), \lean{compP}\(_2\) are $N$, $P_1$ and $P_2$ of \cref{prop:component}.
 \item \lean{Sol23} is the family of \cref{app:solutions}.
 \end{itemize}
 \setstretch{1}\fontsize{8.3}{9.1}\selectfont
